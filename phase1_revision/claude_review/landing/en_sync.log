@@ -1,0 +1,7 @@
+[en_results] try1 45.2s tok=2057 parsed=True ok=True chars=4443
+[en_refs] try1 11.1s tok=408 parsed=True ok=True chars=955
+[en_index] try1 17.2s tok=677 parsed=True ok=True chars=2406
+[en_status] try1 31.6s tok=1118 parsed=False ok=False chars=0
+[en_status] try2 29.1s tok=1051 parsed=False ok=False chars=0
+[en_status] try3 30.3s tok=1160 parsed=False ok=False chars=0
+SUMMARY: {"en_results": true, "en_refs": true, "en_index": true, "en_status": false}

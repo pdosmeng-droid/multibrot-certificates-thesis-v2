@@ -1,0 +1,23 @@
+{
+  "id": "B5",
+  "ops": [
+    {
+      "file": "phase1_revision/experiment_report.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "当前文件片段未提供 phase1_revision/experiment_report.md，无法抽取 strict_decision 末段的逐字 anchor，留空交由人工处理：需将任务书引用改为相对链接 [phase0_revision/Mandelbrot_Research_Revision_Plan.md](../phase0_revision/Mandelbrot_Research_Revision_Plan.md)，明确说明该文件已随公开仓库发布，并从该文件 §6 原样提取字段清单补入正文或附录（注：原表实际列有 experiment_id 至 failure_reason 共 25 项字段，人工核对时请一并修正“20 项”表述并同步 strict_decision 中的指向）。"
+    },
+    {
+      "file": "phase1_revision/experiment_report.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "当前文件片段未提供 phase1_revision/experiment_report.md，无法抽取 next_steps 第 1 条的逐字 anchor，留空交由人工处理：需将“查核尚缺的记录字段原表”修改为“依据已随仓发布的 phase0_revision/Mandelbrot_Research_Revision_Plan.md 原表及本节字段清单，核对实验输出字段名称与顺序并完成实测数据填充”（删去“尚缺”表述）。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "当前文件片段未提供 README.md 与 README.en.md，无法抽取 anchor，留空交由人工处理：需同步核查两份 README 中 §6 的文件索引链接与状态描述，并在必要时重渲染 README.zh.pdf 与 README.en.pdf。"
+    }
+  ]
+}

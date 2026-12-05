@@ -1,0 +1,39 @@
+[skip relaxation_sources]
+[skip lower_bound]
+[skip weighted_estimate]
+[skip exact_period_split]
+[skip smaller_exponent]
+[skip local_bounds]
+[skip low_period_check]
+[skip boundary]
+[skip existence]
+[skip uniqueness]
+[skip identity]
+[skip error_bound]
+[skip decision_semantics]
+[skip correctness_termination]
+[end_to_end_example] try1 67.0s ttfb=18.32s tok=3160 chars=4081 parsed=True
+  landed chars=4067 (was 2425)
+[q3_design] try1 78.4s ttfb=19.64s tok=3762 chars=5492 parsed=True
+  landed chars=5478 (was 1884)
+[ground_truth] try1 38.9s ttfb=11.62s tok=1629 chars=1712 parsed=True
+  landed chars=1698 (was 1494)
+[extension_plan] try1 65.5s ttfb=25.2s tok=3117 chars=3289 parsed=True
+  landed chars=3275 (was 1989)
+[strict_decision] try1 42.3s ttfb=24.39s tok=1689 chars=1559 parsed=True
+  landed chars=1545 (was 1413)
+[experiment_discipline] try1 59.8s ttfb=37.31s tok=2808 chars=2995 parsed=True
+  landed chars=2981 (was 2170)
+[benchmarks] try1 62.8s ttfb=25.88s tok=3004 chars=3011 parsed=True
+  landed chars=2997 (was 1837)
+[runner_checklist] try1 59.0s ttfb=12.4s tok=2742 chars=3071 parsed=True
+  landed chars=3057 (was 2316)
+[formalization_matrix] try1 47.8s ttfb=20.51s tok=2237 chars=2209 parsed=True
+  landed chars=2195 (was 1898)
+[coverage_audit] try1 36.1s ttfb=18.91s tok=1628 chars=1945 parsed=True
+  landed chars=1931 (was 994)
+[original_first] try1 60.4s ttfb=23.81s tok=2859 chars=3319 parsed=True
+  landed chars=3305 (was 1825)
+[skip axiom_policy]
+
+SUMMARY: {"relaxation_sources": true, "lower_bound": true, "weighted_estimate": true, "exact_period_split": true, "smaller_exponent": true, "local_bounds": true, "low_period_check": true, "boundary": true, "existence": true, "uniqueness": true, "identity": true, "error_bound": true, "decision_semantics": true, "correctness_termination": true, "end_to_end_example": true, "q3_design": true, "ground_truth": true, "extension_plan": true, "strict_decision": true, "experiment_discipline": true, "benchmarks": true, "runner_checklist": true, "formalization_matrix": true, "coverage_audit": true, "original_first": true, "axiom_policy": true}

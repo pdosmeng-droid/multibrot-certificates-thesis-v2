@@ -1,0 +1,605 @@
+{
+  "applied": [
+    {
+      "id": "B3",
+      "idx": 0,
+      "file": "phase1_revision/formalization_matrix.md",
+      "anchor_len": 2210,
+      "repl_len": 1376
+    },
+    {
+      "id": "B4",
+      "idx": 0,
+      "file": "phase1_revision/formalization_matrix.md",
+      "anchor_len": 63,
+      "repl_len": 276
+    },
+    {
+      "id": "B4",
+      "idx": 1,
+      "file": "phase1_revision/formalization_matrix.md",
+      "anchor_len": 60,
+      "repl_len": 226
+    },
+    {
+      "id": "C1",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 118,
+      "repl_len": 281
+    },
+    {
+      "id": "C1",
+      "idx": 1,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 242,
+      "repl_len": 333
+    },
+    {
+      "id": "C1",
+      "idx": 2,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 340,
+      "repl_len": 770
+    },
+    {
+      "id": "C2",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 311,
+      "repl_len": 1332
+    },
+    {
+      "id": "C4",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 73,
+      "repl_len": 192
+    },
+    {
+      "id": "C4",
+      "idx": 3,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 536,
+      "repl_len": 0
+    },
+    {
+      "id": "C4",
+      "idx": 4,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 18,
+      "repl_len": 556
+    },
+    {
+      "id": "C5",
+      "idx": 1,
+      "file": "phase0_revision/proof_audit.md",
+      "anchor_len": 254,
+      "repl_len": 517
+    },
+    {
+      "id": "C3",
+      "idx": 0,
+      "file": "phase0_revision/errata.md",
+      "anchor_len": 183,
+      "repl_len": 246
+    },
+    {
+      "id": "C3",
+      "idx": 1,
+      "file": "phase0_revision/errata.md",
+      "anchor_len": 36,
+      "repl_len": 278
+    },
+    {
+      "id": "C3",
+      "idx": 2,
+      "file": "phase0_revision/errata.md",
+      "anchor_len": 184,
+      "repl_len": 184
+    },
+    {
+      "id": "C3",
+      "idx": 3,
+      "file": "phase0_revision/errata.md",
+      "anchor_len": 322,
+      "repl_len": 153
+    },
+    {
+      "id": "C4",
+      "idx": 5,
+      "file": "phase0_revision/errata.md",
+      "anchor_len": 71,
+      "repl_len": 100
+    },
+    {
+      "id": "C4",
+      "idx": 6,
+      "file": "phase0_revision/errata.md",
+      "anchor_len": 44,
+      "repl_len": 45
+    },
+    {
+      "id": "C7",
+      "idx": 0,
+      "file": "phase0_revision/Mandelbrot_Research_Revision_Plan.md",
+      "anchor_len": 35,
+      "repl_len": 839
+    },
+    {
+      "id": "D1",
+      "idx": 0,
+      "file": "phase0_revision/axiom_audit.txt",
+      "anchor_len": 59,
+      "repl_len": 2281
+    },
+    {
+      "id": "D4",
+      "idx": 0,
+      "file": "phase0_revision/axiom_audit.txt",
+      "anchor_len": 32,
+      "repl_len": 42
+    },
+    {
+      "id": "D4",
+      "idx": 1,
+      "file": "phase0_revision/axiom_audit.txt",
+      "anchor_len": 1158,
+      "repl_len": 0
+    },
+    {
+      "id": "D4",
+      "idx": 3,
+      "file": "phase0_revision/lean_build.log",
+      "anchor_len": 32,
+      "repl_len": 42
+    },
+    {
+      "id": "D4",
+      "idx": 4,
+      "file": "phase0_revision/lean_build.log",
+      "anchor_len": 930,
+      "repl_len": 0
+    },
+    {
+      "id": "D4",
+      "idx": 5,
+      "file": "phase0_revision/lean_build.log",
+      "anchor_len": 47,
+      "repl_len": 0
+    },
+    {
+      "id": "E1",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 74,
+      "repl_len": 114
+    },
+    {
+      "id": "E11",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 27,
+      "repl_len": 55
+    },
+    {
+      "id": "E12",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 16,
+      "repl_len": 26
+    },
+    {
+      "id": "E13",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 374,
+      "repl_len": 716
+    },
+    {
+      "id": "E14",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 212,
+      "repl_len": 442
+    },
+    {
+      "id": "E14",
+      "idx": 1,
+      "file": "README.md",
+      "anchor_len": 153,
+      "repl_len": 412
+    },
+    {
+      "id": "E14",
+      "idx": 2,
+      "file": "README.md",
+      "anchor_len": 232,
+      "repl_len": 690
+    },
+    {
+      "id": "E15",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 573,
+      "repl_len": 939
+    },
+    {
+      "id": "E15",
+      "idx": 1,
+      "file": "README.md",
+      "anchor_len": 1242,
+      "repl_len": 2787
+    },
+    {
+      "id": "E15",
+      "idx": 2,
+      "file": "README.md",
+      "anchor_len": 184,
+      "repl_len": 442
+    },
+    {
+      "id": "E16",
+      "idx": 1,
+      "file": "README.md",
+      "anchor_len": 40,
+      "repl_len": 47
+    },
+    {
+      "id": "E16",
+      "idx": 2,
+      "file": "README.md",
+      "anchor_len": 50,
+      "repl_len": 61
+    },
+    {
+      "id": "E18",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 50,
+      "repl_len": 182
+    },
+    {
+      "id": "E18",
+      "idx": 1,
+      "file": "README.md",
+      "anchor_len": 20,
+      "repl_len": 50
+    },
+    {
+      "id": "E19",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 52,
+      "repl_len": 55
+    },
+    {
+      "id": "E19",
+      "idx": 2,
+      "file": "README.md",
+      "anchor_len": 13,
+      "repl_len": 14
+    },
+    {
+      "id": "E2",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 276,
+      "repl_len": 484
+    },
+    {
+      "id": "E2",
+      "idx": 1,
+      "file": "README.md",
+      "anchor_len": 316,
+      "repl_len": 404
+    },
+    {
+      "id": "E2",
+      "idx": 2,
+      "file": "README.md",
+      "anchor_len": 177,
+      "repl_len": 269
+    },
+    {
+      "id": "E2",
+      "idx": 3,
+      "file": "README.md",
+      "anchor_len": 41,
+      "repl_len": 74
+    },
+    {
+      "id": "E4",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 108,
+      "repl_len": 487
+    },
+    {
+      "id": "E7",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 50,
+      "repl_len": 127
+    },
+    {
+      "id": "E7",
+      "idx": 2,
+      "file": "README.md",
+      "anchor_len": 35,
+      "repl_len": 44
+    },
+    {
+      "id": "E8",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 88,
+      "repl_len": 134
+    },
+    {
+      "id": "E9",
+      "idx": 0,
+      "file": "README.md",
+      "anchor_len": 18,
+      "repl_len": 31
+    },
+    {
+      "id": "E10",
+      "idx": 0,
+      "file": "README.en.md",
+      "anchor_len": 117,
+      "repl_len": 140
+    },
+    {
+      "id": "E10",
+      "idx": 1,
+      "file": "README.en.md",
+      "anchor_len": 109,
+      "repl_len": 132
+    },
+    {
+      "id": "E10",
+      "idx": 7,
+      "file": "README.en.md",
+      "anchor_len": 276,
+      "repl_len": 375
+    },
+    {
+      "id": "E19",
+      "idx": 1,
+      "file": "README.en.md",
+      "anchor_len": 59,
+      "repl_len": 62
+    }
+  ],
+  "skipped": [
+    {
+      "id": "A5",
+      "idx": 0,
+      "file": "phase1_revision/unified_certificate.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "C2",
+      "idx": 1,
+      "file": "phase0_revision/proof_audit.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "C4",
+      "idx": 1,
+      "file": "phase0_revision/proof_audit.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "C4",
+      "idx": 2,
+      "file": "phase0_revision/proof_audit.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "C5",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "C6",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "C4",
+      "idx": 7,
+      "file": "phase0_revision/errata.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "D4",
+      "idx": 2,
+      "file": "phase0_revision/axiom_audit.txt",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "D5",
+      "idx": 0,
+      "file": "phase0_revision/axiom_audit.txt",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "D2",
+      "idx": 0,
+      "file": "short_return_cover.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D2",
+      "idx": 1,
+      "file": "short_return_cover.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D3",
+      "idx": 3,
+      "file": "short_return_cover.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 4,
+      "file": "short_return_cover.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 5,
+      "file": "short_return_cover.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 6,
+      "file": "short_return_cover.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D3",
+      "idx": 0,
+      "file": "center_jet.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D3",
+      "idx": 1,
+      "file": "orbit_tube.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D3",
+      "idx": 2,
+      "file": "return_box.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D3",
+      "idx": 4,
+      "file": "tower_weight.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D6",
+      "idx": 1,
+      "file": "tower_weight.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 7,
+      "file": "tower_weight.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 8,
+      "file": "tower_weight.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 9,
+      "file": "tower_weight.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D6",
+      "idx": 0,
+      "file": "multibrot_r1_h2_limb_tube.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D6",
+      "idx": 2,
+      "file": "multibrot_r1_neutral_window.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D6",
+      "idx": 3,
+      "file": "multibrot_gemini_porosity.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 0,
+      "file": "center_chain.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 1,
+      "file": "center_chain.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 2,
+      "file": "failure_area_product.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "D7",
+      "idx": 3,
+      "file": "failure_area_product.lean",
+      "reason": "lean deferred (compile verify needed)"
+    },
+    {
+      "id": "E16",
+      "idx": 0,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "E16",
+      "idx": 3,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "E18",
+      "idx": 2,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "E3",
+      "idx": 0,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "E4",
+      "idx": 1,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "E5",
+      "idx": 0,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "E5",
+      "idx": 1,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    },
+    {
+      "id": "E7",
+      "idx": 1,
+      "file": "README.md",
+      "reason": "anchor count=0"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "E9",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "端点变体补证“非零结式仍可能为常数”",
+      "replacement": "端点变体尚待补证（非零结式仍可能为非零常数，不足以推出非常数）",
+      "note": "将 README.md 五.1 Phase 0 表「独立数学正确性审计」行中易产生已补证歧义的表述改为明确待办表述，与主要结果表中的「端点变体待核」保持一致。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "the endpoint variant still requires a supplementary argument (a nonzero resultant may be a nonzero constant, so nonvanishing alone does not imply nonconstancy)",
+      "note": "所提供的 README.en.md 文件片段在第三节末尾截断，未包含 V.1 Phase 0 表格的「Independent mathematical correctness audit」行，无法截取逐字 anchor，留空交由人工将「endpoint variant supplemented with proof that a nonzero resultant can still be constant」替换为本 replacement（并同步重渲染 README.zh.pdf 与 README.en.pdf）。"
+    }
+  ]
+}

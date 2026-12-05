@@ -1,0 +1,71 @@
+{
+  "id": "D7",
+  "ops": [
+    {
+      "file": "center_chain.lean",
+      "anchor": "import Mathlib\n\ntheorem main",
+      "replacement": "import Mathlib\n\n/-!\n# 中心链收缩收敛引理 (CenterChain)\n- 对应论文：中心链半径收缩与极限逼近引理\n- 适用次数：一般伪度量空间 `PseudoMetricSpace X`（不限次数 `d`）\n- 未形式化前提：收缩不等式 `he`、逼近条件 `hc` 与非负半径 `hr` 均作为假设传入，未在本文件内从动力学轨道构造。\n-/\n\nnamespace CenterChain\n\ntheorem dist_le_radius_of_shrinking_chain",
+      "note": "为 center_chain.lean 添加文件头 docstring 与独立命名空间 CenterChain，并将 theorem main 重命名为描述性定理名 dist_le_radius_of_shrinking_chain。"
+    },
+    {
+      "file": "center_chain.lean",
+      "anchor": "  linarith [H k, hr (n + k), dist_triangle (a n) (a (n + k)) c]",
+      "replacement": "  linarith [H k, hr (n + k), dist_triangle (a n) (a (n + k)) c]\n\nend CenterChain",
+      "note": "闭合 CenterChain 命名空间。"
+    },
+    {
+      "file": "failure_area_product.lean",
+      "anchor": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators\n\ntheorem main",
+      "replacement": "import Mathlib\n\n/-!\n# 失败集合测度乘积上界 (FailureAreaProduct)\n- 对应论文：多层覆盖失败集测度乘积估计\n- 适用次数：一般可测空间 `(α, ν)`（不限次数 `d`）\n- 未形式化前提：单调递减性 `hdec`、可测性 `hm`、有限初始测度 `hfin` 及每步命中率下界 `hhit` 均作为假设传入。\n-/\n\nnamespace FailureAreaProduct\n\nopen MeasureTheory\nopen scoped BigOperators\n\ntheorem iUnion_tail_measure_le_prod",
+      "note": "为 failure_area_product.lean 添加文件头 docstring 与独立命名空间 FailureAreaProduct，并将 theorem main 重命名为 iUnion_tail_measure_le_prod。"
+    },
+    {
+      "file": "failure_area_product.lean",
+      "anchor": "  exact (ENNReal.toReal_mono (hf N).ne (measure_mono ht)).trans (hprod N)",
+      "replacement": "  exact (ENNReal.toReal_mono (hf N).ne (measure_mono ht)).trans (hprod N)\n\nend FailureAreaProduct",
+      "note": "闭合 FailureAreaProduct 命名空间。"
+    },
+    {
+      "file": "short_return_cover.lean",
+      "anchor": "import Mathlib\nopen Polynomial\n\nnoncomputable def srF",
+      "replacement": "import Mathlib\n\n/-!\n# 短周期回归因式分解与根覆盖引理 (ShortReturnCover)\n- 对应论文：短周期回归（q = 2, 3, 4）中心多项式分解与覆盖估计\n- 适用次数：仅适用于二次族 `d = 2`（`srF c (n + 1) = srF c n ^ 2 + c`）\n- 未形式化前提：直接面向显式递推多项式 `srF` 与 `srH q` 证明代数分解与根覆盖，未与外部动力系统双曲参数空间映射衔接。\n-/\n\nnamespace ShortReturnCover\n\nopen Polynomial\n\nnoncomputable def srF",
+      "note": "为 short_return_cover.lean 添加文件头 docstring 与独立命名空间 ShortReturnCover，将 srF、srB、srD、srH 收敛至命名空间内。"
+    },
+    {
+      "file": "short_return_cover.lean",
+      "anchor": "set_option maxHeartbeats 1200000 in\ntheorem main {q : ℕ} (hq : q = 2 ∨ q = 3 ∨ q = 4) :",
+      "replacement": "set_option maxHeartbeats 1200000 in\ntheorem short_return_factor_and_cover {q : ℕ} (hq : q = 2 ∨ q = 3 ∨ q = 4) :",
+      "note": "将 short_return_cover.lean 中的 theorem main 重命名为 short_return_factor_and_cover。"
+    },
+    {
+      "file": "short_return_cover.lean",
+      "anchor": "  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left h' (norm_nonneg _))) h",
+      "replacement": "  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left h' (norm_nonneg _))) h\n\nend ShortReturnCover",
+      "note": "闭合 ShortReturnCover 命名空间。"
+    },
+    {
+      "file": "tower_weight.lean",
+      "anchor": "import Mathlib\n\nopen Filter MeasureTheory\nopen scoped BigOperators NNReal ENNReal",
+      "replacement": "import Mathlib\n\n/-!\n# 塔权重几何衰减与上极限零测度引理 (TowerWeight)\n- 对应论文：十槽位塔结构权重和（23/24 < 1）及上极限零测度结论\n- 适用次数：抽象树型覆盖模型（权重按 `d = 2` 面积缩放 `r^2` 与相对周期 2, 3, 4 设定）\n- 未形式化前提：基底包含 `base`、圆盘测度上界 `disk` 与子层覆盖 `cover` 均作为假设传入。\n-/\n\nnamespace TowerWeight\n\nopen Filter MeasureTheory\nopen scoped BigOperators NNReal ENNReal",
+      "note": "为 tower_weight.lean 添加文件头 docstring 与独立命名空间 TowerWeight，使 towerQ 位于 TowerWeight 内。"
+    },
+    {
+      "file": "tower_weight.lean",
+      "anchor": "theorem main {V : Type*} (μ : Measure ℂ)",
+      "replacement": "theorem tower_measure_decay_and_limsup_zero {V : Type*} (μ : Measure ℂ)",
+      "note": "将 tower_weight.lean 中的 theorem main 重命名为 tower_measure_decay_and_limsup_zero。"
+    },
+    {
+      "file": "tower_weight.lean",
+      "anchor": "  first | exact ENNReal.tsum_le_tsum (fun n => B n v r) | gcongr with n <;> exact B n v r",
+      "replacement": "  first | exact ENNReal.tsum_le_tsum (fun n => B n v r) | gcongr with n <;> exact B n v r\n\nend TowerWeight",
+      "note": "闭合 TowerWeight 命名空间。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "其余根目录与 phase0_revision/ 下的 .lean 文件（含 MultibrotCenterJet/MultibrotProbe 重命名为 QuadraticCenterJet/QuadraticProbe）、phase1_revision/formalization_matrix.md、Lean 4.33.1 重编与公理审计日志，以及 README.md / README.en.md 对照表及 PDF 重渲染均未提供当前文件片段，无法生成精确 anchor，需人工同步处理。"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+=== Axiom audit (#print axioms) ===
+date_utc: 2026-12-04T21:17:55Z
+policy: clean = only propext / Classical.choice / Quot.sound
+
+===== multibrot_gemini_porosity.lean =====
+--- #print axioms null_of_porous
+frontier_null_of_porous ---
+'MultibrotGeminiPorosity.null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotGeminiPorosity.frontier_null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== multibrot_r1_h2_limb_tube.lean =====
+--- #print axioms groupedLimsup ---
+'MultibrotR1H2LimbTube.groupedLimsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== multibrot_r1_neutral_window.lean =====
+--- #print axioms rootWindow ---
+'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== 补审计（GPT Phase 0 审计 GAP#19 触发，文件追加法）=====
+date_utc: 2026-12-05T05:22:00Z
+--- #print axioms m12_endpoint_cert ---
+'m12_endpoint_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+recheck_cmd: lean SatelliteFiberGate.lean && lean m12_endpoint_cert.lean
+exit_code: 0
+source_state: 补审计系在临时追加 #print axioms 后执行；审计完成后已从源文件移除临时 #print 行，仓库中 SatelliteFiberGate.lean 与 m12_endpoint_cert.lean 保持纯净源码（如实际已保留则改写为：已保留于文件末尾）。
+结论：全部实际声明公理干净；此前遗漏系 runner 用 stdin 管道导致 #print 未执行，非文件本身问题。
+现有公理审计记录按「文件、声明」归属。下表中，A 表示 `#print axioms` 实际输出的集合 `{propext, Classical.choice, Quot.sound}`，该集合符合本项目的公理白名单。「未审计」表示该文件段及其补审计均无此声明的结果行。退出码属于文件编译进程；所引审计记录未载对应退出码，表中以「—」表示。
+
+| 文件 | 声明 | 编译退出码 | 公理集合或审计状态 |
+|---|---|---|---|
+| gemini_porosity.lean | `MultibrotGeminiPorosity.null_of_porous` | — | A |
+| gemini_porosity.lean | `MultibrotGeminiPorosity.frontier_null_of_porous` | — | A |
+| m12_endpoint_cert.lean | `m12_endpoint_cert` | — | A（补审计） |
+| MainTheoremCertificate.lean | `SatelliteFiberGate.oneFiberBands` | — | A |
+| MainTheoremCertificate.lean | `SatelliteFiberGate.truncPairError` | — | 未审计 |
+| MainTheoremCertificate.lean | `SatelliteFiberGate.truncPairTransfer` | — | A |
+| MainTheoremCertificate.lean | `SatelliteFiberGate.enclosureDecides` | — | A |
+| MainTheoremCertificate.lean | `SatelliteFiberGate.main_certificate` | — | A |
+| MainTheoremCertificate.lean | `SatelliteFiberGate.main_skeleton` | — | A |
+| MainTheoremCertificate.lean | `SatelliteFiberGate.main_certificate_enclosure` | — | A |
+| MainTheoremSkeleton.lean | `SatelliteFiberGate.oneFiberBands` | — | 未审计 |
+| MainTheoremSkeleton.lean | `SatelliteFiberGate.truncPairError` | — | 未审计 |
+| MainTheoremSkeleton.lean | `SatelliteFiberGate.truncPairTransfer` | — | A |
+| MainTheoremSkeleton.lean | `SatelliteFiberGate.main_skeleton` | — | A |
+| multibrot_r1_h2_limb_tube.lean | `MultibrotR1H2LimbTube.groupedLimsup` | — | A |
+| multibrot_r1_neutral_window.lean | `MultibrotR1Neutral.rootWindow` | — | A（重复输出计一次） |
+
+【本轮终审更正】上述 11 个文件在**历史审计记录**中曾标为「未见编译验证记录」。2026-12-05 全仓库终审轮已在锁定 Lean 4.33.1 + Mathlib 环境对**全部 15 个归档源码做了真实全量编译，结果 15/15 通过（exit=0）**，并清理了搜索式 `exact?` 证明。真实编译与公理审计结果以 `phase1_revision/final_audit/lean_audit/`（`real_lean_build.log`、`real_axiom_audit.txt`、`results.json`）为准，详见 `phase1_revision/final_audit/README.md`。本文件上表为 Phase 0 历史记录，按原文保留。
+
+【补审计执行方案】按所交 15 个源码文件逐一建立本文件顶层定理清单，记录声明全名，包含以 `lemma` 引入的定理。在项目锁定的 Lean 环境中逐文件编译并保存退出码和完整输出。再对每个文件分别运行审计副本，在该文件末尾为清单中每个声明追加一条使用全名的 `#print axioms`，保存审计进程退出码及完整输出。逐行核对文件、全名与实际公理集合，再更新上表及论文、README 中相应条目。编译成功但缺少某声明结果行时，该声明记为「编译通过，公理未审计」。对上述三项审计缺口均采用直接打印，现阶段不标注为由 `main_certificate` 间接覆盖。

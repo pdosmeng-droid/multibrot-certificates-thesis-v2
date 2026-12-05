@@ -1,0 +1,111 @@
+=== ALS abstract lines 10-18 (complex vs real parameter scope) ===
+                                                                           To memory of Adrien Douady
+
+
+                                                  Abstract. We study the parameter space of unicritical polynomials fc : z 7→
+                                                  z d +c. For complex parameters, we prove that for Lebesgue almost every c, the
+                                                  map fc is either hyperbolic or infinitely renormalizable. For real parameters,
+                                                  we prove that for Lebesgue almost every c, the map fc is either hyperbolic,
+                                                  or Collet-Eckmann, or infinitely renormalizable. These results are based on
+                                                  controlling the spacing between consecutive elements in the “principal nest”
+
+=== Theorem 1.3 + 1.4 (COMPLEX parameter MAIN theorem, lines 115-136) ===
+  The set of non-regular, non-infinitely renormalizable real parameters does have
+positive Lebesgue measure [J], [BC]. The situation is quite different for complex
+parameters:
+
+Theorem 1.3. For almost any c ∈ C, the map fc : z 7→ z d + c is either hyperbolic
+or infinitely renormalizable.
+
+   This result was proved for quadratic maps by Shishikura, see a sketch in [S]
+(see also [AM3] for a proof closer to this paper). We actually prove the following
+estimate:
+
+Theorem 1.4. Let fc be a non-renormalizable map with all fixed points repelling.3
+Then c is not a density point of Md .
+
+   Again, the last two results are more surprising in the case d > 2: while all the
+quadratic maps in question have the Julia set of zero area ([L1], [S]), it is conceiv-
+able that there exist higher degree non-renormalizable unicritical polynomials with
+the Julia set of positive measure. So, in the quadratic case the phase-parameter
+dictionary works in the natural way: zero area of Julia sets of the class of maps un-
+der consideration translates into zero area of the corresponding set of parameters.
+On the other hand, in the higher degree case, the phase-parameter correspondence
+is more subtle.
+
+=== Section 6.2 Zero area proof of Thm 1.3 -> Thm 6.3 (lines 1101-1146) ===
+6.2. Zero area (Theorem 1.3). Again, by renormalization considerations, The-
+orem 1.3 reduces to the statement that (in a Multibrot-like family) almost every
+non-renormalizable parameter is regular. In view of Corollary 5.5, it is thus enough
+to prove the following statement:
+Theorem 6.3. The set S has zero area.
+                           PARAPUZZLE OF THE MULTIBROT SET                                     23
+
+
+Proof. Fix an arbitrary c0 ∈ S and let V n+1 = V n+1 (c0 ). For c ∈ V n+1 , let gn,c
+denote the first return map to V n under iteration by fc , let V∗n (c) be the component
+of Dn (c) = Dom(gn,c ) containing the critical value gn,c̃ (0).8 Let
+                          V∗n+1 = {c ∈ V n+1 : gn,c (0) ∈ V∗n (c)}
+By the “Density Points Argument” of the previous section, it is sufficient to show
+that
+(6.1)                              lim sup P(S| V∗n+1 ) < 1.
+   For c ∈ V n+1 , let Z n+1 (c) be the union of the boundaries of puzzle pieces that
+are subordinate to depth (and hence move holomorphically over V n+1 ) over V n+1 .
+Persistent puzzle pieces include all components of Dn (c). By Slodkovski’s Theorem,
+the holomorphic motion of Z n+1 extends to a holomorphic motion h of the whole
+complex plane C.
+   The map ψ : c 7→ gn,c (0) is a diagonal to the tubing of ∂V∗n over V∗n+1 , so h and
+ψ give rise to a phase-parameter map χn : V∗n → V∗n+1 . Since
+                                  mod(V n (c) \ V∗n (c)) ≥ δn
+for all c ∈ V n+1 , the first statement of Lemma 2.2 implies that mod(V n+1 \V∗n+1 ) →
+∞, so by the λ-lemma, χn is γn -qc, where γn → 1.9
+    Given two measurable sets X ⊂ Y and a bi-measurable injection φ : Y → C, we
+let
+                                 Pφ (X | Y ) = P(φ(X) | φ(Y ))
+be the φ-pullback of the conditional probability. Let γ > 1. Given a Jordan disk
+V and a measurable set X ⊂ D, let us define the γ-capacity Pγ (X | V ) as follows:
+                                 Pγ (X | V ) = sup Pφ (X | V ),
+where φ ranges over all γ-quasiconformal homeomorphisms V → φ(V ) ⋐ C. Clearly,
+the γ-capacity is a conformal invariant. Let αn = Pγ (Dn | V n ).
+    For n > 0, the set Dn is “uniformly porous” in V n in the following sense: There
+exist K > 0, µ > 0 and η > 0 such that any component W of Dn is contained in
+the nest of two topological disks, W ⊂ W ′ ⊂ W ′′ ⊂ V n , such that:
+       • mod(W ′′ \ W ′ ) ≥ µ;
+       • W ′ is a K-quasidisk;
+       • P(Dn | W ′ ) ≤ 1 − η.
+To obtain such a nest, take the return map gn = gn,c : W → V n , extend it to a
+branched covering ĝn : W ′′ → V n−1 of degree d or 1, and let W ′ be the pullback by
+ĝn of a big intermediate quasidisk U , V n ⋐ U ⋐ V n−1 . Since Dn−1 is not dense in
+U (once U is sufficiently big), the Koebe Distortion Theorem implies that Dn has
+a gap of a definite size in W ′ (compare Lemma B.3 of [AM3]).
+    Uniform porosity implies that αn < 1 for n > 0 (making use of the Besikovic
+Covering Lemma).
+
+=== Section 6.2 continued (lines 1149-1175) ===
+                               ∆n (c) = (gn,c |V∗n (c))−1 (Dn (c))
+   8In what follows we let D
+                             n = Dn (c0 ), and use the similar convention for other objects moving
+over V n+1 .
+   9This kind of rules relating the dynamical and parameter objects are described in [AM3] as
+the Phase-parameter relation. For most purposes, one can use use these rules axiomatically.
+24                ARTUR AVILA, MIKHAIL LYUBICH AND WEIXIAO SHEN
+
+
+are puzzle pieces which are subordinate to depth n+ 1 and hence ∆n (c) is respected
+by the holomorphic motion h. Moreover, for c ∈ S ∩ V n+1 , gn,c (0) ∈ ∆n (c). It
+follows that S ∩ V∗n+1 is contained in the image of ∆n under the phase-parameter
+map χn : V∗n → V∗n+1 . Since this map is γ-quasiconformal for large n, P(S|V∗n+1 ) ≤
+αn by definition of the capacity. Thus, to prove (6.1), it is enough to show that
+(6.2)                                lim sup αn < 1.
+We will obtain this by means of the following simple statistical argument.
+   Let Ωn+1 = (gn | V n+1 )−1 (Dn ). For each connected component W of Ωn+1 , we
+have:
+                                        1
+(6.3)              mod(V n+1 \ W ) ≥ 2 mod(V n−1 \ V n ) ≥ δn.
+                                        d
+   Call a component of Ωn+1 critical if it contains 0 and precritical if its image
+under gn contains 0. Let E n+1 be the union of critical and precritical components.
+If sn = 0 (the central return case) then E n+1 = V n+2 ; otherwise E n+1 consists of
+d + 1 puzzle pieces. In any case, E n+1 is the union of at most d + 1 puzzle pieces
+Wi ⊂ V n+1 , each satisfying (6.3). It follows that
+(6.4)                       Pγ (E n+1 | V n+1 ) ≡ ǫn+1 ≤ e−δn .

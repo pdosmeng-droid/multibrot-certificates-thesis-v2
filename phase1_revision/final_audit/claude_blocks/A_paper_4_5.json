@@ -1,0 +1,46 @@
+{
+  "verdict": "MINOR_REVISION",
+  "issues": [
+    {
+      "id": "A1",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§4 weighted_estimate / smaller_exponent / lower_bound / low_period_check / local_bounds；§5 uniqueness",
+      "problem": "两节内符号重载较多，且有未定义符号：(1) beta_k 是加权因子，smaller_exponent 中 beta_t 又表示 g_t 的不动点（它就等于已定义的 R(t)），另有 beta_par 表示端点；(2) m 同时表示精确周期、根的重数和两根中点（lower_bound 与 low_period_check 均写 m=(alpha+gamma)/2）；(3) R(s) 是逃逸半径函数，local_bounds 中 R(c) 又是约化端点方程的左端，另有 R_q、R_B、R_x；(4) §5 用 C_m 表示 Taylor 系数上界，与 §4 的 C_q、C_q* 冲突；A 同时表示局部首项系数、r_q 下界中的常数、§5 的递推量 A_n 以及定理 A；(5) weighted_estimate 中「轨道因子 T_m」未定义；(6) weighted_estimate 写「§4 在其所讨论的周期范围内给出的无条件上界」，这是节内自指，且 4^{q+1} 本对所有 q≥1 成立，「周期范围」一语含糊。",
+      "suggestion": "把 beta_t 改写为 R(t)；中点改记 c_mid 或 mu；约化端点方程左端改记 R_red 之类；§5 的系数界改记 K_m；删去 T_m 或补上定义；把自指句改为「本节 smaller_exponent 证明的 C_q*≤4^{q+1}（对一切 q≥1）」。"
+    },
+    {
+      "id": "A2",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§4 local_bounds「指定卫星：中心与端点分开」段 vs §5 identity 末段、§5 boundary「对于一般周期，本文尚未给出无需路径资料的身份判据」、§5 correctness_termination「模式与定位」",
+      "problem": "§4 给出一组「严格无路径」的卫星身份充分条件（父端点唯一、闭包含该端点的周期 q 分量唯一、隔离根属于该分量），并称原则上可用实半代数分支与闭包判定核验。这在原则上构成对固定周期可终止的无路径身份判定方案。§5 却称本文未给出一般周期的无路径身份判据，并称严格模式缺少此类判据时不得 ACCEPT。两处对同一问题的状态表述不一致，读者无法判断严格无路径身份究竟属于「方案」还是「未给出」。",
+      "suggestion": "统一口径。建议在 §4 把该段明确标为「方案：原则上可判定，未实现，未给出复杂度与完整正确性证明」；在 §5 boundary 中引用这一方案，说明它是目前唯一的严格无路径身份途径，未实现，故不计入已证判据。也可以在 §5 中精确定义「判据」指已实现或已给出有效证书格式的检验。"
+    },
+    {
+      "id": "A3",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§5 end_to_end_example 第 4 步「身份」",
+      "problem": "算例自称独立认证，但只从「上半平面单根 c(sigma) 随 sigma 连续，c(0)=alpha，c(1)=beta_par」直接得出 beta_ch=beta_par。算例省略了两点：(i) 由 H_3 开且 c([0,1)) 连通，得 c([0,1)) 包含于 H_alpha，因而 c(sigma) 就是该分量乘子为 sigma 的点，即内角零射线；(ii) c(1) 处两个乘子候选为 1 与 14+3i·sqrt3，均不在开单位圆内，故 c(1) 不属于 H_3，从而是该射线的落点即根端点。这两步在 §5 identity 段已证，算例内没有引用。",
+      "suggestion": "在算例第 4 步补一句，引用 identity 段关于 H_3 开集性、分量归属和 c(1)∉H_3 的论证，或简要复述这两步，使「独立认证」名副其实。"
+    },
+    {
+      "id": "A4",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§5 boundary「周期三的 1/3 算例以独立的残量界代替定理 B 的存在半径」",
+      "problem": "算例中的残量界 |F_3(x)|^{1/4} 只给出约 0.33 的存在半径，远大于 rho=1/100，不能用作满足 e+r_w<rho 的存在见证。实际用于证书接口的见证盘是 H_w=D(x,1/120)，它来自小圆上的 Rouché 计数，算例正文也是这样写的。boundary 的概括与正文不符。",
+      "suggestion": "改为「以残量界（粗存在性）和两圆 Rouché 计数（给出满足误差要求的见证盘 r_w=1/120 及隔离）代替定理 B 的存在半径」。"
+    },
+    {
+      "id": "A5",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§5 next_steps 第 2 条「用 §6 的 q=3 算例」",
+      "problem": "q=3 的 1/3 兔形卫星端到端算例位于 §5 end_to_end_example，next_steps 却指向 §6，疑为过时或错误的交叉引用。",
+      "suggestion": "若 §6 没有同一算例，改为「§5 端到端算例」；若 §6 另有对应条目，应注明二者关系，并在 README 随文索引中保持一致。"
+    }
+  ],
+  "summary": "§4、§5 的数学主体经逐项核验无误，作为研究生论文的两节可以答辩。§4 对 C_q*≤Σ_{F,q}≤C_q 两段严格性的分析，加权因子 beta_q、精确周期界与 4^{q+1} 无条件界的证明完整，常数和指数都有依据；B_q 障碍与 −1/4 探针的定位诚实。§5 的证书接口、隔离递推、三值语义与 q=3 自洽身份证明均已核对，包括 psi_3 分解、根集不变恒等式和端点塌缩。待认证计算与 mpmath 非严格复核的标注规范。需要修正的只有记号重载、§4/§5 对严格无路径身份状态的口径不一致、q=3 算例中一处省略的分量归属论证、一处见证来源描述以及一处交叉引用，均为 MINOR。非必须建议：(1) 用 R(s)/2≤1−(2−s)/6 精确积分可得 beta_6^2≤0.4102，即 C_6·beta_6≈14839<4^7=16384，所以 q=6 时加权界比 4^{q+1} 更小。正文只与原 C_q 比较，这本身没有错，但建议同时报告 min{C_q·beta_q, 4^{q+1}}，更清楚地说明当前最优上界。(2) local_bounds 中引用 §3.1 的 ord Q=p+q，请确认 §3.1 中 p、q 的含义与本节（p 为父周期，q=pk）一致。(3) 请仓库维护者确认 README 随文索引已收录 low_period_verify_result.log 与待建的 low_period_check.sage。"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "E12",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "**已独立数值复核，见第六节**",
+      "replacement": "**已获独立高精度数值复核，待严格认证，见第六节**",
+      "note": "将五.2 §4行中的「已独立数值复核」改为「已获独立高精度数值复核，待严格认证」。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "### 3. 复核记录与终审闭环",
+      "note": "当前提供的 README.md 片段在五.2 §5 行处截断，未包含五.3 标题原文，无法提供逐字 anchor，需人工将「### 3. 三方验证与终审闭环」替换为 replacement。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "- **统稿落地完成**：截至 2026-12-05，44 条改善补丁已按 `phase1_revision/claude_review/landing/notation.md` 统一记号并逐字段并入 §4–§7 定稿与中英 README（落地日志见 `phase1_revision/claude_review/landing/landing_run.log` 与 `en_sync.log`，逐条对照见 `phase1_revision/claude_review/improvement_dossier.md`）。",
+      "note": "当前提供的 README.md 片段未包含五.3 末条原文，无法提供逐字 anchor，需人工将该条替换为 replacement。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "Independently numerically cross-checked at high precision; pending rigorous certification",
+      "note": "未提供 README.en.md 文件片段，无法提供逐字 anchor，需人工将五.2 §4 行对应英文状态表述替换为 replacement（并重新渲染 README.en.pdf）。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "### 3. Review Records and Final Sign-off Loop",
+      "note": "未提供 README.en.md 文件片段，无法提供逐字 anchor，需人工将五.3 标题「### 3. Tripartite Verification and Final Sign-off Loop」替换为 replacement。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "- **Unified Landing Completed**: As of 2026-12-05, all 44 improvement patches have been unified under `phase1_revision/claude_review/landing/notation.md` and merged field-by-field into the §4–§7 final drafts and bilingual READMEs (see `phase1_revision/claude_review/landing/landing_run.log` and `en_sync.log` for execution logs, and `phase1_revision/claude_review/improvement_dossier.md` for item-by-item tracking).",
+      "note": "未提供 README.en.md 文件片段，无法提供逐字 anchor，需人工将五.3 末条替换为 replacement，并在中英文 README 修改完成后重新渲染 README.zh.pdf 与 README.en.pdf。"
+    }
+  ]
+}

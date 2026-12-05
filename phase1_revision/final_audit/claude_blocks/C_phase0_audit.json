@@ -1,0 +1,62 @@
+{
+  "verdict": "MINOR_REVISION",
+  "issues": [
+    {
+      "id": "C1",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "proof_audit.md: 总判定「定理B: PASS」;「定理 B · 面积公式、不交性与指数」;「定理 A · 乘子逆映射的使用范围」",
+      "problem": "定理 B 的全局上界依赖外部定理：二次族双曲分支的乘子映射 H→𝔻 为双全纯同构。面积公式需要全盘单射，局部逆不够。审计在条目内把它标为[已知文献结果]，并注明未比对引文全文，但总判定写成无条件的 PASS/[独立复核通过]。同类情形下，A 的卫星唯一性被标为 NEEDS_LIT 并计入 MINOR_GAP，两者处理口径不一致，也不符合修订计划执行规则 6（外部经典定理需核对原始来源及假设）。",
+      "suggestion": "总判定改为「定理B: PASS（以乘子映射一致化定理为外部前提，属[已知文献结果]，引文全文待文献审查核对）」，或给该条目加 NEEDS_LIT/info 标签。数学结论本身无需改动。"
+    },
+    {
+      "id": "C2",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "proof_audit.md:「定理 A · 卫星分岔的逆向量词」与「定理 A · 乘子逆映射的使用范围」",
+      "problem": "条目 2 说端点极限可由结式与连通性得到，不必假设 ψ 在闭盘上单射延拓。这对极限的存在性成立。但条目 1 的识别步骤用到「以 u 为乘子坐标 1 的根点」。在经典根点理论（Douady–Hubbard、Milnor 关于周期轨道与外射线的综述）中，根点定义为乘子映射延拓到闭包后 1 的原像，「每个抛物参数恰为一个双曲分支的根」的证明也用到这一延拓。仅知径向极限 lim_{s→1⁻}ψ_r(s)=u，要推出 u 是 H_r 的根，仍需闭包延拓或等价论证。审计目前只写「待核实唯一性引文」，没有写出实际要用的精确形式，容易让读者以为 A 的外部依赖整体弱于闭盘延拓。",
+      "suggestion": "在 NEEDS_LIT 条目中写出所需事实的精确形式：设 H 为精确周期 pk 的双曲分支，若 lim_{s→1⁻}ψ_H(s)=ψ_a(ζ)，则 H 为指定卫星。注明其经典来源依赖乘子映射到闭包的同胚延拓，并把该延拓与一致化定理、卫星存在性一起列入外部事实清单。条目 2 的表述限定为「极限存在性不依赖延拓」。拒绝方向只需正向事实（指定子分支的径向极限为 u），可单独列出。"
+    },
+    {
+      "id": "C3",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "errata.md: 问题 C 建议替换文本及「残留/待核」",
+      "problem": "替换文本用 s 表示 c₀ 到其他零点距离的下界，用 b 表示 |Q^{(μ)}(c₀)|/μ! 的下界。论文中 s 已是曲线参数（A(s)=ψ_a(ζs)，B_r(s)=ψ_r(s^k)），b 在根间距界中已是平方自由部分的首项，直接落地会产生符号冲突。此外，残留项以[失败阻塞]登记「须核对 M 是否为按点未约化结式」，而修订计划 §2.1 已写出 M(c,t)=Res_z(f_c^q(z)−z, ∂_z f_c^q(z)−t)，proof_audit 的「Q 非零」条目也以此定义为前提，这个阻塞可以解除，或降为与论文原文的一致性核对。数学推导本身（μ≥p 及局部下界）经复核正确。",
+      "suggestion": "改用未被占用的符号（如 β、η）。将阻塞改写为「M 的定义与计划 §2.1 一致，待与论文对应节逐字核对」，核对后改标[独立复核通过]。"
+    },
+    {
+      "id": "C4",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "proof_audit.md 文首证据标签说明与总判定；errata.md 各条标签；Revision_Plan §0 执行规则 2",
+      "problem": "proof_audit 文首定义的证据标签是 VERIFIED/GAP/ERROR/NEEDS_LIT，总判定却用了未定义的 MINOR_GAP 与 PASS。行内中文标签与计划规则 2 的措辞不一致：[本文证明(待复核)] 对应计划的「本文证明（待独立复核）」，[已形式化且编译通过] 对应「已形式化且实际编译通过」，[失败阻塞] 对应「失败/阻塞」。errata 问题 A 把定理 B 标为[本文证明(待复核)]，与 proof_audit 的「定理B: PASS」不一致。两个 Lean 条目放在「定理 A ·」标题下，但内容同时涉及 A 与 B。",
+      "suggestion": "在文首补充总判定取值（PASS/MINOR_GAP 等）的定义。行内标签逐字采用计划规则 2 的措辞。errata 问题 A 改为引用 proof_audit 对 B 的结论。Lean 条目移入独立的「形式化」小节。"
+    },
+    {
+      "id": "C5",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "proof_audit.md:「定理 A · Lean 表格与日志对照」[GAP/warn] 与「runner 实测证据（L0）」",
+      "problem": "GAP 条目称 SatelliteFiberGate.oneFiber 和 m12_endpoint_cert 未出现在 #print axioms 名单中。L0 段又称「补审计：…亦干净」，但没有给出日志出处，GAP 条目也没有相应关闭，同一文件内状态矛盾。L0 段写「全部实际声明仅依赖三公理」，而审计条目只确认了「实际点名的声明」，前者范围更大且没有依据。M12Endpoint.lean 与 m12_endpoint_cert.lean 的文件名差异在 L0 段也未处理。",
+      "suggestion": "写明补审计结果所在的文件与段落（如 axiom_audit.txt 的对应部分）及运行日期，然后把 GAP 条目改为已解决并保留原记录。把「全部实际声明」改为逐名列出已审计的声明。说明两个文件名是重命名还是两个不同文件。"
+    },
+    {
+      "id": "C6",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "Revision_Plan §7「现状」与「具体任务」 vs proof_audit.md「定理 A · Lean 已证范围」及 L0 段",
+      "problem": "计划 §7 列出的审计对象是 SatelliteFiberGate.oneFiber、m12_endpoint_cert、oneFiberBands、truncPairError、truncPairTransfer、main_skeleton，并说附录有三份主要源码和三个未提供源码的伴随声明。proof_audit 点名了 main_certificate，没有提到 main_skeleton 和 truncPairError，并报告编译了七个文件。两份清单无法逐一对应。L0 段也没有记录计划 §7 要求的 Git commit、Lean/Mathlib 版本和运行日期，无法判断编译的是否为发布提交。",
+      "suggestion": "列出七个文件名及 commit、toolchain 信息。在 formalization_matrix 中建立声明对照，说明 main_certificate 与 main_skeleton 的关系以及 truncPairError 的审计状态。未审计的声明标为 NOT RUN。"
+    },
+    {
+      "id": "C7",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "Mandelbrot_Research_Revision_Plan.md: §1、§2 勾选框，§7「现状」，§11 Phase 0",
+      "problem": "proof_audit.md 与 errata.md 已经交付，但计划中的 P0 条目全部未勾选，§7 仍写「发布提交上的审计尚未记录」。读者无法从计划得知 Phase 0 哪些已完成，哪些仍开放（文献对照、卫星唯一性引文、发布提交审计）。",
+      "suggestion": "把计划标为某一日期冻结的任务书，并在文首加状态表，链接 proof_audit.md、errata.md 和日志文件，列出仍开放的项目。或者按实际进度更新勾选框与 §7 现状。"
+    }
+  ],
+  "summary": "Phase 0 审计材料在数学上可靠。我独立复核了 Q₂=(4c−1)(4c+3)³、判别式间距界、σ 与 N 的有效构造、中心 Jacobian、伴随恒等式、面积与 Cauchy–Schwarz 给出的指数 (5q−1)/2、errata B 的区间反例，以及 errata C 的 μ≥p 和局部下界，均成立。定理 A 的总判定 MINOR_GAP 是如实的：唯一未闭合的数学依赖是接受方向所需的经典根点唯一性，已标为 NEEDS_LIT，建议写出它的径向极限形式并列入外部事实清单。端点变体的非常数缺口已给出正确补丁。定理 B 的 PASS 在数学上成立，但应注明以乘子映射一致化定理为外部前提。三条 errata 的独立判断与替换文本正确：Remark 3.10 的等价改写、区间判决（宽度小于 d 充分，半径小于 d 不充分），以及撤回仅依赖 k 的重数猜想，都没有问题。Lean 部分没有被过度声称为主定理的形式化。需要修订的是标签口径、Lean 证据段的内部矛盾与清单对齐，以及修订计划的状态描述，都属小修。作为答辩委员，我的意见是小修后可通过。"
+}

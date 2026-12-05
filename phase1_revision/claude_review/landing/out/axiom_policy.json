@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "field": "axiom_policy",
+  "task": 8,
+  "patches": [
+    "imp_8_e1",
+    "imp_8_f0",
+    "ft_g1"
+  ],
+  "text": "验收判据：记 $\\mathsf{DeclSet}$ 为待审计的声明集，包含全部声称已证明的声明；记 $\\mathsf{AxAllow}$ 为公理白名单，即本文明确许可的基础公理名集合。对每条声明 $\\delta\\in\\mathsf{DeclSet}$，以 `#print axioms` 取得其传递公理依赖集 $A(\\delta)$。公理审计通过当且仅当每条声明均有有效输出（共 $|\\mathsf{DeclSet}|$ 份），且白名单外的公理数满足\n\\[\n\\left|\\left(\\bigcup_{\\delta\\in\\mathsf{DeclSet}} A(\\delta)\\right)\\setminus\\mathsf{AxAllow}\\right|=0.\n\\]\n漏项或命令报错不得按空集计。$\\mathsf{AxAllow}$ 须为 Lean 4 / Mathlib 的三项标准基础公理 `propext`、`Classical.choice`、`Quot.sound` 所成集合的子集，具体准入范围以本文的明确许可为准。通过审计要求每个 $A(\\delta)\\subseteq\\mathsf{AxAllow}$，不要求 $A(\\delta)$ 为空。绝对禁项包括 `sorryAx`、`Lean.ofReduceBool`、`Lean.trustCompiler` 以及一切用户自定义未证 `axiom`。\n\n执行时，在独立审计文件中导入目标模块，按源码中的全限定名对 §7 所列六个目标逐条运行 `#print axioms`；对每条声明 $\\delta$ 保留原始输出，并核对差集 $A(\\delta)\\setminus\\mathsf{AxAllow}$ 是否为空。`sorry`、`admit` 留在证明项中的占位依赖表现为 `sorryAx`；严禁使用 `native_decide`（其在 Lean 4 中绕过内核归约，所依赖的编译器信任公理随版本或实现而异，可能是 `Lean.ofReduceBool`、`Lean.trustCompiler` 或两者）。对上述任一绝对禁项，包括任何用户自定义未证公理，无论直接使用还是经导入引理间接使用，均判失败；不要求两种编译器信任公理同时出现。只搜索源码关键词不能代替传递依赖审计。反之，清单合规也不能为绕过内核检查的构建背书；不得用跳过验证或引入白名单外信任公理的手段充当证明。\n\n据既有编译与审计记录，7 份文件已用 Lean 4.33.1 编译，所报告的 `#print axioms` 输出未见 `sorry` 或 `admit` 的占位依赖，也未见自定义未证公理。本节引用该记录，未重新执行编译或公理审计。公理合规只针对声明按其实际类型所证明的命题：`main_skeleton` 的端点身份、间隙、截断误差是显式前提，不是全局公理。保留前提时可认定为已证的条件式；在这些前提对具体对象得到合规证明之前，不得据此认定无条件主定理已证。"
+}

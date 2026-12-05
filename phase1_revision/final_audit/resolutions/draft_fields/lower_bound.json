@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "field": "lower_bound",
+  "task": 5,
+  "issues": [
+    "A1"
+  ],
+  "text": "单根极限：固定根 $\\alpha\\in Z_q$。在 $\\alpha$ 的充分小的穿孔邻域内，$\\alpha$ 是 $c$ 的唯一最近根，故 $d_1(c)=|c-\\alpha|$（$Z_q$ 只有一个根时无须限制邻域）。由 $F_q(c)=(c-\\alpha)(F_q'(\\alpha)+O(c-\\alpha))$，当 $c\\to\\alpha$ 时，商 $R_q(c)=d_1(c)/|F_q(c)|$ 趋于 $1/|F_q'(\\alpha)|$。逐根取极限再取最大，得 $C_q^*\\ge\\max_{\\alpha\\in Z_q}1/|F_q'(\\alpha)|$。\n\n更强的有限可算下界：对 $q\\ge2$，令 $r_\\alpha=\\tfrac12\\min_{\\gamma\\in Z_q\\setminus\\{\\alpha\\}}|\\gamma-\\alpha|$，并令 $k_\\alpha$ 为满足 $F_q^{(k_\\alpha+1)}(\\alpha)\\ne0$ 的最小正整数（至多为 $N_q-1$）。则\n\\[\nC_q^*\\ \\ge\\ \\max_{\\alpha\\in Z_q}\\frac{1}{|F_q'(\\alpha)|}\n\\sqrt{1+\\left(\\frac{r_\\alpha^{k_\\alpha}|F_q^{(k_\\alpha+1)}(\\alpha)|}{(k_\\alpha+1)!\\,|F_q'(\\alpha)|}\\right)^2}\n\\ >\\ \\max_{\\alpha\\in Z_q}\\frac{1}{|F_q'(\\alpha)|}.\n\\]\n\n证明：在 $|w|=r_\\alpha$ 上，$\\alpha$ 仍为 $\\alpha+w$ 的最近根之一，故 $R_q(\\alpha+w)=|g_\\alpha(w)|$，其中 $g_\\alpha(w)=w/F_q(\\alpha+w)$ 在补去原点奇点后于 $|w|<2r_\\alpha$ 上全纯。其常数项为 $1/F_q'(\\alpha)$，首个非常数项为 $-F_q^{(k_\\alpha+1)}(\\alpha)w^{k_\\alpha}/((k_\\alpha+1)!\\,F_q'(\\alpha)^2)$。圆周上 $|g_\\alpha|^2$ 的最大值不小于其平均值；由圆周上不同次幂的正交性，在平均值中仅保留上述两项的模平方即得所示下界。每根的增强项均非零，故对最大的单根倒导数模也确为严格改善。$q=1$ 时，商 $R_1(c)$ 恒为 $1$，不能严格改善。\n\n另一直接取样界：对 $q\\ge2$，取 $Z_q$ 中距离最近的一对根 $\\alpha,\\gamma$，令 $c_{\\rm mid}=(\\alpha+\\gamma)/2$ 为其中点。由三角不等式，无第三根到 $c_{\\rm mid}$ 的距离比 $\\alpha,\\gamma$ 到 $c_{\\rm mid}$ 的距离更小，故由 $F_q$ 的首一乘积式，\n\\[\nC_q^*\\ge R_q(c_{\\rm mid})=\\frac{2}{|\\alpha-\\gamma|\\displaystyle\\prod_{z\\in Z_q\\setminus\\{\\alpha,\\gamma\\}}|c_{\\rm mid}-z|},\n\\]\n其中乘积遍历其余根。该界在 $q=2$ 时给出精确值 $2$；一般只作下界，不假设中点最优。",
+  "was_len": 1366
+}

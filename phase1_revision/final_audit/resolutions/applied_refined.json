@@ -1,0 +1,100 @@
+{
+  "applied": [
+    {
+      "id": "A5",
+      "idx": 0,
+      "file": "phase1_revision/unified_certificate.md"
+    },
+    {
+      "id": "C2",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md"
+    },
+    {
+      "id": "C4",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md"
+    },
+    {
+      "id": "C4",
+      "idx": 1,
+      "file": "phase0_revision/proof_audit.md"
+    },
+    {
+      "id": "C5",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md"
+    },
+    {
+      "id": "C6",
+      "idx": 0,
+      "file": "phase0_revision/proof_audit.md"
+    },
+    {
+      "id": "C4",
+      "idx": 2,
+      "file": "phase0_revision/errata.md"
+    },
+    {
+      "id": "D4",
+      "idx": 0,
+      "file": "phase0_revision/axiom_audit.txt"
+    },
+    {
+      "id": "D4",
+      "idx": 1,
+      "file": "phase0_revision/axiom_audit.txt"
+    },
+    {
+      "id": "D4",
+      "idx": 2,
+      "file": "phase0_revision/axiom_audit.txt"
+    },
+    {
+      "id": "D5",
+      "idx": 0,
+      "file": "phase0_revision/axiom_audit.txt"
+    },
+    {
+      "id": "E16",
+      "idx": 0,
+      "file": "README.md"
+    },
+    {
+      "id": "E16",
+      "idx": 1,
+      "file": "README.md"
+    },
+    {
+      "id": "E18",
+      "idx": 0,
+      "file": "README.md"
+    },
+    {
+      "id": "E3",
+      "idx": 0,
+      "file": "README.md"
+    },
+    {
+      "id": "E4",
+      "idx": 0,
+      "file": "README.md"
+    },
+    {
+      "id": "E5",
+      "idx": 0,
+      "file": "README.md"
+    },
+    {
+      "id": "E5",
+      "idx": 1,
+      "file": "README.md"
+    },
+    {
+      "id": "E7",
+      "idx": 0,
+      "file": "README.md"
+    }
+  ],
+  "failed": []
+}

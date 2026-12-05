@@ -1,0 +1,54 @@
+{
+  "verdict": "MINOR_REVISION",
+  "issues": [
+    {
+      "id": "B1",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§6 phase1_result7: experiment_discipline「原始定理 A 的执行门槛」段；benchmarks ①；runner_checklist ④；boundary 第2段",
+      "problem": "§6 多处称定理 A 的先验 N 原式、取整条件和最终判决不等式“尚未列明”，并以此把原始 A 基线记为 NOT RUN。定理 A 及 §3.2、§5 属于本文本身，终稿出现这句话有两种可能：一是过时的流程措辞，原式其实已在前文给出；二是定理 A 本身没有给出显式 N。两种情形对 §6 的含义不同。前者应直接引用式号。后者意味着“严格无路径基线”原则上无法按原定理执行，不只是缺一份待补的规格。",
+      "suggestion": "若 §3.2/§5 已给出 N，在 §6 写明式号、所依赖的参数及取整规则，并删去“尚未列明”。若定理 A 只有存在性或含未显式化的常数，则在 §6 明确说明基线依赖哪些未显式常数，据此改写 NOT RUN 的原因。“规格齐备后先检验 q=2、q=3”的执行顺序也应改为条件句。"
+    },
+    {
+      "id": "B2",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: axiom_policy 第1段（AxAllow 的定义）及第3段；blockers；boundary 第3段",
+      "problem": "审计判据依赖白名单 AxAllow，但正文只规定它是 {propext, Classical.choice, Quot.sound} 的子集，“具体准入范围以本文的明确许可为准”，本文却没有任何地方给出这一许可。因此 blockers 与 boundary 中“符合既定公理政策 / 符合许可集”的结论无法核对。另外，记录摘要只写了未见 sorryAx 与自定义公理，没有说明对绝对禁项 Lean.ofReduceBool、Lean.trustCompiler 的检查结果。",
+      "suggestion": "明确写出 AxAllow。基于 Mathlib 实数的证明通常三项都会用到，建议取 AxAllow={propext, Classical.choice, Quot.sound}。记录摘要应逐项说明对全部禁项（含 Lean.ofReduceBool、Lean.trustCompiler）的检查结果。若原记录未覆盖某项，写明“记录未覆盖”。"
+    },
+    {
+      "id": "B3",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: formalization_matrix 首段“仅 main_skeleton 的条件依赖结构已确认”；对照 coverage_audit“逐字附有 #check @ 输出的目标数为 0/6”",
+      "problem": "首段称 main_skeleton 的条件依赖结构“已确认”。但 coverage_audit 承认包括 main_skeleton 在内六项均未附签名，该结论只来自既有记录的转述，“已确认”超出了随文证据。其余五行的环节归属按名称暂拟，章节因此尚未建立任何基于签名的映射。",
+      "suggestion": "将措辞改为“据既有记录，main_skeleton 为以端点身份、间隙、截断误差界为前提的条件式骨架；签名尚未随文附出”。取得 B4 所述清单后，附上 main_skeleton 的 #check @ 原文，并按形参逐项填写对照表。五个暂拟项改按签名确定归属，无法对应的从矩阵移除。"
+    },
+    {
+      "id": "B4",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: formalization_matrix 第2–6行“所属文件及命名空间待核实”；coverage_audit；blockers“该记录未绑定发布提交与依赖锁”；README 随文文件索引",
+      "problem": "五个声明在本仓库中，但论文与索引都没有给出它们的文件路径和全名。公理审计的受审声明清单和逐声明 #print axioms 原始输出都未发布。7/7 编译记录也没有绑定提交（commit）、lean-toolchain 与 lake-manifest.json。因此读者无法独立复现编译与审计结果，也无法核对表中引用的声明。",
+      "suggestion": "仓库维护者补一份 Lean 声明索引，列出全名、文件路径和行号。将记录中每份文件的编译日志及每个受审声明的 #check @、#print、#print axioms 原始输出存入仓库，注明对应的提交哈希、lean-toolchain 与 lake-manifest.json，并在 §7 与 README 中链接。这些工作不改动 .lean 源文件。"
+    },
+    {
+      "id": "B5",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§6 phase1_result7: strict_decision 末段（phase0_revision/Mandelbrot_Research_Revision_Plan.md“20 项字段”）；next_steps 第1条“查核尚缺的记录字段原表”",
+      "problem": "strict_decision 要求实验记录采用内部任务书路径下原表的 20 项字段，名称与顺序以原表为准。正文没有列出这些字段，也没有说明该文件是否随公开仓库发布。next_steps 第1条“查核尚缺的记录字段原表”又暗示原表缺失或尚未核对，与 strict_decision 的确定性引用不一致。",
+      "suggestion": "核实该文件在公开仓库中的实际路径并给出链接。最好在 §6 附录或 README 中原样列出 20 项字段名及顺序，使论文自足。按实际情况统一 next_steps 第1条的措辞：原表已在则删去“尚缺”；不在则把 strict_decision 的引用改为待补状态。"
+    },
+    {
+      "id": "B6",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: next_steps（整体格式）及其第3条“指定端点 a、b … b − a”",
+      "problem": "§7 的 next_steps 是单引号的 Python 式列表，不是合法 JSON；§6 的 next_steps 是双引号 JSON 数组。若下游按 JSON 解析，§7 会失败。此外，next_steps 用 a、b 表示端点，而 original_first 用 u、v。a 在 §6 中又表示父中心，同一符号在两节含义不同。",
+      "suggestion": "统一为双引号 JSON 数组。端点记号与 original_first 保持一致，改为 u、v，避免与 §6 的父中心 a 冲突。"
+    }
+  ],
+  "summary": "§6 的核心命题 6.Q3 证明完整，常数与不等式经逐项笔算复核无误。其无路径卫星身份证书可以作为本节的严格贡献：用 Rouché 定理在整个闭乘子盘上隔离根，再由连通性与根点位置确定整个子分量的归属。一般周期的半代数真值构造、q=4,5,6 的矩阵计数、射线角与 tuning 标签、资源下界（8m+9 位分母）以及定理 B 的基准常数（Σ_{F,3}∈(2.16,2.18)、样本下界 27/23）均正确。各节把未运行项如实记为 NOT RUN 或数学预期，没有把方案说成实测。§7 正确区分了条件式骨架与无条件定理、编译通过与前提成立、局部前提与全局公理。间隙判据及泰勒尾界的纸面证明成立，指数不可改进的例子恰当。主要不足在于形式化映射只是状态报告，以及若干证据与表述缺口：定理 A 中 N 的规格状态、公理白名单未定义、声明清单与审计日志未发布。这些均为小修，不影响数学结论。非必须建议：(1) q=3 六格判决所用的接受规则是“候选为 𝒰_i 内唯一中心”，由 (ii) 给出，并不是 strict_decision ① 的实例，因为 r_T=1/4>r_I=1/16，宜在 §6 点明二者关系。(2) SymPy 结式片段与 finiteGapGuard 草案均未执行，建议运行后把输出附入仓库，届时可把相应措辞由“可复核”改为“已复核”。本审稿意见未运行任何代码或 Lean。"
+}

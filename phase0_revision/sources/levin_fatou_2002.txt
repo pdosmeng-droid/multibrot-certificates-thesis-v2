@@ -1,0 +1,1011 @@
+FUNDAMENTA
+MATHEMATICAE
+   171 (2002)
+
+
+
+
+        On an analytic approach to the Fatou conjecture
+                                            by
+
+                            Genadi Levin (Jerusalem)
+
+
+    Abstract. Let f be a quadratic map (more generally, f (z) = z d + c, d > 1) of the
+complex plane. We give sufficient conditions for f toP
+                                                     have no measurable invariant linefields
+                                                               n 0
+on its Julia set. We also prove that if the series     n≥0 1/(f ) (c) converges absolutely,
+then its sum is non-zero. In the proof we use analytic tools, such as integral and transfer
+(Ruelle-type) operators and approximation theorems.
+
+
+    1. Statements and remarks. The Fatou conjecture says that every
+rational map can be approximated by hyperbolic rational maps. We focus on
+the family of quadratic polynomials. It follows from a general result [MSS]
+that a quadratic polynomial f can be approximated by hyperbolic quadratic
+polynomials if and only if f has no (measurable) invariant linefield on its
+Julia set. Thus the Fatou conjecture is reduced to the problem whether f
+can carry such a linefield. For the quadratic family, the Fatou conjecture is
+also equivalent to the following conjectural picture: every component of the
+interior of the Mandelbrot set consists of hyperbolic maps; the latter would
+also follow from a stronger MLC (“Mandelbrot set is locally connected”)
+conjecture [DH].
+    In what follows we fix a quadratic polynomial f (z) = z 2 + c such that
+the Julia set J of f is connected, and f has no attracting or parabolic
+periodic orbits. (For the basic definitions and necessary background see e.g.
+[CG], [Mc].)
+    Denote by
+          c0 = 0,     c1 = f (0) = c,     c2 = f 2 (0) , . . . , cn = f n (0), . . .
+the forward iterates of the critical point c0 = 0. By the assumptions, all cn
+are in J.
+
+    2000 Mathematics Subject Classification: 37F10, 30D05, 37C30.
+    Preprint versions of this article were circulating since December, 2000. Corollary 1(b)
+and Theorem 2 were included in the January 2001 and May 2001 versions respectively.
+
+                                           [177]
+178                                        G. Levin
+
+   Introduce the following sequence of (complex) measures νn . Let δx be
+the measure of mass 1 concentrated at the point x (Dirac’s measure). For
+any n > 0, set                   n
+                              1 X        1
+                       νn =                      δc ,
+                             ∆n     (f k−1 )0 (c) k
+                                           k=1
+where
+                                       1                         1
+                    ∆n = 1 +                    + ... +                      ,
+                                    |f 0 (c)|              |(f n−1 )0 (c)|
+so that the total variation of the measure νn is 1.
+    Theorem 1. Assume that f admits an invariant linefield on its Julia
+set J. Assume that
+(∗)                               (f ni −1 )0 (c)∆ni → ∞
+along a sequence ni → ∞. Then the sequence of measures νni tends to zero
+in the weak topology.
+    If cni → c0 then νni → 0 without the assumption (∗) (which holds auto-
+matically in this case).
+      Note that
+                                                    i −1
+                                                   nX
+                        ni −1 0
+                  |(f        ) (c)|∆ni = 1 +               |(f k )0 (cni −k )|.
+                                                    k=1
+We do not know of any example of a non-hyperbolic quadratic map for which
+(∗) is not true. (Natural candidates are maps with non-locally connected
+Julia sets.) Note however that condition (∗) arises naturally in the proof of
+Theorem 1, so it makes sense to study it separately. It turns out that the
+same method as in the proof of Theorem 1 works (in the case cni → c0 ) to
+prove that if (∗) does not hold then f has no linefields (see Remark 3 and
+Theorem 2).
+   Remark 1. Each νn is a discrete complex measure of total variation 1.
+Therefore, νni → 0 means (informally speaking) that there are a lot of
+cancellations in the limit.
+
+P If the increasing     sequence ∆n , n > 0, is bounded (i.e. the series
+  n≥0 1/|(f  )
+            n 0
+                (c)| converges to a finite limit ∆) then (f n )0 (c) → ∞, and, by
+Theorem 1, if f has an invariant linefield, then the sequence νn converges
+to the zero measure. On the other hand, in this case νn converges to the
+measure                             ∞
+                                 1 X         1
+                           ν=                        δc ,
+                                ∆       (f k−1 )0 (c) k
+                                        k=1
+
+which is non-zero (it is purely atomic). Therefore, we have the first part of
+the following
+                                Fatou conjecture                            179
+
+   Corollary 1. Assume that the series
+                         X         1
+                             |(f n−1 )0 (c)|
+                               n≥1
+
+converges. Then:
+   (a) f has no invariant linefields on its Julia set.
+   (b) the series
+                              X         1
+                                   (f n−1 )0 (c)
+                                n≥1
+
+converges to a non-zero number S∗ 6= 0.
+    Remark 2. Corollary 1(a) is not new: in [BS] and in [R-L] stronger
+results are shown, which imply in particular that the area of J is zero.
+Moreover, in [R-L] it is proved that the Mandelbrot set is locally connected
+at such c. Note however that the methods of [BS], [R-L] are very different
+from ours: the authors use sharp distortion estimates as well as probabilistic
+and geometric considerations.
+    Let us comment on part (b) of Corollary 1. Although our proof of Corol-
+lary 1(b) is analytic, it has the following geometrical interpretation. Denote
+by c0n the derivative of f n (0) (which is a polynomial in c) with respect to
+the parameter c at the point c. Then the statement of Corollary 1(b) means
+that c0n /(f n−1 )0 (c) → S∗ 6= 0 as n → ∞.
+P A particular       case of Corollary 1(b) (namely, for c such that the series
+   n>0 |(f ) (c)|        converges) is proved in [R-L] (by geometrical consid-
+           n 0     −1/2
+
+erations). The quantity S∗ arises naturally in [R-L] as a similarity factor
+between the Mandelbrot set around such a c, and the corresponding Julia
+set.
+    See also Section 4, Remark 13.
+    Remark 3. Having Corollary 1, we can assume in Theorem 1 that ∆n →
+∞. In particular, condition (∗) holds if the sequence (f ni −1 )0 (c) stays away
+from zero. Moreover, the following statement shows that if cni → c0 and
+condition (∗) does not hold then f has no invariant linefields. (This implies,
+for example, that if cni → c0 then (∗) can be dropped in the statement of
+Theorem 1). Note in this regard that if cni does not tend to the critical
+point c0 for any sequence ni (i.e. c0 is not recurrent) then it is well known
+that f has no invariant linefields.
+   Theorem 2. (a) If cni → c0 and the sequence (f ni −1 )0 (c)∆ni does not
+tend to infinity, then f has no invariant linefields.
+   (b) Let (c−n )n≥1 be a sequence of pre-images of the critical point c0 = 0:
+                      f (c−n ) = c−(n−1) ,   n = 1, 2, . . .
+180                                    G. Levin
+
+If
+                              ∞
+                              X
+                                    |(f n )0 (c−n )| < ∞
+                              n=1
+then f has no invariant linefields, and moreover ,
+                                  X∞
+                      S ∗ := 1 +      (f n )0 (c−n ) 6= 0.
+                                      n=1
+    Remark 4. S 6= 0 has similar geometric meaning to S∗ 6= 0. Namely,
+                    ∗
+
+c0−n (f n )0 (c−n ) → −S ∗ 6= 0 as n → ∞, where c0−n is the derivative with
+respect to c.
+   We prove that similar results hold for renormalizations of f . Given a set
+E, define
+                           1       X             1
+                νn,E =                                   δc ,
+                         ∆n,E               (f k−1 )0 (c) k
+                                    1≤k≤n, ck ∈E
+
+where
+                                       X                1
+                        ∆n,E =                                      .
+                                                  |(f k−1 )0 (c)|
+                                 1≤k≤n, ck ∈E
+
+      Then we have:
+    Theorem 10 . Assume that f admits an invariant linefield on its Julia
+set J. Let J 0 ⊂ J be the Julia set of a renormalization f p : J 0 → J 0 of f .
+If (f ni −1 )0 (c)∆ni ,J 0 → ∞ for a sequence ni → ∞, then the sequence of
+measures νni ,J 0 tends to zero in the weak topology.
+      As above, we have
+      Corollary 10 . Assume that the series
+                             X             1
+                                     |(f n−1 )0 (c)|
+                                   0
+                             n≥1, cn ∈J
+
+converges. Then f has no invariant linefields on its Julia set.
+      We derive Theorems 1 and 10 from the propositions below.
+      Introduce the following notations:
+                                   1               1
+            S1 = 1, Sn = 1 + 0         + . . . + n−1 0 ,   n > 1;
+                                 f (c)          (f   ) (c)
+let Q(c0 ) = 0, Q(c1 ) = 1, and in general
+                                                                                     
+                                                         1                   1
+    Q(cn ) = (f n−1 )0 (c)Sn = (f n−1 )0 (c) 1 +              + . . . +                .
+                                                      f 0 (c)           (f n−1 )0 (c)
+For the meaning of the values Q(cn ), see Remark 6(a).
+      The following statements are of independent interest.
+                                   Fatou conjecture                           181
+
+   Proposition 1. Assume that f admits a non-trivial invariant linefield
+on its Julia set J. Then:
+   (a) there exists M1 such that
+                         |Q(cn )| ≤ M1 ,     n = 1, 2, . . . ;
+   (b) the sequence Q(cn ) extends to a continuous function Q on the plane
+which has the following properties:
+        • there is a constant K (which depends only on f ) so that, for every
+          x, y ∈ C,
+                    |Q(x) − Q(y)| ≤ K|x − y| log |x − y|−1 ;
+        • Q is holomorphic outside J;
+        • for every point z of the plane such that (f n )0 (z) → ∞ as n → ∞,
+                                      X∞
+                                              1
+                           Q(z) = −
+                                      n=1
+                                          (f )0 (z).
+                                            n
+
+
+   Proposition 1 immediately implies
+    Proposition 2. Assume that f has an invariant linefield on J. Then
+the function which is defined outside J by the latter formula extends uniquely
+to a continuous function on the plane, namely, to the function Q.
+   Note that the geometrical meaning of Propositions 1–2 will become trans-
+parent in view of Remark 12 of Section 2.
+    Corollary 2. Assume that f has a non-trivial invariant linefield on J.
+If (f ni )0 (c) → ∞ along a sequence ni → ∞, then
+                               1                1           M1
+          |Sni +1 | = 1 +           + . . . + ni 0    ≤                → 0.
+                            f 0 (c)          (f ) (c)   |(f ni )0 (c)|
+In particular , if (f n )0 (c) → ∞ as n → ∞, then
+                               1             1
+                      1+ 0         + ... + n 0     + . . . = 0.
+                             f (c)        (f ) (c)
+   Remarks. 5. The approach in Section 2 is somewhat similar to [Mak],
+where probably for the first time the function µ
+                                               b is used to study the problem.
+A difference with [Mak] is that I derive and use a functional equation for
+b (see Section 2; Proposition 1 of this paper was proved before I became
+µ
+acquainted with [Mak]).
+   Proposition 1 strengthens Theorem B of [Mak] (being applied to the
+quadratic polynomials).
+    6. Note that part (a) of Proposition 1 (but not part (b) or Proposition 2
+or Proposition 30 (b) below) follows immediately from the following two facts,
+where the first one is easy to verify, and the second one is well known:
+182                                  G. Levin
+
+    (a) Q(cn ) = c0n , where, as in Remark 2, c0n denotes the derivative of f n (0)
+with respect to c;
+    (b) the family of polynomials f n (0) is normal at c (if f has an invariant
+linefield).
+    7. All the results (except for Propositions 1 and 2) and their proofs
+hold without any changes if we replace the assumption: “f has an invariant
+linefield on its Julia set” by a weaker assumption: “the sequence Q(cn ) is
+bounded” (for the meaning of the values Q(cn ), see Remark 6(a)).
+    8. Our approach carries over to non-quadratic maps as well. More ex-
+actly, all results and proofs hold for z d + c, d > 1. (Then, in Theorem 10 ,
+the set J 0 can be the Julia set of a generalized renormalization as well.) For
+other rational maps, some modifications of the method are needed.
+    To prove the main results of the paper, i.e. Theorems 1 and 10 , and
+Corollary 1(b), we introduce and study the following sequence of functions:
+for every n ≥ 1, let
+                     1          1                        1
+         φn (z) =        + 0             + . . . + n−1 0             ,
+                  z − c1  f (c)(z − c2 )          (f  ) (c)(z − cn )
+which is a holomorphic function outside J.
+      Proposition 3. Assume that f has an invariant linefield on J.
+   (a) Let V be a neighborhood of J such that U = f −1 (V ) is contained
+in V . There exists a constant M2 , which depends only on f and V , such
+that, for all n,
+                                              M2
+                          |φn (z)| dσz ≤                 .
+                                         |(f n−1 )0 (c)|
+                        V \U
+
+Here dσ is the Lebesgue measure on the plane.
+    (b) For every compact set K on the plane such that K ∩ J = ∅, there
+exists a constant M3 , depending only on f and K, such that, for all n and
+every z ∈ K,
+                                           M3
+                           |φn (z)| ≤                 .
+                                      |(f n−1 )0 (c)|
+      In particular,
+    Corollary 3. Assume that f has an invariant linefield on its Julia
+set J. Assume also that (f ni −1 )0 (c) → ∞ along a sequence ni → ∞. Then
+the sequence of functions φni tends to zero uniformly on compact subsets of
+C \ J.
+   Making use of the same ideas as in the proof of Proposition 3, we can
+substantially refine the statements above as follows. Roughly speaking, we
+show that all statements hold for the renormalizations of f . To be more
+                                 Fatou conjecture                              183
+
+precise, let ω denote the ω-limit set of the critical point of f . Call a bounded
+domain Ω on the plane a Y-domain if the boundary of Ω intersects the Julia
+set J at finitely many points a, and every such a is (pre)periodic under f .
+(One can assume that ∂Ω outside J consists of finitely many arcs of external
+rays and equipotentials of f ; in what follows, Y-domains will be finite unions
+of Yoccoz puzzle pieces of f .)
+    Remark 9. It follows from a theorem of Yoccoz (see [H]) that a quadra-
+tic polynomial with an invariant linefield has to be infinitely renormalizable.
+For an appropriate construction of the puzzle structure for infinitely renor-
+malizable maps see e.g. [Le]. On the other hand, our approach carries over
+to non-quadratic maps as well (see Remark 8).
+    Proposition 4. Assume that f has an invariant linefield on J. Then
+for every Y-domain Ω with closure disjoint from ω, there exists a constant
+M5 , depending only on f and Ω, such that, for all n and every z ∈ Ω,
+                                             M5
+                             |φn (z)| ≤                 .
+                                        |(f n−1 )0 (c)|
+    To put the latter statement in the right context, observe that the compact
+set ω ⊂ J is disjoint from the set of all (pre)periodic points of f (the latter set
+is dense in J). Indeed, it is known that otherwise J has zero area. In partic-
+ular, the boundary of the Y-domain Ω is always disjoint from ω, and we can
+assume in Proposition 4 that Ω itself is disjoint from ω. It also shows that ω
+is a proper subset of J. More exactly, denote by Y (ω) the intersection of all
+covers of ω by puzzle pieces. Then the compact set Y (ω) ⊂ J is also disjoint
+from the set of (pre)periodic points of f . Note that if J happens to be locally
+connected, then Y (ω) = ω and ω is a Cantor set (otherwise the boundary
+of a puzzle piece would intersect an arc in ω at a (pre)periodic point).
+    Let us draw two corollaries.
+   Corollary 4. Assume that f has an invariant linefield on J. For every
+compact set K on the plane such that K ∩ Y (ω) = ∅, there exists a constant
+M , depending only on f and K, such that, for all n and every z ∈ K,
+                                             M
+                            |φn (z)| ≤                 .
+                                       |(f n−1 )0 (c)|
+   In turn, this implies that the same estimates hold for parts of φn corre-
+sponding to renormalizations of f !
+   Namely, given a set E, define
+                                  X                   1
+                  φn,E (z) =                                      ,
+                                           (f k−1 )0 (c)(z − ck )
+                              1≤k≤n, ck ∈E
+                                  X               1
+                     Sn,E =                                  .
+                                             (f k−1 )0 (c)
+                              1≤k≤n, ck ∈E
+184                                   G. Levin
+
+    Proposition 30 . Assume that f has an invariant linefield on J. Let
+J 0 ⊂ J be the Julia set of a renormalization f p : J 0 → J 0 of f . Then:
+    (a) For every compact set K on the plane such that K ∩ J 0 = ∅, there
+exists a constant M6 such that, for all n and every z ∈ K,
+                                            M6
+                        |φn,J 0 (z)| ≤                 .
+                                       |(f n−1 )0 (c)|
+      (b) There exists a constant M7 such that, for every n,
+                                                M7
+                             |Sn,J 0 | ≤                   .
+                                           |(f n−1 )0 (c)|
+
+P Remark       10. For example, if (f ) (c) → ∞, then not only the sum
+                                           n 0
+
+   n≥0 1/(f  )
+            n 0
+                (c) is zero, but any subseries with indices corresponding to
+a renormalization of f also has zero sum. Note that it is not clear how to
+derive all these properties for the renormalization of the map f using the
+corresponding properties of another quadratic map to which the renormal-
+ization of f is quasi-conformally conjugate.
+    Acknowledgements. I thank Peter Makienko for useful discussions
+and for pointing out Lemma 7; Alex Eremenko, Benjamin Weiss, Feliks Przy-
+tycki for useful discussions; and Sebastian van Strien for careful reading of
+part of the manuscript and for stimulating and helpful comments. I would
+also like to thank the referee for suggesting a shorter proof of Lemma 6.
+Part of this work was done during my visit to the Institute of Mathematics,
+Polish Academy of Sciences, Warsaw (first half of October, 2000). I thank
+the Institute for invitation and hospitality.
+
+   2. Proof of Proposition 1. Assume that f does have a measurable
+invariant linefield on J. Then the area of J is positive, and there is a function
+µ defined almost everywhere on J such that
+(1)            |µ(z)| = 1   on a subset of J of positive measure,
+(2)                  µ(f (z)) = (f 0 (z)/|f 0 (z)|)2 µ(z)      a.e.
+Define also
+(3)                               µ=0          off J.
+Consider the so-called Cauchy transform of µ:
+                                     µ(w)
+                               b(z) =
+                               µ           dσw ,
+                                     z−w
+where the integral is taken over the whole plane.
+    Lemma 1. The function µ b(z) is defined for every z, is bounded and con-
+tinuous on the plane (holomorphic outside J); moreover , there is a constant
+                                      Fatou conjecture                         185
+
+K such that
+                                b(z2 )| ≤ K|z1 − z2 | log |z1 − z2 |−1
+                       µ(z1 ) − µ
+                      |b
+for every z1 , z2 .
+   Proof. All these properties of the Cauchy transform of an L∞ function
+with compact support are standard and can be easily verified.
+   Complement to Lemma 1. It can be shown that µ    b satisfies a stronger
+Zygmund condition: there is M such that, for every z, h,
+                         µ(z + h) + µ
+                        |b          b(z − h) − 2b
+                                                µ(z)| ≤ M |h|.
+   In what follows, an important role is played by the following formula:
+            X                                                 
+                           1              1      1       1
+(∗∗)                                 =              +           .
+                  [f 0 (w)]2 (z − w)   f 0 (z) u − c f (z) − u
+             f (w)=u
+
+It can be easily derived e.g. by applying the Residue Theorem to the integral
+(2πi)−1 Γ [f 0 (w)(f (w) − u)(z − w)]−1 dw, where Γ is a contour around the
+infinity.
+    (Note that all this holds also for f (z) = z d + c, with any integer d ≥ 2.)
+      Lemma 2. µ
+               b satisfies the following functional equation:
+(4)                          f 0 (z)b
+                                    µ(z) − µ
+                                           b(f (z)) = −b
+                                                       µ(c).
+    Proof. We use the property (2) of µ, make a change of variable u = f (w)
+in the integral which defines µ  b, and then use the identity (∗∗):
+                    X             1
+   µb(z) = µ(u)                             dσu
+                         [f 0 (w)]2 (z − w)
+                 f (w)=u
+                                            
+             1               1           1              1
+         = 0       µ(u)           +             dσu = 0 (b  µ(f (z)) − µ
+                                                                       b(c)).
+           f (z)          u − c f (z) − u             f (z)
+      Lemma 3. µ
+               b(c) 6= 0.
+    Proof. Assume the contrary. Then from the functional equation (4) we
+see that µb(z) = µb(f n (z))/(f n )0 (z), n > 0. If z 6∈ J, then f n (z) → ∞, and
+we get µ
+       b(z) = 0 off J. Since µ  b is continuous on the plane and J is nowhere
+dense, µ
+       b is identically zero. But µ is a generalized derivative of µ b with respect
+to z [Ah], hence, it is zero as well, a contradiction.
+      Now we can normalize µ
+                           b: define
+(5)                                Q(z) = µ
+                                          b(z)/b
+                                               µ(c).
+Thus we have
+(6)                   f 0 (z)Q(z) − Q(f (z)) = −1        for every z.
+186                                    G. Levin
+
+   Remark 11. This functional equation (with a spectral parameter before
+Q(f (z))) has already been studied in [LSY] as an equation for the Cauchy
+transform of eigenvectors of the adjoint operator of some Ruelle operator
+T (see below) which was defined in [LSY] for hyperbolic maps. See also
+Remark 13 and references there.
+      Lemma 4. (a) Q(0) = 0.
+      (b) If for some z, (f n )0 (z) → ∞ as n → ∞, then
+                                                            
+                                     1            1
+                    Q(z) = − 0          + ... + n 0     + ... .
+                                  f (z)        (f ) (z)
+   (c) Q(cn ) is indeed equal to (f n−1 )0 (c)(1 + 1/f 0 (c) + . . . + 1/(f n−1 )0 (c))
+(consistent with the definition in the Introduction).
+   Proof. It follows from (2) that µ is an even function. J is symmetric
+with respect to the origin. Hence,
+                                   µ(w)
+                           b(0) =
+                           µ            dσw = 0.
+                                    w
+This proves (a).
+   (b)–(c) follow from the functional equation (6) for Q(z).
+      Parts (a)–(b) of Proposition 1 follow immediately from Lemmas 1 and 4.
+    Remark 12. In fact, for any z ∈ C, Q(z) has a transparent geometrical
+meaning. Recall [MSS] that since f (z) = fc (z) = z 2 + c has an invariant
+linefield, there is a neighborhood W of c such that, for every b
+                                                               c ∈ W , the maps
+                       2
+fc (z) and fcb(z) = z +b  c are conjugate by a quasi-conformal homeomorphism
+hcb of the plane. Moreover, for a.e. z ∈ C, the dilatation
+                                  ∂hcb(z)  ∂hcb(z)
+                                    ∂z        ∂z
+is holomorphic in b   c. The interpretation of Q(z) is now the following: for
+every z,
+                                        ∂hcb(z)
+                                Q(z) =              .
+                                           ∂bc cb=c
+In order to prove this, we set P (z) = (∂hcb(z)/∂b     c)|cb=c and then observe
+the following. By the theory of quasi-conformal mappings [Ah], P (z) is a
+continuous function on the plane. On the other hand, we check that if z is
+outside the Julia set of fc , P (z) is holomorphic in z, bounded at infinity,
+and satisfies the same functional equation (6). All this follows easily from
+the expression of hcb outside the Julia set as Bcb−1 ◦ Bc (z), where Bcb is the
+Böttcher coordinate of fcb outside its Julia set. Another way to see that
+P satisfies (6) is to differentiate the identity hcb(fc (z)) = [hcb(z)]2 + b
+                                                                           c with
+respect to b
+           c.
+                                             Fatou conjecture                                             187
+
+   3. Proof of Proposition 3. For every function g which is defined and
+holomorphic outside J, define
+                                  X     g(w)
+                       (T g)(z) =                ,
+                                      (f 0 (w))2
+                                                  f (w)=z
+
+which is again a holomorphic function outside J.
+   Lemma 5.
+                                     (T φn )(z) = φn + Rn (z),
+where
+                                     1   1        Sn+1
+                   Rn (z) =                   ·
+                                              −
+                              (f n )0 (c)
+                                     z − cn+1     z − c1
+                              1                 cn            Sn
+                          = n−1 0     ·                     −
+                           (f   ) (c) 2(z − c)(z − cn+1 ) z − c
+                                                 
+                              1              1           Sn
+                          = n−1 0     ·T            −       .
+                           (f   ) (c)      z − cn      z−c
+    Proof. Let ga (z) = 1/(z − a), where a ∈ J is a parameter, and z is not
+in J. The identity (∗∗) means that
+                                                        
+                                 1         1         1
+                (T (ga ))(z) = 0    ·            −        .
+                              f (a)     z − f (a) z − c1
+Then the desired formulae are easily verified.
+    Choose a bounded neighborhood V of J such that U = f −1 (V ) is con-
+tained in V .
+    Now we use an idea which is somewhat similar to [Ts]. We can write
+                  |φn (z)| dσz =             |(T φn )(z) − Rn (z)| dσz
+           V \J                      V \J
+                                              X     |φn (w)|
+                               ≤                               dσz +             |Rn (z)| dσz
+                                                    |f 0 (w)|2
+                                     V \J f (w)=z                         V \J
+
+                               =             |φn (z)| dσz +           |Rn (z)| dσz .
+                                     U \J                      V \J
+
+Therefore,
+           |φn (z)| dσz ≤            |Rn (z)| dσz
+    V \U                      V \J
+                                         1                     1                                dσz
+                         ≤                               T          dσz + |Sn |
+                              |(f n−1 )0 (c)|                z − cn                           |z − c1 |
+                                                  V \J                                 V \J
+                                         1                 dσz                        dσz
+                         ≤                                         + |Sn |                    .
+                              |(f n−1 )0 (c)|            |z − cn |                  |z − c1 |
+                                                  U \J                       V \J
+188                                          G. Levin
+
+      Given the domain V , find a constant M4 such that, for every a ∈ V ,
+                                             dσw
+                                                   ≤ M4 .
+                                           |w − a|
+                                       V
+
+Then
+                                                                            
+                                                          1
+(∗∗∗)                   |φn (z)| dσz ≤ M4                             + |Sn | .
+                                                    |(f n−1 )0 (c1 )|
+                 V \U
+
+Assume (from now on) that f has an invariant linefield on J. Then, by
+Proposition 1(a), |Sn | ≤ M1 /|(f n−1 )0 (c1 )|. Therefore,
+                                                           M2
+                                 |φn (z)| dσz ≤                         ,
+                                                      |(f n−1 )0 (c1 )|
+                          V \U
+
+where M2 = M4 (1 + M1 ), which proves part (a) of Proposition 3.
+   To prove part (b), note that any compact set K disjoint from J can be
+covered by finitely many domains of the form V \ f −1 (V ), where V is as in
+part (a). Therefore, part (b) will be an immediate consequence of (a) and
+the following well known simple fact.
+   Lemma 6. Let Ω be a domain of the plane, and K ⊂ Ω a compact set.
+Then there exists a constant M such that for every function g holomorphic
+in Ω, and every z ∈ K,
+                                 |g(z)| ≤ M         |g(w)| dσw .
+                                                Ω
+
+      Proof. Let δ be the distance between K and ∂Ω. For z ∈ K, we have
+                                   1
+                          g(z) = 2         g(w) dσw ,
+                                  πδ
+                                               D(z,δ)
+so
+                           1                                  1
+               |g(z)| ≤                    |g(w)| dσw ≤                 |g(w)| dσw ,
+                          πδ 2                               πδ 2
+                                 D(z,δ)                             Ω
+
+                                   2
+and we can take M = 1/(πδ ).
+
+   4. Proof of Theorem 1 and Corollary 1(b). So, we assume that f
+has an invariant linefield on J, and that
+                                  (f ni −1 )0 (c)∆ni → ∞.
+Recall that
+                                           1                   1
+                        ∆n = 1 +                 + ... +                 ,
+                                       |f 0 (c)|         |(f n−1 )0 (c)|
+                                 Fatou conjecture                         189
+
+                                     n
+                                 1 X      1
+                         νn =                     δc .
+                                ∆n   (f k−1 )0 (c) k
+                                    k=1
+
+   Introduce functions ψn defined and holomorphic outside J as follows:
+                                     1
+                           ψn (z) =     φn (z).
+                                    ∆n
+Then one can write
+                                      dνn (w)
+                           ψn (z) =           .
+                                       z−w
+                                          J
+
+On the other hand, it follows from Proposition 3(b), and the assumption,
+that the sequence ψni tends to zero uniformly on compact sets outside J.
+Since the total variation of each measure νn is equal to 1, every subsequence
+of νn contains a converging subsubsequence. So, we have to prove that if a
+subsequence of νni converges to a measure ν, then ν = 0. From the above
+we deduce that the function
+                                    dν(w)
+                                     z−w
+                                    J
+is equal to zero for every z outside J.
+    The following statement was pointed out to me by P. Makienko (cf. [Ga,
+Ch. 2, Th. 8.1]):
+   Lemma 7. Let m be a complex measure on the plane with a compact
+support K such that any continuous function on K can be uniformly ap-
+proximated by rational functions with poles outside K. If
+                                   dm(w)
+                                         =0
+                                   z−w
+outside K, then m = 0.
+   Proof. If r is any rational function as above, then choosing a contour γ
+enclosing K close enough to K and applying Fubini’s theorem shows that
+                           1     r(w)       1            dm(z)
+   r(z) dm(z) = dm(z)                 dw =       r(w) dw       dz = 0.
+                          2πi γ z − w      2πi γ         z−w
+If now g is continuous on K, for any ε > 0 find r as above such that
+|g(z) − r(z)| < ε/|m| on K, where |m| is the total variation of m. Then
+| g(z) dm(z)| ≤ | r(z) dm(z)| + ε = ε. Thus g dm = 0 for any continuous
+function on K, and the statement follows.
+    Since f has an invariant linefield, the Julia set J does not separate the
+plane. Therefore, by Mergelyan’s theorem [Ga] the compact set K = J
+satisfies the condition of Lemma 7. As a consequence, we conclude that
+ν = 0.
+190                                    G. Levin
+
+   Let us prove Corollary 1(b) by contradiction. Assume that the sequence
+Sn converges to zero. Introduce the following (complex) measure:
+                                     ∞
+                                     X   1
+                              ν0 =               δc .
+                                    (f k−1 )0 (c) k
+                                k=1
+                                                P
+The definition is correct, because the series k>0 1/|(f k−1 )0 (c)| converges.
+Now define
+                                        dν 0 (w)
+                              φ(z) =             .
+                                        z−w
+                                         J
+
+Then:
+   (1) φ is a holomorphic function in each component of C \ J, and φ is
+locally integrable on the plane.
+      Since Sn → 0, the formula of Lemma 5 shows that
+      (2) T φ = φ off J.
+   Claim. For every quadratic polynomial f , the conditions (1)–(2) above
+imply φ = 0 off J.
+    Proof. Let Ω be a component of C \ J. We prove that φ = 0 on Ω. If
+Ω is the unbounded component, then we choose an open set V in Ω such
+that U = f −1 (V ) is a subset of V and V \ U is a non-empty open set.
+We know that T φ = φ implies V |φ| dσ ≤ U |φ| dσ, i.e. V \U |φ| dσ = 0,
+hence, bySLemma 6, φ = 0 on Ω. If Ω is a bounded component of C \ J,
+set VΩ = n≥0 f −n (Ω). If Ω is not periodic (just eventually periodic), then
+VΩ \ f −1 (VΩ ) = Ω. Then again Ω |φ| dσ = 0, and φ = 0 on Ω. Finally, let
+Ω be a periodic component of period p > 0: f p (Ω) = Ω. Then Ω is a Siegel
+disc, and f −1 (Ω) consists of two different components, one of which is not
+periodic. By the above, φ = 0 on this component. Since T φ = φ, this implies
+that φ(f p (w))[(f p )0 (w)]2 = φ(w) for every w ∈ Ω. Conjugating f p with an
+irrational rotation, we see that again φ = 0 on Ω. The claim is proved.
+    Thus φ = 0 outside J. By [Ga, Ch. 8, Corr. 8.4], the compact set J
+satisfies the condition of Lemma 7. By Lemma 7, ν 0 = 0, a contradiction.
+    Remark 13. Corollary 1(b) can be generalized at least in two directions.
+One of them is the generalization to rational functions which satisfy the
+summability condition at the critical points in the Julia set. Let us describe
+another one. Namely, let us show that under the condition of Corollary 1,
+for any complex number λ such that |λ| ≤ 1, we have
+                                                      ∞
+                                                      X      λn
+                 D(λ) 6= 0,    where     D(λ) = 1 +                   .
+                                                      n=1
+                                                          (f n )0 (c)
+                                   Fatou conjecture                       191
+
+The proof is essentially the same as above: fix λ with |λ| ≤ 1, and let
+                                   ∞
+                                   X               λk−1
+                      φλ (z) =                                      .
+                                         (f k−1 )0 (c)(z − c   k)
+                                   k=1
+
+If D(λ) = 0, then λ·T φλ = φλ , and hence φλ = 0 off J, again a contradiction
+with Lemma 7 (see also proof in the next section). This proof even shows
+that D(λ) 6= 0 inside the circle of convergence without the summability
+condition, provided |λ| ≤ 1. Note that D is the Fredholm determinant of
+the (Ruelle) operator T in an appropriate function space (cf. [LSY], [LSY1],
+[Le1], [ELS]).
+
+   5. Proof of Theorem 2. We prove first part (b) and then derive (a)
+from (b). So, assume that the series
+                                X
+                            1+       (f n )0 (c−n )
+                                     n≥1
+
+converges absolutely, and denote by S ∗ its sum. Introduce the function
+                                        ∞
+                                     1 X (f n )0 (c−n )
+                       φ− (z) =       +                 ,
+                                     z n=1 z − c−n
+defined and holomorphic outside J. Now we continue as in the proofs above.
+First, check that
+                                              S∗
+                      (T φ− )(z) = φ− (z) −        .
+                                            z − c1
+Assume now that S ∗ = 0. Then T φ− = φ− . Applying the Claim from the
+previous section, we find that φ− = 0 outside J. On the other hand,
+                                                 dν− (w)
+                                φ− (z) =
+                                                  z−w
+with the measure                         X
+                       ν− = δc0 +              (f n )0 (c−n )δc−n ,
+                                         n≥1
+
+a contradiction with Lemma 7.
+    Thus we have proved that S ∗ 6= 0.
+    To finish the proof of part (b), we assume that f does have an invariant
+linefield, and show that this implies S ∗ = 0. Indeed, then the functional
+equation (6) for the function Q gives us
+                      n−1
+                      X
+                 1+         (f k )0 (c−k ) = −(f n )0 (c−n )Q(c−n ).
+                      k=1
+192                                        G. Levin
+
+      P
+Since n≥1 |(f n )0 (c−n )| < ∞, it follows that (f n )0 (c−n ) → 0. Clearly, by
+Proposition 1, Q is bounded. Hence, (f n )0 (c−n )Q(c−n ) → 0, and we con-
+clude that S ∗ = 0, a contradiction.
+   To derive (a) from (b), assume that there is M such that, for every i,
+                                                i −1
+                                               nX
+              |(f ni −1 )0 (c)|∆ni = 1 +                |(f k )0 (cni −k )| < M.
+                                                  k=1
+Using the standard diagonal procedure and passing to a subsequence, one
+can assume that, for every k, the sequence cni −k converges to some point
+c−k so that f (c−k ) = c−(k−1) , k ≥ 1, and c0 = 0. It is easy to see that
+                                    ∞
+                                    X
+                               1+         |(f k )0 (c−k )| ≤ M,
+                                    k=1
+because for every fixed N ,
+              N
+              X                                        N
+                                                        X                        
+         1+         |(f k )0 (c−k )| = lim        1+          |(f k )0 (cni −k )| ≤ M.
+                                       i→∞
+              k=1                                       k=1
+It remains to apply part (b).
+
+    6. Proof of Proposition 4. Let Ω be a Y-domain and a be a point of
+∂Ω ∩ J. Since the point a is (pre)periodic, there exists a sequence of puzzle
+pieces of f which shrink to a. Therefore and because of Proposition 3(b), it
+is enough to prove the statement assuming that Ω is one of the puzzle pieces
+disjoint from ω. Moreover, one can assume that there is a neighborhood Ω 0
+of Ω also disjoint from ω. Hence, every φn is holomorphic in Ω 0 (ω contains
+all cj ). In view of Lemma 6, it is enough to find a constant M such that, for
+all n,
+                                               M
+                          |φn (z)| dσz ≤                  .
+                                          |(f n−1 )0 (c)|
+                           Ω
+(Strictly speaking, the required estimate will then hold not for Ω itself but
+for the puzzle pieces inside Ω.)
+    We estimate the latter integral, say I, in two steps.
+   Step 1. First, we express Ω as a union of pairwiseT disjoint sets Ek \Ek+1 ,
+k = 0, 1, . . . (such that Ek+1 ⊂ Ek ), and the rest k≥0 Ek , which is a set of
+zero area. Hence,
+                                               ∞
+                                               X
+                                |φn (z)| dσz =    Ik
+                                Ω                        k=0
+where
+                               Ik =               |φn (z)| dσz .
+                                      Ek \Ek+1
+                                  Fatou conjecture                            193
+
+Second, for every k we find an open set Vk such that
+                                           M8
+                               Ik ≤                     Ck ,
+                                      |(f n−1 )0 (c1 )|
+where M8 is an absolute constant, and
+                                                    dσz
+                                Ck = sup                    .
+                                       j>0        |z − cj |
+                                             Vk
+
+It is easy to see that the supremum is finite.
+    Step 2. Then we show that Ck tends to zero at least exponentially fast
+as k → ∞.
+    Steps 1–2 will prove the statement.
+    To construct the sets Ek and Vk , we need some general (and well known)
+properties of first return maps.
+    Let E be any open set. Denote by DE the set of points x such that there
+is n > 0 so that f n (x) ∈ E. Then define the first return map RE : DE → E
+to E as
+                               RE (x) = f p (x),
+where p > 0 is the minimal n as above. From now on E will be a collection
+of disjoint puzzle pieces. Then every component of DE is either disjoint from
+or contained in E. Define
+                      0                        ∞         0
+                     DE = DE ∩ E,             DE = DE \ DE ,
+                                        0              0
+and let fE be the restriction of RE to DE . Note that DE = fE−1 (E). Let also
+V (E) = E ∪ DE = E ∪ DE . The following two lemmas are quite standard
+                            ∞
+
+and easy to verify:
+   Lemma 8.
+   1. f −1 (V (E)) ⊂ V (E).
+                                  0
+   2. V (E) \ f −1 (V (E)) = E \ DE .
+   Lemma 9.
+              −1    0
+   1. DDE0 = RE  (DE  ).
+   2. RDE0 = RE |R−1 (D0 ) .
+                    E    E
+
+                                          0                     0
+   Step 1. Define now E0 = Ω, E1 = DE       0
+                                              , . . . , E k = DE  k−1
+                                                                      , . . . Then
+                                    −1                       −k
+Ek ⊂ Ek−1 . From Lemma 9, DEk = RE (Ek ) and Ek = fE (Ω). Set further
+                                           −1
+Vk = V (Ek ) = Ek ∪ DEk . Then Vk = Ek ∪ RE    (Ek ). From Lemma 8,
+              f −1 (Vk ) ⊂ Vk    and Vk \ f −1 (Vk ) = Ek \ Ek+1 .
+194                                               G. Levin
+
+      This allows us to repeat an estimate of the proof of Lemma 5 and write
+        Ik =              |φn (z)| dσz
+               Ek \Ek+1
+                     1                            dσz          M1                     1
+          ≤                                              +                                   dσz
+               |(f n−1 )0 (c1 )|                |z − cn | |(f n−1 )0 (c1 )|        |z − c1 |
+                                   f −1 (Vk )                                 Vk
+
+                    M8
+          ≤                      Ck ,
+               |(f n−1 )0 (c1 )|
+where M8 = M1 + 1 is an absolute constant (depending on f ), and
+                                                               dσz
+                                        Ck = sup                       .
+                                                  j>0        |z − cj |
+                                                        Vk
+
+This finishes Step 1.
+                                                                        T
+    Step 2. Let us prove the statements about the measure of the set k≥0 Ek
+and the estimates of Ck . Let U be any component of DEk . Then an iterate f q
+of f maps U univalently onto Ω, and, moreover, a neighborhood U 0 of U onto
+the neighborhood Ω 0 of Ω. Therefore, the distortion of f q on U is bounded
+uniformly over all U and all k. If now W is the union of all components
+of DEk+1 which are contained in the component U of DEk , then U \ W is
+mapped by f q onto Ω \ E1 with uniformly bounded distortion. Hence, if |A|
+denotes the area of a set A, there is a universal λ0 between 0 and 1 such that
+|U \ W | > λ0 |U |.TIn particular, it follows that |Ek | < (1 − λ0 )k |Ω|, k > 0.
+This shows that k≥0 Ek has zero area.
+    Let us pass to the estimate of Ck . The set Vk consists of infinitely many
+components Uik , i ∈ Λk . Denote by Li,k the Euclidean distance between
+Uik and the set ω (which contains all cj ), and by di,k the diameter of Ui,k .
+Bounded distortion considerations show that there is an absolute positive
+constant λ1 such that Li,k > λ1 di,k for all k and i. Let d(A, b) denote the
+distance between a set A and a point b. Then, for each cj and all z ∈ Uik ,
+                                                                
+                    k                   k          Li,k       1
+    |z − cj | < d(Ui , cj ) + di,k < d(Ui , cj ) +      ≤ 1+      d(Uik , cj ),
+                                                   λ1         λ1
+and, hence,
+                                 |Uik |                dσz         |Uik |
+                          λ2                ≤                  ≤              ,
+                               d(Uik , cj )        k
+                                                     |z − cj |   d(Uik , cj )
+                                                 Ui
+
+where λ2 = 1/(1 + 1/λ1 ). Therefore,
+                                                         dσz
+                               λ2 Σ(k, j) ≤                      ≤ Σ(k, j),
+                                                       |z − cj |
+                                                  Vk
+                                     Fatou conjecture                        195
+
+where
+                                           X          |Uik |
+                            Σ(k, j) =                            .
+                                          i∈Λk
+                                                    d(Uik , cj )
+Since
+                                                      dσz
+                                  Ck = sup
+                                         j>0        |z − cj |
+                                               Vk
+
+is finite, we see that
+                                  Σ(k) = sup Σ(k, j)
+                                           j>0
+
+is finite as well, and
+                              λ2 Σ(k) ≤ Ck ≤ Σ(k)
+for every k ≥ 0. Let us estimate Σ(k + 1)/Σ(k). Let Urk+1 be     Pall compo-
+nents of Vk+1 which are contained in Uik . Then we know that r |Urk+1 | ≤
+(1 − λ0 )|Uik |. On the other hand, for every cj and every r, d(Urk+1 , cj ) ≥
+d(Uik , cj ). Hence, Σ(k + 1, j) ≤ (1 − λ0 )Σ(k, j), and finally
+                 Σ(k + 1) ≤ (1 − λ0 )Σ(k) ≤ (1 − λ0 )k Σ(0),
+that is,
+                           X             X                 Σ(0)
+                                  Ck ≤         Σ(k) ≤           .
+                                                            λ0
+                           k≥0           k≥0
+
+This completes Step 2 and the proof of Proposition 4.
+
+    7. Proof of Corollary 4, Proposition 30 , and Theorem 10 . Corol-
+lary 4 is an immediate consequence of Proposition 4 because any compact set
+K outside Y (ω) is covered by finitely many puzzle pieces which are disjoint
+from Y (ω).
+    Let us prove Proposition 30 . Given a compact set K outside J 0 , find a
+puzzle piece Ω such that the closure of Ω is disjoint from K, J 0 is contained in
+the closure of Ω, and Ω contains only those iterates of the critical point which
+are inside J 0 . Let γ = ∂Ω. Note that γ ∩ Y (ω) = ∅. Then, by Corollary 4,
+there is M such that for all n and z ∈ γ,
+                                           M
+                           |φn (z)| ≤                 .
+                                      |(f n−1 )0 (c)|
+Therefore, for any a ∈ K we can write
+                                    1    φn (z)           M6
+                 |φn,J 0 (a)| =                 dz ≤                 ,
+                                   2πi γ a − z       |(f n−1 )0 (c)|
+
+with M6 = (2π)−1 LM/d(K, γ), where L is the length of γ and d(K, γ) is
+the distance between the disjoint compact sets K and γ.
+196                                        G. Levin
+
+       In the same way, we estimate
+                                            1
+                                Sn,J 0 =         φn (z) dz.
+                                           2πi γ
+This proves (a)–(b).
+    Theorem 10 is proved similarly to the proof of Theorem 1 using Propo-
+sition 30 (a).
+
+
+                                        References
+
+[Ah]       L. Ahlfors, Lectures on Quasiconformal Mappings, Van Nostrand, 1966.
+[BS]       H. Bruin and S. van Strien, Expansion of derivatives in one-dimensional dynam-
+           ics, preprint, Sept. 2000.
+[CG]       L. Carleson and T. Gamelin, Complex Dynamics, Springer, 1993.
+[DH]       A. Douady et J. H. Hubbard, Étude dynamique des polynômes complexes, Partie
+           I , Publ. Math. Orsay 84–2, 1984.
+[ELS]      A. Eremenko, G. Levin and M. Sodin, On the distribution of zeros of a Ruelle
+           zeta-function, Comm. Math. Phys. 159 (1994), 433–441.
+[Ga]       T. Gamelin, Uniform Algebras, Prentice-Hall, 1969.
+[H]        J. H. Hubbard, Local connectivity of Julia sets and bifurcation loci: three theo-
+           rems of J.-C. Yoccoz , in: Topological Methods in Modern Mathematics (Stony
+           Brook, NY, 1991), Publish or Perish, 1993, 467–511.
+[Le]       G. Levin, On backward stability of holomorphic dynamical systems, Fund. Math.
+           158 (1998), 97–107.
+[Le1]      —, On Mayer’s conjecture and zeros of entire functions, Ergodic Theory Dynam.
+           Systems 14 (1994), 565–574.
+[LSY]      G. Levin, M. Sodin and P. Yuditskiı̆, Ruelle operators with rational weights for
+           Julia sets, J. Anal. Math. 63 (1994), 303–331.
+[LSY1]     —, —, —, A Ruelle operator for a real Julia set, Comm. Math. Phys. 141 (1991),
+           119–132.
+[Mak]      P. Makienko, Remarks on Ruelle operator and invariant line fields problem,
+           preprint, July 2000.
+[Mc]       C. McMullen, Complex Dynamics and Renormalization, Ann. of Math. Stud.
+           135, Princeton Univ. Press, 1994.
+[MSS]      R. Mañé, P. Sad and D. Sullivan, On the dynamics of rational maps, Ann. Sci.
+           École Norm. Sup. 16 (1983), 193–217.
+[R-L]      J. Rivera-Letelier, Rational maps with decay of geometry: rigidity, Thurston’s
+           algorithm and local connectivity, Stony Brook preprint 2000/9.
+[Ts]       M. Tsujii, A simple proof for monotonicity of entropy in the quadratic family,
+           Ergodic Theory Dynam. Systems 20 (2000), 925–933.
+
+Institute of Mathematics
+The Hebrew University
+Givat Ram 91904, Jerusalem, Israel
+E-mail: levin@math.huji.ac.il
+
+                                  Received 23 August 2001
+

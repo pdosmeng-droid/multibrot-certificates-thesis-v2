@@ -1,0 +1,35 @@
+{
+  "id": "D3",
+  "ops": [
+    {
+      "file": "center_jet.lean",
+      "anchor": "import Mathlib\n\nopen scoped BigOperators",
+      "replacement": "import Mathlib\n\n/-!\n## Lean 声明与正文命题的次数对应\n\n正文中的命题只有在 Lean 声明覆盖相应映射次数且其余假设均满足时，才记为已形式化。\n对所有 `d ≥ 2` 陈述的命题，若引用 `center_jet.lean`、`orbit_tube.lean`、\n`return_box.lean`、`short_return_cover.lean` 的相应声明或 `tower_weight.lean` 的动力学应用，\n形式化范围注明为“Lean 已核验 `d = 2` 的相应情形”。\n`escape_layers.lean` 中对 `d ≥ 2` 量化的声明覆盖其逃逸层结论，\n`multibrot_r1_h1.lean` 中对 `d ≥ 2` 量化的声明覆盖其 `r = 1, h = 1` 情形。\n\n本文件的 `P c n` 对应正文的 \\(F_n(c)\\)。迭代次数 `n` 可变，映射次数固定为二。\n`step_prod` 逐步使用平方差公式，`return_prod` 将所得乘积按长度 `p` 分块，两式对任意交换环成立。\n推广到一般次数时，单步差分因子应由恒等式\n\\(x^d-y^d=(x-y)\\sum_{i=0}^{d-1}x^{d-1-i}y^i\\) 给出。\n-/\n\nopen scoped BigOperators",
+      "note": "在模块说明中给出正文引用 Lean 声明时的次数标注，并说明 step_prod 和 return_prod 的适用范围。"
+    },
+    {
+      "file": "orbit_tube.lean",
+      "anchor": "theorem orbit_tube (c h : ℂ)",
+      "replacement": "/-- `orbit_tube` 对应正文在映射次数 `d = 2` 时的轨道管估计。`z` 按\n\\(z\\mapsto z^2+c\\) 迭代。推广到一般次数时，须按 \\(z\\mapsto z^d+c\\) 重新核验轨道管估计。 -/\ntheorem orbit_tube (c h : ℂ)",
+      "note": "在轨道管定理处标明次数，并指出该范围来自 z 的递推式。"
+    },
+    {
+      "file": "return_box.lean",
+      "anchor": "theorem orbit_error {n : ℕ}",
+      "replacement": "/-- `orbit_error` 对应正文在映射次数为二时的返回估计。参数 `d : ℕ → ℂ` 表示沿轨道的切向量序列，\n假设 `hs` 给出递推 \\(d_{j+1}=2a_jd_j\\)，其中 \\(2a_j\\) 是二次映射在 \\(a_j\\) 处对动力变量的导数。\n若映射次数记为 \\(d\\)，推广时相应的导数因子为 \\(d a_j^{d-1}\\)。 -/\ntheorem orbit_error {n : ℕ}",
+      "note": "在返回估计处区分 Lean 参数 d 与正文的映射次数，并标明假设 hs 中导数因子的来源。"
+    },
+    {
+      "file": "short_return_cover.lean",
+      "anchor": "noncomputable def srF (c : ℂ) : ℕ → ℂ",
+      "replacement": "/-- `srF` 按 \\(z\\mapsto z^2+c\\) 迭代。使用 `srF` 的 `main` 对应正文在映射次数 `d = 2` 时的\n短返回覆盖结论，其中 `q` 取 2、3 或 4。推广到一般次数时，须按 \\(z\\mapsto z^d+c\\) 重新核验覆盖结论。 -/\nnoncomputable def srF (c : ℂ) : ℕ → ℂ",
+      "note": "在 srF 定义处标明短返回覆盖声明的映射次数及其参数 q 的取值。"
+    },
+    {
+      "file": "tower_weight.lean",
+      "anchor": "-- Slots 0, 1..3, 4..9 have relative periods 2, 3, 4 respectively.",
+      "replacement": "-- Slots 0, 1..3, 4..9 have relative periods 2, 3, 4 respectively.\n-- `main` 的数值权重估计使用 `towerQ` 给定的子块数和覆盖假设中的半径比。\n-- 在正文的动力学应用中，子块数 1、3、6 分别取自二次族精确周期 2、3、4 的中心数，故该应用标为 d = 2。\n-- 将权重估计用于其他次数时，须验证该次数的子块数和半径比满足所用估计。",
+      "note": "在槽位说明处区分数值估计的假设与二次族动力学应用的次数范围。"
+    }
+  ]
+}

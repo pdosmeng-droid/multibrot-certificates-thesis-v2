@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "body": {
+    "patches": [
+      {
+        "anchor_text": "Complete mapping table of \"Paper Theorem — Lean Declaration — Mathematical Object — Unverified Premises,\" auditing the actual coverage and axiom policy of 6 declarations; accurately cites the 7 passing Lean builds without overclaiming full formalization.",
+        "replacement": "A mapping and to-be-verified list of 6 target declarations; only the conditional dependency structure of `main_skeleton` is confirmed. The actual coverage of the other five remains to be verified, as their complete type signatures are unavailable; their proof obligations cannot be taken as discharged from declaration names alone. The cited 7 passing Lean builds do not constitute a full formalization of Theorems A/B.",
+        "note": "ft_i1: English §V.2 §7 row, matches §VI.5"
+      },
+      {
+        "anchor_text": "3. **Conditional Results and Undecided Questions (Workstream B)**:",
+        "replacement": "3. **Conditional Results and Undecided Questions (Workstream B)**:\n   - §5 is a conditional combination of the Phase 0 interfaces A and B, not an independent proof of A or B. Each invocation presupposes the original statement of the relevant interface; for a concrete input, its conclusion may be cited only after all applicability conditions of the original statement have been verified. The closed-disk difference-quotient isolation and prime-factor period filtering in §5 still hold under their stated hypotheses. If the conditions required by a particular invocation are unverified, that invocation yields no decision; absent an independent criterion, the result remains `INCONCLUSIVE` and cannot be used to exclude a candidate.",
+        "note": "ft_m4: keep English §VI item-3 heading, insert paragraph beneath"
+      },
+      {
+        "anchor_text": "20-field logging schema",
+        "replacement": "20-field logging schema (field names and order follow the [original task sheet](phase0_revision/Mandelbrot_Research_Revision_Plan.md))",
+        "note": "ft_s2: English §V.2 §6 row phrase"
+      }
+    ]
+  }
+}

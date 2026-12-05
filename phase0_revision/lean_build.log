@@ -1,0 +1,23 @@
+=== Lean build log (L0 reproduction) ===
+date_utc: 2026-12-04T21:16:42Z
+lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean_path_entries: 9
+files: /workspace/thesis_repo/lean/*.lean（Phase 0 历史路径）
+note: 本轮终审已对全部 15 个归档源码真实全量编译（15/15 通过），结果见 phase1_revision/final_audit/lean_audit/
+
+===== multibrot_gemini_porosity.lean =====
+'MultibrotGeminiPorosity.null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotGeminiPorosity.frontier_null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code=0
+
+===== multibrot_r1_h2_limb_tube.lean =====
+'MultibrotR1H2LimbTube.groupedLimsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code=0
+
+===== multibrot_r1_neutral_window.lean =====
+'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code=0
+
+
+

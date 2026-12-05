@@ -1,0 +1,29 @@
+{
+  "id": "A5",
+  "ops": [
+    {
+      "file": "phase1_revision/unified_certificate.md",
+      "anchor": "用 §6 的 q=3 算例",
+      "replacement": "用 §5 端到端算例（q=3 的 1/3 兔形卫星）",
+      "note": "依据修正文本引用的原句定位到 §5 next_steps 第 2 条；若核对 phase1_revision/experiment_report.md 后确认 §6 确有对应 q=3 基准测试条目，请改为「以 §5 端到端算例（q=3 兔形卫星）对接 §6 周期 3–6 实验方案中的对应 q=3 测试项」。"
+    },
+    {
+      "file": "phase1_revision/experiment_report.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "原文片段未提供，无法给出可靠 anchor；需人工核对 §6 中是否存在对应 q=3 的基准测试条目，以确定 §5 next_steps 第 2 条的具体表述。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "原文片段未提供，无法给出可靠 anchor；需人工核对「随文文件索引」中关于 §5（unified_certificate.md）与 §6（experiment_report.md）的条目描述，确保定位一致并按流程重渲染 README.zh.pdf。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "原文片段未提供，无法给出可靠 anchor；需人工核对「随文文件索引」中关于 §5（unified_certificate.md）与 §6（experiment_report.md）的英文条目描述，确保定位一致并按流程重渲染 README.en.pdf。"
+    }
+  ]
+}

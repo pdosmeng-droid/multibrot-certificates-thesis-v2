@@ -1,0 +1,1360 @@
+                                            Multipliers of periodic orbits of quadratic polynomials
+                                                           and the parameter plane
+arXiv:math/0702011v1 [math.DS] 1 Feb 2007
+
+
+
+
+                                                                               Genadi Levin
+                                                          Inst. of Math., Hebrew University, Jerusalem 91904, Israel
+
+                                                                            September 4, 2018
+
+
+                                                                                   Abstract
+                                                   We prove an extension result for the multiplier of an attracting periodic orbit
+                                               of a quadratic map as a function of the parameter. This has applications to the
+                                               problem of geometry of the Mandelbrot and Julia sets. In particular, we prove that
+                                               the size of p/q-limb of a hyperbolic component of the Mandelbrot set of period n
+                                               is O(4n /p), and give an explicit condition on internal arguments under which the
+                                               Julia set of corresponding (unique) infinitely renormalizable quadratic polynomial
+                                               is not locally connected.
+
+
+
+                                               1     Introduction
+                                               Douady-Hubbard-Sullivan (DHS) theorem [3], [1] states that the multiplier ρ of an
+                                               attracting periodic orbit is a conformal isomorphism from a hyperbolic component
+                                               of the Mandelbrot set onto the unit disk {|ρ| < 1}, and it extends homeomorpically
+                                               to the boundaries.
+                                                   In Theorem 4 we prove that ρ extends further to an analytic isomorphism from
+                                               a region containing the hyperbolic component onto a simply connected domain Ω̃n
+                                               containing {|ρ| ≤ 1} \ {1}, such that the domain Ω̃n is explicitely defined by
+                                               the period n of the attracting orbit. This follows from the Main Inequality, see
+                                               Theorem 3 below, which in turn is based upon Theorem 2 of [11], see formulation
+                                               in Subsection 3.1 below. We derive from Theorem 4 few consequences including
+                                               stated below Theorems 1- 2.
+                                                   Let us be more precise. A hyperbolic component W of period n is a component
+                                               of the interior of the Mandelbrot set M , such that, for c in W , the quadratic map
+                                               fc (z) = z 2 + c has an attracting periodic orbit of period n. Denote by ρW (c)
+
+
+                                                                                       1
+the multiplier of this orbit of fc , c ∈ W . By DHS theorem, ρW performs a
+homeomorphism of the closure of W onto the closed unit disk. A number t is
+called an internal argument of a point c ∈ ∂W iff ρW (c) = exp(2πit). The point c
+with t = 0 is called the root of W . If c ∈ ∂W is not the root and has a rational
+internal argument t, the connected component of M \ {c} which is disjoint with
+W is not empty and called the t-limb L(W, t) of W .
+    The first consequence of Theorem 4 concerns the size of the limbs. It strength-
+ens Yoccoz’s bound (off the root), see Section 5, particularly, part (b) of Proposi-
+tion 2 and Comment 8. .
+
+Theorem 1 There exists A > 0, such that, for every hyperbolic component W of
+period n and every t = p/q ∈ [−1/2, 1/2] \ {0}, the diameter of the limb L(W, t) is
+bounded by:
+                                                 4n
+                              diamL(W, t) ≤ A                                  (1)
+                                                  p
+    This bound immediately implies the local connectivity of the Mandelbrot set
+at some parameters c∗ , where fc∗ is infinitely renormalizable with prescribed un-
+bounded combinatorics, see Corollary 5.1.
+    Let’s discuss another result. Douady and Hubbard proposed an inductive con-
+struction to build an infinitely renormalizable quadratic map with non locally
+connected Julia set, and such that the Mandelbrot set is locally connected at this
+parameter [20], [16]. Their construction consists in choosing a sequence of in-
+ternal arguments tm of successive bifurcations step by step, by continuity in the
+corresponding dynamical planes and in the parameter plane (with help of Yoc-
+coz’s bound). Next statement makes explicit the two sides of Douady-Hubbard’s
+construction (parameter and dynamical).
+
+Theorem 2 Let n ≥ 1. Let
+                                  t0 , t1 , ..., tm , ...
+be any sequence of rational numbers tm = pm /qm ∈ (−1/2, 1/2] which satisfy the
+following properties: if we denote n0 = n, nm = nq0 ...qm−1 , m > 0, then, for all
+m large enough,
+                                                  p2
+                          pm > (2B0 )4nm ,  2n2m < m ,                        (2)
+                                                  qm
+(where the constant B0 is taken from Theorem 3 below), and also
+
+                                X
+                                ∞
+                                     |tm |1/qm−1 < ∞.                           (3)
+                               m=1
+
+Given a hyperbolic component W of the Mandelbrot set of period n, consider the
+following sequence of hyperbolic components W m : W0 = W , and, for m > 0, W m
+touches the hyperbolic component W m−1 at the point with an internal argument
+
+                                            2
+tm−1 . For every m, consider the tm -limb L(W m , tm ) of W m (it contains W m+1 ).
+Then the limbs L(W m , tm ) shrink to a unique point c∗ , the Mandelbrot set is
+locally connected at c∗ , and the map fc∗ is infinitely renormalizable with non locally
+connected Julia set.
+
+This statement can be reformulated in term of the combinatorial data of a fixed
+infinitely renormalizable map, see Theorem 8.
+    Let us comment on the inequalities ( 2)-( 3) above. Conditions ( 2) guarantee
+that the corresponding multipliers are local parameters. Namely, if ρW m (c) is the
+multiplier of the periodic orbit of fc , which is attracting for c ∈ W m , and ψm
+denotes an inverse to log ρW m , then the first inequality in ( 2) ensures that ψm ex-
+tends as a holomorphic function to a disk of radius proportional to nm /qm around
+2πitm while the second inequality in ( 2) implies that this analytic continuation is
+in fact injective. In turn, condition ( 3) will guarantee that the bifurcated periodic
+orbits stay away from the origin. It confirms Milnor’s “guess” from [16], p. 21.
+
+
+1.1     Notations
+We collect some notations to be used throughout the paper.
+   fc (z) = z 2 + c, Jc = J(fc ) the Julia set, D∞ (c) the basin of infinity,
+   M = {c ∈ C : Jc connected} is the Mandelbrot set,
+   Bc is the Bottcher coordinate at infinity normalized by Bc (z) ∼ z as z → ∞,
+   Gc = limn→∞ 2−n log |fcn (z)| Green’s function of D∞ (c), G(z) ∼ log |z| at ∞
+extended by 0 to the whole plane, so that Gc (z) = log Bc (z) near infinity.
+   B(a, r) = {z : |z − a| < r}.
+
+
+2     Main inequality
+Let O = {bk }nk=1 be a periodic orbit of f = fc0 of exact period n. Its multiplier
+is the number ρ = (f n )′ (bk ). If ρ 6= 1, by the Implicit function theorem, there
+exist n holomorphic functions bk (c), k = 1, .., n defined in a neighborhood of
+c0 , such that O(c) = {bk (c)}nk=1 is a periodic orbit of fc , and O(c0 ) = O. In
+particular, if ρ(c) = (fcn )′ (bk (c)) = 2n b1 (c)...bn (c) denotes the multiplier of O(c),
+it is holomorphic in c in this neighborhood.
+     In what follows we assume that the multiplier ρ is not very big because we
+are interested in studying the behavior of a multiplier not far from the hyperbolic
+component where the corresponding periodic orbit is attracting. So, we will always
+assume that
+                                          |ρ| < e.
+
+
+
+
+                                            3
+Theorem 3 There exist λ∗ , B, B0 as follows. Let O(c) be a repelling periodic
+orbit of fc of exact period n, and the multiplier of O(c) is equal to ρ. Then the
+following inequality holds:
+            ρ′ (c)                        |ρ′ (c)| 1
+|nρ−n+2c           | ≤ Kn (c){log |ρ(c)|+            area({z : 0 < Gc (z) < 2−n log λ∗ })}
+            ρ(c)                          |ρ(c)| π
+                                                                                       (4)
+Here
+                             2
+                Kn (c) =          max{|(fcn )′ (z)| : Gc (fcn (z)) = 2 log λ∗ },
+                           log λ∗
+and we have:
+                                      Kn (c) ≤ B(2β)n                                 (5)
+where β is the unique positive solution of the equation β 2 − |c| = β, and also
+                                       Kn (c) ≤ B0 4n .
+Comment 1 Let us notice for the future use few bounds related to the number
+Gc (0).
+    (a) First, the following fact was established in [6]: for the multiplier ρ of every
+repelling periodic orbit of fc of period n, we have
+                                                   1
+                                     Gc (0) ≤        log |ρ|.
+                                                   n
+In particular, since we assume |ρ| < e, then c belongs to a neighborhood of M
+where Gc (0) ≤ n−1 ≤ 1.
+   (b) Second, the transfinite diameter of the set {z : 0 ≤ Gc (z) < 2−n log λ}
+(λ > 1) is equal to λ2 , and, hence, by a theorem of Polya [8],
+                      −n
+
+
+
+                    area({z : 0 ≤ Gc (z) < 2−n log λ}) ≤ πλ2
+                                                                    −n+1
+                                                                           .
+
+    Consider two particular cases of the inequality ( 4). One case corresponds to
+passing to a limit as |ρ| → 1, and in another one put ρ′ = 0. Then we get the
+following corollary.
+Corollary 2.1 (A) There is C0 , such that, if, for some c0 , |ρ(c0 )| = 1, then
+                                                   n|ρ(c0 ) − 1|
+                                 |ρ′ (c0 )| ≥ C0                                      (6)
+                                                     Kn (c0 )
+   (B) For every n-periodic orbit O of fc with the multiplier ρ, if 1 < |ρ| < e and
+                                 n|ρ − 1| > Kn (c) log |ρ|,                           (7)
+then ρ′ 6= 0.
+Comment 2 (A) implies, of course, that ρ′ 6= 0 on the boundary of a hyperbolic
+component where |ρ| = 1, and it was known after [4].
+
+                                                4
+3       Proof of Theorem 3
+3.1      Derivative of multiplier and Ruelle operator
+The proof is based on the following result, see Theorem 2 of [11]. Consider the
+Ruelle transfer operator
+                                      X        g(w)
+                          T g(z) =
+                                             (fc′ (w))2
+                                               w:fc (w)=z
+
+Given a periodic orbit O = {bk }nk=1 of f of exact period n and with the multiplier
+ρ 6= 0, 1, associate to O a function
+                                  X
+                                  n
+                                             1            1    X (f n )′′ (bk )
+                                                                          n
+              A(z) = AO (z) =                     2
+                                                    +                                (8)
+                                         (z − bk )    ρ(1 − ρ)     z − bk
+                                  k=1                                   k=1
+
+where (f n )′′ (z) is the second derivative of the n-iterate of f w.r.t. z. Then
+                                              ρ′
+                           A(z) = (T A)(z) + 2 (T 1)(z).                             (9)
+                                              ρ
+Comment 3 In [11] we use this to give another, local, proof of DHS theorem.
+
+3.2      Two identities
+Denote
+                                        (f n )′′ (bk )
+                                       γk =            .
+                                         ρ(1 − ρ)
+Let’s find the coefficients C1 and C2 in the expansion of the function A at infinity:
+                        A(z) = C1 z −1 + C2 z −2 + O(|z|−3 ).
+Since
+                                       X
+                                       n
+                                                    1          γk
+                          A(z) =         (               2
+                                                           +        ),
+                                                (z − bk )    z − bk
+                                       k=1
+then
+                                  X
+                                  n                             X
+                                                                n
+                         C1 =            γk ,        C2 = n +         bk γ k
+                                  k=1                           k=1
+On the other hand, comparing the expansions at ∞ in ( 9), one can see that
+                                              ρ′              ρ′
+                                 C1 =            ,     C2 = 2c .
+                                              ρ               ρ
+Thus we have
+                        X
+                        n
+                                       ρ′        X
+                                                 n
+                                                                               ρ′
+                              γk , =      ,              bk γk = −n + 2c            (10)
+                                       ρ                                       ρ
+                        k=1                      k=1
+
+
+                                                     5
+3.3     Estimate from above
+Fix c and denote f = fc , G = Gc etc. Given λ > 1, denote Uλ = {z : 0 < G(z) <
+log λ} and Cλ = Uλ \ f −1 (Uλ ). Introduce also a number associated to the cycle O
+as follows:                         Z
+                                                           dσz
+                      M = lim inf                               2
+                                                                              (11)
+                              δ→0     B(b,δ)\fO (B(b,δ)) |z − b|
+                                              −n
+
+
+where b is a point of the orbit, and dσz is the area element in the z-plane, b is any
+point in O, and fO−n is a branch defined near b that fixes b. It is easy to see that
+
+                                     M ≤ 2π log |ρ|.
+
+Comment 4 One can show (though we’ll not use this fact below) that M =
+2πα log |ρ| where α is the the density of D∞ at the point b in the logarithmic
+metric [13].
+
+Lemma 3.1 For every λ > 1,
+         Z
+                                |ρ′ |                     1
+              |A(z)|dσz ≤ M + 2       area({z : 0 < G(z) < log λ})                     (12)
+           Cλ                   |ρ|                       2
+
+Proof. Denote by fO−i a local branch sending a point b of the orbit ) to f n−i (b),
+                                            n−1 −i
+i = 1, 2, ..., n. For δ > 0, let Vδ = Uλ \ ∪i=0 fO (B(b, δ)). Then A is integrable in
+Vδ , and one can write
+  Z               Z                           Z
+                                 ρ′                                  |ρ′ |
+       |A|dσ =        |T A(z) + 2 T 1(z)|dσ ≤              |A|dσ + 2       area(f −1 (Vδ )).
+    Vδ             Vδ            ρ              f −1 (Vδ )           |ρ|
+
+Note that Vδ = f −1 (Vδ ) ∪ Cλ ∪ ∆ \ (B(b, δ) \ fO−n (B(b, δ)) where ∆ is an open set,
+which shrinks to −O = (−b1 , ..., −bn ) as δ → 0. Therefore,
+       Z                     Z
+                                                                 |ρ′ |
+           |A|dσ ≤ lim inf                         |A(z)|dσz + 2       area(Uλ1/2 ).
+        Cλ            δ→0              −n
+                               B(b,δ)\fO  (B(b,δ))               |ρ|
+
+We have: A(z) = (z − b)−2 + r(z) where r(z) is integrable at b. Sending δ → 0,
+we get the desired inequality.
+
+                                                                                         
+
+
+3.4     Estimate from below
+We are left with the problem to estimate the integral
+                                     Z
+                             I(λ) :=     |A(z)|dσz                                     (13)
+                                            Cλ
+
+
+                                             6
+from below.
+    To be able to deal with I(λ) when J is disconnected and λ close to 1, let
+us extend the Bottcher function B of f at ∞ to the following simply connected
+domain (on the Riemann sphere) D∞    ∗ : it is obtained from D
+                                                                 ∞ by deleting all arcs
+of external rays (gradient curves of G) starting from 0 and all its preimages up to
+the Julia set. Denote the extended Bottcher function again by B. It maps D∞             ∗
+
+onto a domain A whose boundary is a ’hedgehog’, see [14], [15]. Let φ : A → D∞          ∗
+                                  ′
+be the inverse map. Note that φ has a singularity at the vertex p of every needle
+(i.e. the image by B of a critical point of Gc ), but it is of the type |w − p|−1/2 , i.e.
+integrable against the area.
+    Let λ > 1. One writes:
+                     Z                 Z
+              I(λ) =     |A(z)|dσz =              |A(φ(w))||φ′ (w)|2 dσw .
+                          Cλ                             λ<|w|<λ2
+
+Let us assume that f n (φ(w)) 6= 0 for every λ ≤ |w| ≤ λ2 , in other words, that
+  n
+λ2 > G(0). By Fubini theorem, we can continue as follows:
+Z                                               Z λ2                              Z
+                                                                 |φ′ (w)|
+            |A(φ(w))||φ′ (w)|2 dσw ≥                      min               dr                         |A(z)f n (z)||dz|.
+ λ<|w|<λ2                                        λ       |w|=r |f n (φ(w))|           {z:G(z)=log r}
+
+Now,
+        Z                                                Z
+                                 n
+                         |A(z)f (z)||dz| ≥ |                                  A(z)f n (z)dz| = 2π|R|,
+        {z:G(z)=log r}                                       {z:G(z)=log r}
+
+where                                      Z
+                                      1
+                            R=                                       A(z)f n (z)dz.
+                                     2πi       {z:G(z)=log r}
+
+By the definition of A and the Cauchy formula,
+                          X
+                          n
+                                                                            ρ′
+                   R=           ((f n )′ (bk ) + γk f n (bk )) = nρ − n + 2c ,
+                                                                            ρ
+                          k=1
+                                                                                                 n
+where we use the identity ( 10). Thus, for every λ > 1, such that λ2 > G(0),
+                                                 Z λ2
+                                                                     |φ′ (w)|
+                           I(λ) ≥ 2π|R|                      min                dr.                           (14)
+                                                     λ       |w|=r |f n (φ(w))|
+
+Now, from f φ(w) = φ(w2 ) we conclude that
+                                                                 n            n
+                                 φ′ (w)    2n w2 −1 φ′ (w2 )
+                                        =                       .
+                                n
+                               f (φ(w))   φ(w2n )(f n )′ (φ(w))
+                                                                          n
+There is a choice for λ > 1. Take λ = λn where λ2n = λ∗ and λ∗ is fixed.
+
+                                                           7
+    Let us estimate |c|. By Comment 1, (a), Gc (0) ≤ n−1 . If Jc is connected, then
+|c| ≤ 2. Otherwise the function Ψc which is inverse to the Bottcher coordinate
+Bc of fc extends in a univalent fashion to the disk {|w| > exp(Gc (0))}. Besides,
+c = Ψ(wc ), for some |wc | = exp(2Gc (0)), and Ψ is odd. Therefore, by a classical
+distortion theorem, see e.g. [8],
+                                                         2
+                 |c| = |Ψ(wc )| ≤ 2 exp(2Gc (0)) ≤ 2 exp( ), n > 0.            (15)
+                                                         n
+Thus c belongs to a bounded neighborhood of the Mandelbrot set. Hence, we
+can fix λ∗ in such a way that for all c in the fixed neighborhood, |φ′ (w)/φ(w)| >
+1/(2|w|) for all λ∗ < |w| < λ2∗ . We define
+
+                           2 max{|(fcn )′ (z)| : Gc (z) = 2−n+1 log λ∗ }
+                Kn (c) =                                                 .
+                                                log λ∗
+
+The inequality ( 4) follows.
+
+
+3.5    The constant
+It remains to estimate Kn (c). Let us show that there is B such that
+
+                                    Kn (c) ≤ B(2β)n                            (16)
+
+where β is a unique positive solution of the equation β 2 −|c| = β. (Note that β > 1
+because c 6= 0.) Indeed, if, for some δ > 0, |z| = β + δ, then |fc (z)| > β + 2βδ.
+Hence, if |fcn (z)| = R where R > 1+β, then it follows |fck (z)|−β < (R−β)(2β)k−n .
+Let us choose and fix R, such that R > 1 + β and {z : Gc (z) = 2 log λ∗ } ⊂ B(0, R)
+for every c from the neighborhood of M . Then we get ( 16) with
+
+                                      2              R
+                               B=          Π∞
+                                            k=1 (1 + k ).
+                                    log λ∗          2
+   On the other hand, as we know,
+                                         2          A1
+                             |c| ≤ 2 exp( ) ≤ 2(1 +    ),
+                                         n          n
+for some A1 . Therefore,
+                                                A2
+                                      β ≤2+
+                                                n
+and, hence,
+                                                A2 n
+                           Kn (c) ≤ B4n (1 +       ) ≤ 4n B0 ,
+                                                2n
+for some A2 and B0 .
+
+
+                                            8
+4     Analytic extension of the multiplier
+4.1     A set of domains
+Given C > 1, consider an open set of points Ω in the punctured ρ-plane defined
+by the inequality
+                             |ρ − 1| > C log |ρ|                          (17)
+It obviously contains the set D∗ = {ρ : 0 < |ρ| ≤ 1, ρ 6= 1} and is disjoint with an
+interval 1 < ρ < 1 + ǫ. Denote by ΩC a connected component of Ω which contains
+the set D∗ completed by 0. Denote also by ΩlogC the set of points
+
+                      L = log ρ = x + iy, ρ ∈ ΩC , |y| ≤ π
+
+Note that Ωlog
+           C is symmetric w.r.t. the real axis.
+
+Lemma 4.1 ΩC is simply-connected. More precisely, the intersection of Ωlog C with
+any vertical line with x = x0 > 0 is either empty or equal to two (mirror symmet-
+ric) intervals. If C > 2, then x < 2/(C − 2) for all L = x + iy in ΩlogC . If C is
+                 log
+large enough, ΩC contains two (mirror symmetric) domains bounded by the lines
+y = ±(C/2)x (x > 0) and y = ±π
+
+Proof. In the log-coordinate L = log ρ = x + iy, |y| ≤ π, the condition ( 17) with
+x > 0 is equivalent to
+
+                               y    C 2 x2 − (exp(x) − 1)2
+                         sin2 ( ) >                                             (18)
+                               2            4 exp(x)
+
+Given x, the set of y which satisfies the latter inequality is either empty or a
+union [−π, −y) ∪ (y, π] with some y > 0. We have for x + iy ∈ Ωlog           2 2
+                                                                   C : 1 ≥ (C x −
+           2
+(exp(x)−1) )/4 exp(x), and since x > 0, then Cx < exp(x)+1. If C > 2, it implies
+x < 2/(C−2). If C large, then by this x > 0 must be small, and the boundary curve
+of Ωlog                                               2
+    C can be written in the form sin(y/2) = ±(1/2)(C −1)
+                                                            1/2 x(1−x/2+xr(x, C))
+                       2
+where r(x, C) = o(1/C ) uniformly in x. The statement follows.
+
+                                                                                   
+
+
+4.2     Hyperbolic components and related definitions
+Let W be a component of the interior of M . It is called a hyperbolic component
+if fc , c ∈ W , has an attracting periodic orbit O(c). Let us call W n-hyperbolic, if
+the exact period of the latter orbit is n.
+    Denote by ρW (c) the multiplier of O(c). By the DHS theorem, ρW is a analytic
+isomorphism of W onto the unit disk, and it extends homeomorphically to the
+
+
+                                         9
+boundaries. Given a number t ∈ (−1/2, 1/2], denote by c(W, t) the unique point
+in ∂W with the internal argument t, i.e. ρW at this points is equal to exp(2πt).
+Root of W is the point cW = c(W, 0) with the internal argument zero. W is called
+primitive iff its root is not a point of other hyperbolic component.
+   If t = p/q is a rational number, we will always assume that p, q are co-primes.
+For any rational t 6= 0, denote by L(W, t) the connected component of M \{c(W, t)}
+which is disjoint with W . It is called the t-limb of W . Denote also by W (t) a nq-
+hyperbolic component with the root point c(W, t); it touches W at this point. The
+limb L(W, t) contains W (t). The root cW of W is the landing point of precisely
+two external rays of the Mandelbrot set [4]. In what follows, it will be important
+the notion of the wake of a hyperbolic component W [10]: it is the only component
+W ∗ of the plane cut by two external rays to the root of W that contains W . We’ll
+use also the following fact (see e.g. [15], Theorem 7.2):
+
+Proposition 1 The points of periodic orbit O(c) as well as its multiplier ρW
+extend as analytic functions to the wake W ∗ . Moreover, |ρW | > 1 in W ∗ \ W .
+
+The map ρW from W onto the unit disk c 7→ ρW (c) has an inverse, which we
+denote by c = ψW (ρ). It is defined so far in the unit disk.
+
+
+4.3     Extension of the multiplier
+Introduce
+                                                      4n B0
+                   Ωn = Ωn−1 4n B0 = {ρ : |ρ − 1| >         log |ρ|}
+                                                        n
+and
+                   log
+             Ωlog
+              n = Ωn−1 4n B0 = {L = x + iy : exp(L) ∈ Ωn , |y| ≤ π}.
+
+
+
+Theorem 4 (a) The function ψ = ψW extends to a holomorphic function in the
+domain Ωn .
+    (b) The function ψ is univalent in a subset Ω̃n of Ωn defined by its log-projection
+  log
+Ω̃n = {log ρ : ρ ∈ Ω̃n } as follows:
+
+                         Ω̃log  log
+                           n = Ωn \ {L : |L − Rn | < Rn }
+
+where Rn depends on n only and has an asymptotics
+
+                              Rn = (2 + O(2−n ))n log 2
+
+as n → ∞.
+   Finally, the image of Ω̃n by ψ is contained in the wake W ∗ .
+
+
+
+                                          10
+Comment 5 The disk {L : |L − Rn | < Rn } cuts off from Ωlog  n an asymptotically
+negligible portion: the deleted part is contained in the disk {|L| < rn }, where
+rn ∼ (4 log 2/B0 )(n2 /4n ).
+
+Proof. Let ρ be a multiplier of some repelling orbit of period n for some fc . By
+Corollary 2.1, part (B), if ρ ∈ Ωn , then ρ′ 6= 0.
+    (a) Since Ωn is simply connected, it is enough to show that ψ has an analytic
+extension along any curve in Ωn (which starts at 0).
+    Firstly, c is an algebraic function of ρ. Indeed, consider two functions Q(c, b) =
+fc (b) − b and P (c, b, ρ) = bfc (b)...fcn−1 (b) − ρ/2n . They are polynomials in c, b
+  n
+
+and ρ, which are of degrees 2n and 2n − 1 respectively w.r.t. b and with leading
+coefficients 1. Hence, resultant R(c, ρ) of Q and P w.r.t. b is a polynomial such
+that R(c, ρ) = 0 if and only if Q and P have a joint root b, which means that b is
+a fixed point of fcn and ρ = (fcn )′ (b).
+    Now assume that ψ does not have an analytic continuation along a (simple)
+curve β in Ωn starting in 0. By the above, it means that β contains a singular
+point ρ0 of the algebraic function c, that is, when we make a small loop around
+ρ0 then we get a different value of c. Let ρ0 be the first such point when we move
+from 0. Denote c0 = ψ(ρ0 ) the limit value of ψ when ρ approaches ρ0 along β.
+Since c is algebraic, c and ρ can be written in a form:
+
+                           c − c0 = uj , ρ − ρ0 = (φ(u))k
+
+where the integers j, k > 0 and φ is holomorphic near u = 0 such that φ(0) =
+0, φ′ (0) 6= 0. Note that ρ0 6= 1, hence ρ is holomorphic in c in a neighborhood
+of c0 . By the same reason, the period of the corresponding periodic orbit of fc0
+(=limit of the orbit of fψ(ρ) when ρ tends to ρ0 along β) is exactly n. ρ ∈ Ωn ,
+hence, ρ′ (c0 ) 6= 0. But dc/dρ ∼ (j/k)uj−k /φ′ (0), which implies j = k. Since ρ is
+holomorphic in c near c0 , we get
+
+                                  (φ(u))k = φ̃(uk )
+
+for another holomorphic near u = 0 function φ̃. Here φ̃′ (0) 6= 0 because φ′ (0) 6= 0.
+Thus in a new local coordinate ũ = uk we have c − c0 = ũ, ρ − ρ0 = φ̃(ũ). It
+follows ψ can be extended through ρ0 , a contradiction.
+    (b) ψ is univalent in some domain if it takes values in a simply connected
+domain in the c-plane where the function ρ(c) (local inverse to ψ) is well-defined.
+Let us choose as such a domain in the c-plane the wake of W . The choice is correct
+because as we know the function ρ extends to a holomorphic function from W to
+its wake W ∗ . Now it is enough to show that, for any L = log ρ ∈ Ω̃log
+                                                                      n , the value
+ψ(ρ) cannot belong to the boundary of W ∗ . The latter consists of two external
+rays in the c-plane to the root of W (including the root itself). Assume it is not
+the case. Then we find a curve l in Ω˜n , which starts at 0 and ends at some ρ0 ,
+
+                                         11
+such that ψ(ρ) ∈ W ∗ for all ρ ∈ l \ {ρ0 } while c0 = ψ(ρ0 ), for L0 = log ρ0 ∈ Ωlog
+                                                                                 n
+does belong to such a ray. Consider a continuation of the n-periodic orbit O(c)
+of fc along the curve l which is attracting for c ∈ W . Then the rotation number
+of the periodic orbit O(c0 ) of fc0 is zero (see e.g. Remark 7.2 of [15]). Now, by
+Theorem 5.1 of [14],
+                          |L0 |2            2πn log 2
+                                 ≤                                             (19)
+                         Re(L0 )   π/2 − arctan[(2n − 1)a0 /π]
+where a0 = Gc0 (0). Let’s estimate a0 from above. According to [6], Theorem
+1.6, Re(L0 ) = log |ρ0 | ≥ na0 . By Lemma 4.1, Re(L0 ) < 2/(Cn − 2), where
+Cn = 4n B0 /n. Hence, a0 < 2/(4n B0 − 2n). It allows us to define
+                                       πn log 2
+                         Rn =                      n −1)    .
+                               π/2 − arctan[ π(42(2
+                                                 n B −2n) ]
+                                                    0
+
+Note that Rn = (2+O(2−n ))n log 2 as n → ∞. Now, ( 19) implies that |L0 −Rn | <
+Rn , i.e. ρ0 belongs to the part of Ωn that we delete, a contradiction.
+                                                                                  
+
+
+5      Limbs
+5.1     Yoccoz’s circles
+Let W be an n-hyperbolic component. As we know, the multiplier ρW is defined
+and analytic throughout the wake W ∗ . Let us formulate a result due to Yoccoz,
+which is a basic point for further considerations. For every t = p/q 6= 0, consider
+the limb L(W, t). Then, for every c ∈ L(W, t), a branch of log ρW (c) is contained
+in the following round disk (Yoccoz’s circle):
+                                              n log 2      n log 2
+                   Yn (t) = {L : |L − (2πit +         )| <         },          (20)
+                                                 q            q
+see [10], [18] as well as [19], [11], [7], [6], [15].
+    As a well known corollary [10], we have:
+Proposition 2 (a) The intersection of the wake W ∗ of W (completed by the root)
+with M is equal to the union of W and its limbs.
+   (b) For every hyperbolic component W there exists a constant CW depending
+on W , such that, if W is not primitive, then
+                                               CW
+                              diamL(W, p/q) ≤
+                                                 q
+and if W is primitive, then
+                                              CW
+                             diamL(W, p/q) ≤ 1/2 .
+                                              q
+
+                                             12
+5.2     Condition on the internal argument
+Definition 5.1 Given n, let us call a rational numbers t = p/q ∈ [−1/2, 1/2]
+n-deep, iff, for every n′ ≤ n and every n′ -hyperbolic component W , there is a disk
+B(2πit, d) with d < π, such that the following holds:
+    (a) the image exp(B(2πit, d/2)) of B(2πit, d/2) by the exponential map covers
+the limb L(W, t),
+    (b) the inverse ψW to the map ρW extends to a univalent function defined in
+the union of the unit disk and the domain exp(B(2πit, d)).
+Comment 6 By (20),
+                                         4n log 2
+                                    d<            .
+                                            q
+Conjecturely, d should be comparable to n/q 2 . For simplicity, we will always as-
+sume that
+                                         n
+                                    d > 4.
+                                        q
+Comment 7 By the proof of Theorem 4, if ψW extends just holomorphically into
+exp(B(2πit, d)) and maps it into the wake W ∗ , then t is n-deep. In particular, if
+B(2πit, (4n log 2)/q) ⊂ Ω̃log
+                          n , then t is n-deep.
+
+Proposition 3 (1) For every fixed n,
+    (1a) n-deep rationals are dense in (−1/2, 1/2);
+    (1b) the set of all t, which are not n-deep has a unique concentration point 0.
+    (2) there exists n0 , such that, for every n > n0 , the point t = p/q ∈ (−1/2, 1/2)
+is n-deep if the following two inequalities hold:
+
+                                    p > 4n (2B0 ),                                (21)
+
+                                      p2
+                                         > 2n2 .                                  (22)
+                                      q
+Proof. (1) follows from Comment 7. As for (2), by the same Comment it is
+enough to check that the inequalities ( 21)-( 22) guarantee that the disk of radius
+(4n log 2)/q centered at the point 2πit is contained in the domain Ω̃log
+                                                                       n . Denote
+θ = 2πt and consider the disk B(iθ, r). Then for C > 0 and L = iθ + w where
+|w| < r, r < 1, one can write:
+
+| exp(L)−1|−CRe(L) ≥ | exp(−iθ)−1|−|exp(w)−1|−C|w| ≥ 2| sin(θ/2)|−(C+2)r.
+                                                                                 (23)
+                                                                             log
+That is, if r < 2| sin(θ/2)|/(C + 2), then the disk B(iθ, r) lies inside of ΩC . Note
+that | sin(θ)| ≥ 2θ/π. This shows that if we put here C = Cn = 4n B0 /n and
+r = rn = (4n log 2)/q, then the inequality ( 21) ensures for n big that B(iθ, rn )
+lies in Ωlog
+         n .
+
+
+                                          13
+    It is also easy to check that the inequality ( 22) means that B(iθ, rn ) is disjoint
+with the disk B(Rn , Rn ), for n big, so that both inequalities imply that B(iθ, rn )
+is contained in Ω̃log
+                   n .
+
+                                                                                      
+
+
+5.3     Uniform bound on the size of some limbs
+Theorem 5 (1) Let W be an n-hyperbolic component, and let c ∈ ∂W have an
+internal argument t, such that t is n-deep. Then there is a topological disk B(c),
+such that:
+    B(c) does not contain the root cW of W and it is “roughly” a round disk around
+the point c: for some r,
+                            B(c, r/4) ⊂ B(c) ⊂ B(c, 4r).
+The function log ρW is univalent in B(c) and maps it onto a disk B(2πit, d/2).
+Moreover, log ρW extends univalently to a topological disk containing B(c), and
+maps this bigger domain onto B(2πit, d).
+   The limb L(W, t) is contained in B(c).
+   (2) There exists A > 0, such that, for every n-hyperbolic component W and
+every t = p/q ∈ [−1/2, 1/2], the diameter of the limb L(W, t) is bounded by:
+                                               4n    4n 1
+                            diamL(W, t) ≤ A       =A                               (24)
+                                                p     t q
+Comment 8 Part (2) is Theorem 1 announced in the Introduction. It strengthens
+the bound of part (b) of Proposition 2 (off the root, i.e. if t = p/q is outside of a
+neighborhood of zero).
+
+Proof. (1) Following the Definition 5.1, one can take B(c) = ψW (exp(B(2πit, d/2))).
+We use here and later on the following classical distortion bounds for univalent
+maps, see e.g. [8]: if g is univalent in a disk B(0, R) and r < R, then
+        B(g(0), α(r/R)−1 r|g′ (0)|) ⊂ g(B(0, R)) ⊂ B(g(0), α(r/R)r|g ′ (0)|)       (25)
+where α(x) = (1 − x)−2 .
+   Now (1) is an immediate consequence of the definition 5.1 and the latter bound
+(with r = R/2).
+   (2) Let us prove the second part of the Theorem. It is enough to show that
+there exist M, N , such that if p > M 4n , then diamL(W, t) ≤ N 4n /p for all n, t.
+Fix n and t = p/q. In the course of the proof Ai will denote different constants
+from a finite collection of numbers. For rn = 2n log 2/q and Cn = n−1 4n B0 one
+can write:
+                                rn (Cn + 2)       4n
+                                             ≤ A1
+                                | sin(πp/q)|       p
+
+                                          14
+Hence, if A1 4n /p < 1/4, then by ( 23) the disk B(2πip/q, 2rn ) is contained in
+Ωlog
+  n . Hence, so is the disk Y := {|L − (iθ + n log 2/q)| < n log 2/q} which is
+contained in B(2πip/q, 2rn ). By Theorem 4, ψ extends to a holomorphic function
+in B(2πip/q, 2rn ). For every c in the limb L(W, t) there is L ∈ Y such that
+c = ψ(L). Therefore, the distance between the root of the limb and c is bounded
+                                 RL
+from above by the integral J := ıθ |ψ ′ (w)||dw| for some L with |L| = rn . On the
+other hand, by Theorem 3,
+                            |2cn−1 | + π −1 area({z : Gc (z) < a2−n })Cn
+              |ψ ′ (w)| ≤
+                                      | exp(w) − 1| − Cn Re(w)
+Here area area({z : Gc (z) < a2−n }) is smaller than π(1 + o(1)) as n → ∞ by
+Comment 1 (b). Using ( 23) we can write
+                                  Z 1
+                                                  dτ
+              J ≤ (1 + o(1))Cn rn
+                                   0 2| sin(θ/2)| − rn (Cn + 2)τ
+and hence
+                                               2| sin(θ/2)|
+                 J ≤ (1 + o(1))Cn log                             .
+                                       2| sin(θ/2)| − rn (Cn + 2)
+Since rn (Cn + 2)/| sin(θ/2)| < 1/4 and log(1 − x)−1 ≤ 2x if 0 < x < 1/4, we can
+proceed:
+                                              rn           4n
+                        J ≤ (1 + o(1))Cn             ≤ A2
+                                         | sin(θ/2)|        p
+for all n. Thus it is enough to put M = 4A1 and N = A2 .
+                                                                                 
+We have the following corollary.
+Corollary 5.1 For any sequence
+                                     t0 , t1 , ..., tm , ...
+of rational numbers tm = pm /qm ∈ [−1/2, 1/2] the following holds. Let W by a
+n-hyperbolic component. Let W 0 = W , W m = W m−1 (tm−1 ), m = 1, 2, ... (i.e.
+the hyperbolic component W m touches the hyperbolic component W m−1 at a point
+with the internal argument tm−1 ), so that W m is nm -hyperbolic component where
+the periods n0 = n, nm = nq0 ...qm−1 . Assume that
+                                        pm
+                                  lim nm = ∞.                               (26)
+                                 m→∞ 4
+Then the limbs L(W m , tm ) shrink to a unique point c∗ . The Mandelbrot set is
+locally connected at c∗ .
+Proof. By the previous result, diamL(W m , tm ) → 0. Hence, L(W m , tm ) shrink
+to a point c∗ . The local connectivity follows because these limbs form a shrinking
+sequence of connected neighborhoods of c∗ .
+                                                                                 
+
+                                              15
+6     Selecting internal arguments
+6.1     Bifurcations
+Throughout this subsection, we consider the following situation. Let W be a n-
+hyperbolic component, and let c0 ∈ ∂W have an internal argument t0 = p/q 6= 0.
+     Let O(c) = {bj (c)}nj=1 be the periodic orbit of fc which is attracting when
+c ∈ W . Then all bj (c) as well as the mulptiplier ρ(c) are holomorphic in W and
+extend to holomorphic functions in c near c0 (in fact, in the whole wake of W ).
+As we know the multiplier ρ(c) is injective near c0 . Denote the inverse function
+by ψ(ρ), ψ(exp(2πt0 )) = c0 . ψ is well defined in Ω̃n , that includes the unit disk
+and a neighborhood of the point ρ0 = exp(2πit0 ).
+     Consider now the wake of the nq-hyperbolic component W (t0 ) (by definition, it
+tangents W at the point c0 ). By Douady-Hubbard theory [4], the root c0 of W (t0 )
+is the landing point of precisely two external rays of M . Denote their arguments
+by τ (c0 ), τ̃ (c0 ). For every c in the wake of W (t0 ), we have the following picture in
+the dynamical plane of fc : two external rays of fc with the arguments τ (c0 ) and
+τ̃ (c0 ) land at one point (denote it bn (c)), which is a point of the repelling periodic
+orbit O(c). It implies also that c lies in a component of the plane minus these two
+external rays which does not contain the origin. Indeed, by the formula for the
+uniformization map of the exterior of M [3], this is true for those c in the wake of
+W (t0 ) which are outside of the Mandelbrot set. Hence, it must be true throughout
+the wake because c cannot cross the external rays as well as their landing point
+bn (c).
+     We will make use also of a well known formula, see e.g. [15]:
+                                                   (β − α)(2n − 1)
+                          |τ (c0 ) − τ̃ (c0 )| =                                     (27)
+                                                       2nq − 1
+where β, α ∈ {0, 1, 2, ..., 2n − 1} are two “digits” determined by W .
+  Next statement is combinatorial (cf. [2]).
+Lemma 6.1 Let c be a point of a limb L(W, t′ ) with some t′ = p′ /q ′ and q ′ > 2.
+Assume that fc has a periodic point of period nQ with the multiplier 1. Then
+
+                                         Q ≥ q′ − 1
+
+Proof. Consider the dynamical plane of fc . The critical value c belongs to a petal
+of a. Since c lies in the sector bounded by the two external rays with arguments
+τ (c′ ), τ̃ (c′ ) where c′ is the root of L(W, t′ ), then a is in the same sector, too. On
+the other hand, a is a landing point of two external rays fixed by fnnQ . Therefore,
+there must be |τ (c′ ) − τ̃ (c′ )| > (2nQ − 1)−1 . If we apply now the formula (27), it
+gives nQ ≥ nq ′ − 2n + 1, that is, Q ≥ q ′ − 1.
+                                                                                        
+
+                                              16
+   Next Lemma describes the bifurcation near the parameter c0 , cf. [2], [9].
+
+Lemma 6.2 There exist a small disk U around the origin, a neighborhood V of
+the cycle O(c0 ), and n functions Fk (s), k = 1, ..., n, which are holomorphic in U ,
+such that Fk (0) = 0, Fk′ (0) 6= 0 and, for every s ∈ U and every ρ = ρ0 + sq , the
+points
+               bk (c0 ) + Fk (s exp(2πj/q)), k = 1, ..., n, j = 0, ..., q − 1
+are the only fixed points of fcnq in the neighborhood V different from O(c), where
+c = ψ(ρ0 + sq ) and ρ is the multiplier of O(c). They form a periodic orbit of fc of
+period nq.
+
+Proof. Introduce
+                                            fcnq (z) − z
+                                p(c, z) =                .
+                                            fcn (z) − z
+It is a polynomial in z and c. As we also know, the function c = ψ(ρ) satisfies
+another polynomial equation R(c, ρ) = 0, see the proof of Theorem 4. Hence, peri-
+odic points of period n form an algebraic function in ρ: they satisfy a polynomial
+equation of the form
+                                   p̃(ρ, z) = 0.                              (28)
+For every k, the point (ρ0 , bk (c0 )) with ρ0 = exp(2πit0 ) is a singular point of p̃.
+Hence, there exist a local uniformizing parameter s and co-prime i, j, such that
+every solution of ( 28) in a small enough neighborhood of the singular point has a
+form
+                           ρ − ρ0 = si , z − bk (c0 ) = Fk (s)
+where
+                               Fk (t) = rk sj + O(sj+1 )
+is a holomorphic function near 0, rk 6= 0. Let us show that necessarily i = q, j = 1.
+    Introduce a new (local) variable w = L(z) = z − bk (c) and consider conjugate
+map
+                            g(ρ, w) = L ◦ fcn ◦ L−1 (w)
+where c = ψ(ρ). Then for all ρ near ρ0 and w near 0,
+                                            ∂g
+                             g(ρ, 0) = 0,      (ρ, 0) = ρ.                        (29)
+                                            ∂w
+Now consider gq . Then
+
+                         gq (ρ0 , w) = w + Awq+1 + O(wq+2 )
+
+where A 6= 0. Taking this into account we obtain using ( 29) that
+
+   gq (ρ, w) − w = (ρq − 1)w + O((ρ − ρ0 )w2 ) + Awq+1 + O(wq+2 ) A 6= 0.         (30)
+
+                                            17
+On the other hand, bk (c) − bk (c0 ) = O(ρ − ρ0 ) = O(si ) so that a pair of functions
+
+                      (ρ − ρ0 = si , w = rk sj + O(sj+1 ) + O(si ))                  (31)
+
+is a solution of the equation (gq (ρ, w) − w)/w = 0. Substituting this pair of
+functions of s into ( 30) we arriv at the conclusion that i = jq.
+    Thus locally (near (ρ0 , bk (c0 ))) the algebraic function (ρ, z) has the form
+
+           ρ − ρ0 = sq , z − bk (c0 ) = Fk (s) = Fk′ (0)s + O(s2 ), Fk′ (0) 6= 0
+
+   Now, nq points bk (c0 ) + Fk (s exp(2πj/q)), k = 1, ..., n, j = 0, ..., q − 1 are fixed
+by fcnq and are close to the n-cycle of fc0 with a multiplier a primitive q-root of 1.
+Therefore, they form a single nq-periodic orbit.
+
+                                                                                        
+
+    The following two Lemmas allow us to connect the multiplier ρ with the mul-
+tiplier of a periodic orbit after the bifurcation. In the first one we use an idea
+of [2] although our proof is more involved than in [2]. The reason is that the limb
+L(W, t0 ) may contain more than one hyperbolic components of period nq or less
+(which is impossible in case n = 1 considered in [2]).
+
+Lemma 6.3 There exists n0 as follows. For every n > n0 and q > n0 , if t0 = p/q
+is n-deep, then each function Fk extends to a holomorphic function in the disk
+{|s| < 9/10}. Moreover, the domain ψ(B(ρ0 , (9/10)q )) is disjoint with any limb
+L(W, p′ /q ′ ) which is different from L(W, t0 ) and such that q ′ ≤ q + 1.
+
+Proof. We prove by several steps that the function Fk (s) extends to a analytic
+function in the disk B(0, r 1/q ) where r = 1/(nq 2 (q + 1)). It will be enough because
+(9/10)q < r for big q > n
+     Denote B = B(ρ0 , r) and B̃ = ψ(B).
+     1. B̃ is disjoint with all the limbs L(W, t′ ) of W different from L(W, t0 ), such
+that t′ = p′ /q ′ and q ′ ≤ q + 1. Indeed, let us project the disk B by log. Since
+r is very small, the projection is (asymptotically) a disk B(2πit0 , r). Doing a
+simple calculation similar to [2] we see that for all n, q, the latter disk is disjoint
+with all Yoccoz’s circle that touches the vertical line at a point 2πip′ /q ′ with some
+q ′ ≤ q + 1. The claim follows.
+     2. Assume the contrary: there exists a path γ in B(0, r 1/q ) that connect 0
+ans some s1 , such that Fk cannot be extended analytically through s1 . Since
+(ρ(s), a(s)) where ρ(s) − ρ0 = sq , z(s) − bk (c0 ) = Fk (s) satisfy a polynomial equa-
+tion, the function Fk has an analytic continuation along every curve unless it
+meets a singular point. Therefore, the point (ρ1 , a), such that ρ1 := ρ(s1 ) and
+a := bk (c0 ) + Fk (s1 ) is so that a is a fixed point of fcnq
+                                                            1 (c1 = ψ(ρ(s1 ))) with the
+multiplier 1.
+
+                                            18
+    Let us see where c1 ∈ B can be situated. By Lemma 6.1, c1 belongs either to
+L(W, t0 ) or to some L(W, p′ /q ′ ) other than L(W, t0 ) and such that q ′ ≤ q + 1. The
+latter possibility is excluded by Step 1. Thus c1 ∈ L(W, t0 ).
+    3. Consider the image Γ of the path γ by the map ψ(sq ). It connects the
+root c0 = c(W, t0 ) of L(W, t0 ) to c1 . The curve Γ cannot belong completely to the
+wake W ∗∗ := W (t0 )∗ (which contains the limb L(W, t0 )). The reason is that, as
+we know, the point a(s) extends analytically to this wake. Assume for a moment
+that there is another curve Γ1 that connect c1 and c0 inside the wake W ∗∗ and
+such that it lies in B̃. Let us deform (kepping the end points fixed) the curve
+Γ1 to Γ inside B̃. If along the way we will not meet another singular point, then
+it contradics to the fact that the point c1 is singular for a(s). Hence, we must
+meet another singulat point. It also must belong to the limb L(W, t0 ). Then we
+can replave Γ1 by another curve that connects c0 and c1 inside W ∗∗ and inside B,
+such that Γ1 can be deformed to Γ inside B without meeting singular points, a
+contradiction.
+    We conclude that there exists a curve Γ1 connecting c0 and c1 inside the wake
+W ∗∗ , such that it leaves B̃ (and then comes back to c1 ), such that when we deform
+Γ1 to Γ we meet a singular point c2 , which belongs to another limb L(W, p2 /q2 )
+with q2 ≤ q+1. Then the continuum L(W, p2 /q2 ) contains the points c2 and its root
+and disjoint with L(W, t0 ), therefore, L(W, p2 /q2 ) must cross B̃, a contradiction
+to the fact that B̃ is disjoint with all such limbs.
+
+                                                                                        
+
+Definition 6.1 The latter Lemma shows that for every ρ such that ρ − ρ0 = sq
+with |s| < 9/10, the points bk (c0 ) + Fk (s exp(2πj/q)), k = 1, ..., n, j = 0, ..., q − 1
+form a nq-cycle of fc where c = ψ(ρ0 +sq ). We denote this periodic orbit by Oq (c).
+As c = c0 , it coincides with the n-cycle O(c0 ).
+
+Definition 6.2 If A, B are two sets in the plane, we say that A is δ-close to B
+and denote it by d(A, B) < δ iff for every point a ∈ A there exists a point b ∈ B,
+such that |a − b| < δ.
+
+Comment 9 The function d is not symmetric. On the other hand, it is easy to
+check the triangle inequality: if d(A, B) < δ1 and d(C, A) < δ2 , then d(C, B) <
+δ1 + δ2 .
+
+   For t0 = p/q, denote
+                                                       9 q
+                             Bt0 = B(exp(2πit0 ), (      ) ).                        (32)
+                                                      10
+   By ( 15), one can assume that |c| < 3. If z is a periodic point of fc we then
+have that |z| ≤ 6. Now the Schwarz Lemma gives us:
+
+                                           19
+Corollary 6.1 For every ρ ∈ Bt0 , where t0 is n-deep, and for every s such that
+ρ − ρ0 = sq and |s| < 9/10, we have, for c = ψ(ρ), we have:
+
+                               d(O q (c), O(c0 )) < 7|s|
+                                                    10|s| q
+                             d(O(c), O(c0 )) < 6(        )
+                                                      9
+
+   Denote by λ(ρ) the multiplier of the periodic orbit Oq (c) for c = ψ(ρ). In other
+words, λ = ρW (t0 ) ◦ ρ−1 whenever it is well defined.
+   It follows from, for instance, Lemma 6.2 that λ is defined and holomorphic
+near ρ = ρ0 . Moreover, by [9],
+
+                                   dλ          q2
+                                      (ρ0 ) = − .
+                                   dρ          ρ0
+This formula can be also derived directly from ( 30) with help of ( 31) where
+i = q, j = 1.
+    As it follows directly from Lemma 6.3, for n, q biger than n0 , the function λ is
+holomorphic in Bt0 . But it is not necessarily univalent there. On the other hand,
+to choose next internal argument, we need that the image by λ is not small. This
+is proved in the next statement.
+Lemma 6.4 For every real T ∈ (−1/2, 1/2], the equation λ(ρ) = exp(2πiT ) has
+at most one solution ρ in Bt0 , and for such a solution the corresponding c = ψ(ρ)
+lies on the boundary of the nq-hyperbolic component W (t0 ), which tangents W
+at the point c0 = ψ(2πit0 ). The following covering property holds: for every
+r ≤ (9/10)q , the image of the disk B(exp(2πit0 ), r) under the map λ covers the
+disk B(1, q 2 r/16).
+
+Proof. Let λ(ρ1 ) = exp(2πiT1 ) for some real T1 . Lemma 6.3 tells us that ψ(Bt0 )
+is disjoint with any p′ /q ′ -limb of W other than L(W, t0 ), where q ′ ≤ q + 1. On the
+other hand, fc1 has nq-periodic orbit Oq (c1 ) with the multiplier ρ1 = exp(2πiT1 ).
+Therefore, c1 ∈ L(W, t) and moreover lies in the boundary of an nq-hyperbolic
+component. This hyperbolic component belongs to some limb L(W, t′ ), t′ = p′ /q ′ ,
+and q ′ ≥ q + 1. If t′ 6= t0 , then L(W, t′ ) contains a parameter c̃ on the boundary
+of this component, such that fc̃ has a nq-periodic orbit with the multiplier 1. By
+Lemma 6.1, q ≥ q ′ − 1, i.e. q ≥ q ′ − 1, a contradiction with the previous inequality
+q ′ ≥ q + 1. Thus c1 is in the limb L(W, t0 ). Hence, it lies in the boundary of some
+nq-hyperbolic component belonging this time to L(W, t0 ). On the other hand, the
+multiplier of the periodic orbit Oq (c) is bigger on modulus than 1 off the closure
+of the component W (t0 ). Thus the hyperbolic component containing c1 in its
+boundary is just W (t0 ). Since the corresponding multiplier is injective on the
+boundary, it means that ρ1 is the only solution of the equation λ(ρ) = exp(2πiT1 ).
+
+                                          20
+   To prove the covering property, given r ≤ (9/10)q , consider a function m(w) =
+(q 2 r)−1 (λ(2πit0 ) + rw) − 1). It is holomorphic in the unit disk, m(0) = 0,
+|m′ (0)| = 1 and, by the proved part of the statement, m(w) = 0 if and only
+if w = 0. Therefore, by a classical result (Caratheodory-Fekete, see e.g. [8]), the
+disk B(0, 1/16) is covered by the image of the unit disk under the map m. This is
+equivalent to the covering property.
+
+                                                                                    
+
+
+6.2     Non locally connected Julia sets
+Our aim is to prove Theorem 2 stated in the Introduction. We’ll do it in few steps.
+The main one consists in proving the following result.
+
+Theorem 6 There exists N , such that, for every n > N the following holds. Let
+t0 , t1 ,...,tm,... be any sequence of rational numbers tm = pm /qm ∈ (−1/2, 1/2)
+satisfying the following property:
+     (a) if one denotes n0 = n, nm = nq0 q1 ...qm−1 for m > 0, then tm is nm -deep,
+m = 0, 1, 2, ..., see Definition 5.1. Moreover, |tm |1/qm−1 < 9/10, m = 1, 2, ...;
+     Then, for every n-hyperbolic components W :
+     (1) denote W 0 = W , W m = W m−1 (tm−1 ), m = 1, 2, ... (i.e. the hyperbolic
+component W m touches the hyperbolic component W m−1 at a point with the in-
+ternal argument tm−1 ). Then (a) implies that the limbs L(W m−1 , tm−1 ) form a
+nested sequence of compact sets with the intersection a unique point c∗ .
+     If in addition to (a) we have also:
+     (b)
+                                X∞
+                                    |tm |1/qm−1 < 4−n /16,
+                             m=1
+
+then:
+   (2) the map fc∗ is infinitely renormalizable with non locally connected Julia set.
+
+   We begin the proof with some notations.
+
+
+∆ = 4−n /16, ǫm = |tm+1 |1/qm , m = 0, 1, ..., n0 = n, nm = nq0 ...qm−1 , m = 1, 2, ...
+
+
+                       ψm (w) = ψW m (exp(w)), m = 0, 1, ...
+
+
+                           cm = ψm (2πitm ), m = 0, 1, ....
+cm is the point in the boundary of W m with the internal argument tm .
+
+
+                                         21
+  Since tm is nm -deep, the function ψm extends in a univalent fashion to B(2πitm , dm ).
+Remind that nm /qm 4 < d < 4n log 2/q and
+                         m      m        m
+
+                          B(cm ) = ψm (B(2πitm , dm /2)).
+
+By Theorem 5, each B(cm ) is “roughly” a round disk around the point cm :
+
+                         B(cm , rm /4) ⊂ Bm ⊂ B(cm , 4rm )
+             ′ (2πit )|d /2.
+where rm = |ψm      m   m
+
+
+
+Bm = ψm (B(2πitm , (9/10)qm )), Dm = ψm (B(2πitm , |tm+1 |)), Dm
+                                                               ′
+                                                                 = ψm (B(2πitm , 100|tm+1 |))
+
+    Note that if r/dm < 1/2, then ψm (B((2πitm , r)) is “almost” a disk:
+
+              B(cm , 4−1 r/rm ) ⊂ ψm (B((2πitm , r)) ⊂ B(cm , 4r/rm )
+
+Note also that by the condition (a) all qm are big provided n is big.
+    It implies 100|tm+1 |/(9/10)qm and (9/10)qm /dm are small (for n big enough),
+B̃m , Dm and Dm  ′ are “almost” disks (around c ), and for m = 0, 1, ...,
+                                               m
+
+                                  ′
+                            Dm ⊂ Dm ⊂ Bm ⊂ B(cm ),
+
+and, moreover, the diameter of each previous set is much smaller than the diameter
+of the next one.
+
+Lemma 6.5 There is N , such that, for each n > N the following holds.
+  (i) cm+1 ∈ Dm , m = 0, 1...
+                   ′ , m = 0, 1, ...
+  (ii) B(cm+1 ) ⊂ Dm
+
+Proof. We use Lemma 6.4. Consider the function λ = ρW m+1 ◦ ψm . Then λ
+is holomorphic in B(2πitm , (9/10)qm ) and since |tm+1 | = ǫqmm < (9/10)qm , then
+                                            2 |t
+λ(B(2πitm , |tm+1 |)) covers the disk B(1, qm    m+1 |/16). If qm > 16 and tm+1 is
+small enough, then
+                                                    2
+                exp(2πitm+1 ) ∼ 1 + 2πitm+1 ∈ B(1, qm |tm+1 |/16).
+
+Therefore, the point
+
+              cm+1 = ψm+1 (2πitm+1 ) ∈ ψm (B(2πitm , |tm+1 |)) = Dm
+
+.
+   To prove that B(cm+1 ) is contained in the 100-times bigger disk Dm′ , let
+
+us notice that by part (1) of Theorem 5, the root cm of W  m+1 is outside of
+
+                                        22
+B(cm+1 ), and B(cm+1 ) is “roughly” a disk around cm+1 . Hence, B(cm+1 ) ⊂
+B(cm+1 , 4|cm+1 − cm |) and B(cm+1 ) ⊂ B(cm , 17|cm+1 − cm |)
+    Let us estimate |cm+1 − cm |. We use the distortion bounds for univalent maps
+( 25). Denote δm = 2|tm+1 |/dm . Since cm+1 ∈ Dm , then |cm+1 −cm | < δm α(δm )rm
+where α(x) = (1 − x)−2 . Thus B(cm+1 ) ⊂ B(cm , 17δm α(δm )rm ). On the other
+hand, Dm′ = ψ (B(2πit , 100|t                                                    −1
+               m        m       m+1 |) contains the disk B(cm , 100δm (α(100δm )) rm ).
+We conclude that if δm < x0 where x0 > 0 is the solution of equation
+                           100(1 − 100x0 )2 = 17(1 − x0 )−2
+then
+      B(cm+1 ) ⊂ B(cm , 17δm α(δm )rm ) ⊂ B(cm , 100δm (α(100δm ))−1 rm ) ⊂ Dm
+                                                                             ′
+                                                                               .
+   The condition δm < x0 means that 2|tm+1 | < dm x0 . This holds if (9/10)qm <
+(dm /2)x0 which is aparently always the case if qm is big enough. Thus if n is big,
+the conclusion (ii) holds. Lemma is proved.
+                                                                                     
+
+   The lemma implies that for all m,
+                           ′                        ′
+                          Dm+1 ⊂ Bm+1 ⊂ B(cm+1 ) ⊂ Dm .
+Since the limb L(W m , tm ) is contained in B(cm ) and the diameters of Dm ′ is by
+
+a definite factor smaller than the diameter of B(cm ), we conclude that the limbs
+L(W m , tm ) shrink to a point c∗ . This proves the conclusion (1) of the Theorem.
+Moreover, we have:
+                           {c∗ } = ∩∞            ∞    ′
+                                     m=0 Bm = ∩m=0 Dm .
+    Based on this and on Lemma 6.1, it is not difficult to prove the conclusion (2).
+    Indeed, let us denote by Om (c) the nm -periodic orbit of fc , which is attracting
+if c ∈ W m , m = 0, 1, 2, .... As we know, Om extends holomorphically for c in the
+wake (W m )∗ of W m . Moreover, Lemma 6.3 tells us that for each m = 0, 1, 2, ...,
+the orbit Om+1 extends holomorphically to the disk Bm near the root cm of the
+wake (W m+1 )∗ .
+    Since c∗ ⊂ Dm′ ⊂ B and c
+                         m        m+1 ⊂ Dm , Corollary 6.1 allows us to write:
+
+                                          10(100)1/qm ǫm qm
+             d(Om (c∗ ), Om (cm )) < 6(                 ) < 6(2∆)qm < ∆            (33)
+                                                9
+and
+                           d(Om+1 (cm+1 ), Om (cm )) < 7ǫm .                       (34)
+   By the triangle inequality for d, we get from ( 34):
+                                                          X
+                                                          m
+                          d(Om+1 (cm+1 ), O0 (c0 )) < 7         ǫk
+                                                          k=0
+
+
+                                             23
+and then ( 33) implies
+
+                                                     X
+                                                     m
+                     d(Om+1 (c∗ ), O0 (c0 )) < 7              ǫk + ∆ < 8∆.          (35)
+                                                     k=0
+
+    On the other hand, since O0 (c0 ) is a neutral n-periodic orbit of fc0 , the distance
+of O0 (c0 ) to zero is bigger than 4−n . Hence, we have if ∆ = 4−n /16, then, for all
+m = 0, 1, 2, ..., every point of Om (c∗ ) is away from the origin by the distance at
+least 4−n /2.
+    It is known that this implies the non local connectivity of Jc∗ (see [20] for a
+detailed proof, although our description is closer to [16]). Let us outline a proof.
+Denote by τm , τm  ′ two external arguments in the c-plane to the root c
+                                                                                m of the
+             m
+wake of W . By the formula ( 27), |τm+1 − τm+1    ′   | ≤ (2nm )2 /(2nm qm − 1) → 0 as
+m → ∞, that is τm , τm  ′ tend to some τ ∗ .
+
+    On the other hand, for every c in the wake of W m+1 , we have the following
+picture in the dynamical plane of fc (see beginning of the present Section): two
+external rays of fc with arguments τm+1 and τm+1    ′    land at a single point bm (c),
+which is a point of the repelling periodic orbit Om (c). Moreover, c lies in the sector
+bounded by these two external rays and disjoint with the origin.
+    Now assume that the Julia set of fc∗ is locally connected. Then this discussion
+implies that, in the dynamical plane of fc∗ , the external argument of c∗ is equal
+to τ∗ and since τm → τ∗ , also bm (c∗ ) → c∗ . Taking a preimage by fc∗ , it gives us
+a sequence of points of the sets Om (c∗ ) which tends to the origin, a contradiction
+with the fact that the orbits Om (c∗ ) stay away from the origin.
+
+
+6.3     Proof of Theorem 2
+Here we prove a more general Theorem 7. Theorem 2 announced in the Introduc-
+tion is an immediate corollary of this together with Definition 5.1 and sufficient
+conditions ( 21)-( 22).
+
+Theorem 7 Let n ≥ 1. Let
+                                    t0 , t1 , ..., tm , ...
+be any sequence of rational numbers tm = pm /qm ∈ (−1/2, 1/2] which satisfy the
+following properties: if we denote n0 = n, nm = nq0 ...qm−1 , m > 0, then, for all
+m large enough, tm is nm -deep, and also
+
+                                 X
+                                 ∞
+                                       |tm |1/qm−1 < ∞.                             (36)
+                                 m=1
+
+Given a hyperbolic component W of the Mandelbrot set of period n, consider a
+sequence of hyperbolic components W m : W0 = W , and, for m > 0, W m =
+
+                                             24
+W m−1 (tm−1 ), i.e. W m touches the hyperbolic component W m−1 at a point with
+the internal argument tm−1 . For every m, consider the tm -limb L(W m , tm ) of W m
+(it contains W m+1 ). Then the sequence of limbs L(W m , tm ) shrink to a unique
+point c∗ , the Mandelbrot set is locally connected at c∗ , and the map fc∗ is infinitely
+renormalizable with non locally connected Julia set.
+    Let m0 be large enough, so that |tm+1 | < (9/10)qm and tm is nm -deep for every
+m ≥ m0 . Then the sequence tm0 , ..., tm , ... satisfies the conditon (a) of Theorem 6
+with n = nm0 . Hence, by the conclusion (1) of Theorem 6 the limbs L(W m , tm )
+shrink to a unique point c∗ .
+    It remains to show that the Julia set Jc∗ of fc∗ is not locally connected. We
+show that whether Jc∗ is locally connected or not depends only on a tail of the
+sequence t0 , ..., tm , .... Let us introduce the following notation. Let W0 be the 1-
+hyperbolic component (the main cardioid). Given k, let’s start with the component
+W0 and the tail Tk = {tk , tk+1 , ...} in place of W and {t0 , t1 , ...}. Then we get a
+sequence of hyperbolic components W0k,m, m ≥ k, where W0k,k = W0 and, for
+m > k, the component W0k,m touches W0k,m−1 at the point with internal argument
+tm−1 . We have proved that, for every k ≥ m0 , the sequence of limbs L(W0k,m ),
+m = k, k + 1, ... shrinks to a unique point ck∗ . Now, we have
+Proposition 4 For every k large enough, the Julia set of fck∗ is not locally con-
+nected.
+
+Proof. If c is in the boundary of the main cardioid, the neutral fixed point α(c)
+of fc has modulus 1/2. Since tk → 0, by continuity (and Yoccoz’s bound), there
+is δ0 > 0, such that, for every k large enough, for c in the boundary of W (tk ), the
+neutral periodic orbit of fc (of period qk ) stays away from 0 by at least δ0 . If we
+increase k further, one can assume that
+                              X
+                              ∞
+                                    |tm+1 |1/qm < 4−qk /16
+                              m=k
+
+and also 4−qk /2 < δ0 . Define δ = δ0 − 4−qk /2. Now we can apply Theorem 6 to qk
+instead of n and to the sequence tk+1 , tk+2 , ... taking into account ( 35). It shows
+that all corresponding periodic orbits at the parameter ck∗ will stay away from the
+origin by at least δ.
+                                                                                      
+
+Let us come back to the map fc∗ . Next statement will finish the proof that Jc∗ is
+not locally connected.
+Proposition 5 For every k, there is a restriction fcn∗k : Uk → Vk , such that this
+is a polynomial-like map of degree 2, which is quasi-conformally conjugate to fck∗ .
+
+                                           25
+Proof. Consider first the wake of W k−1 . For c in this wake, fc has a periodic
+orbit Ok−1 (c) of period nk−1 which is attracting iff c ∈ W k−1 and is holomorphic
+in c. Now consider the wake (W k )∗ of the next component W k . Denote also ak the
+root of W k . If c = ak , then Ok−1 (ak ) is neutral with the multiplier exp(2πitk−1 ):
+                                                                      n
+there are qk−1 petals attached to each point of Ok−1 (ak ), and fakk−1 acts (locally)
+on them as a rotation with the totation number tk−1 . If c ∈ (W k )∗ , then Ok−1 (c)
+is repelling, and has the rotation number tk−1 . There exists a point bk−1 (c) of
+Ok−1 (c), such that for c ∈ (W k )∗ ∪ {ak }, there are two external rays Rk (c), R̃k (c)
+of arguments τ (ak ), τ̃ (ak ) landing at bk−1 (c), such that the component of the plane
+bounded by these two rays that contains c contains no other ray to the orbit.
+There are two topological disks c ∈ Sk′ (c) ⊂ Sk (c), such that, Sk (c) is bounded by
+bk−1 (c), the rays Rk (c), R̃k (c) and by some equipotential, and fcnk : Sk′ (c) → Sk (c)
+is a proper map of degree 2. By a “thickening” of Sk (c), one can turn it into a
+polynomial-like map Pk,c : Uk,c → Vk,c, see [17] for details.
+    If c ∈ B := {c∗ } ∪ ∪∞    m=k (W
+                                     m ∪ {a }), we claim that the Julia set of P
+                                             k                                      k,c :
+                                                                nk j
+Uk,c → Vk,c is connected. Indeed, consider the iterates fc (c), j = 0, 1, .... If c is
+close to ak and in W k , then they converge to bk (c). On the otehr hand, neither of
+these iterates cannot cross the boundary of Sk′ (c) when c ∈ B, because fc is not
+Misiurewich map for such c. This proves the claim.
+    By the Straightening Theorem [5], for every c ∈ B, there is a unique ν(c) ∈ M ,
+such that Pk,c : Uk,c → Vk,c is hybrid equivalent to fν(c) . Moreover, by [5], the
+map c 7→ ν(c) is continuous (it follows essentially from the compactness of K-
+quasiconformal maps and Proposition 7 of [5]). We need to show that ν(c∗ ) = ck∗ .
+By continuity, it is enough to show that, for every root am with m > k, ν(am ) is
+the root akm of the hyperbolic component W0k,m. Let us prove it by induction in
+m.
+    (1) m = k + 1. Notice that if c is close to ak and in W k , then Pk,c : Uk,c → Vk,c
+has an attracting fixed point: the point bk (c) of Ok (c) which lies in Sk′ (c) and
+coincides with bk−1 (c) when c = ak . This attracting fixed point persists as c ∈ W k
+(periodic points cannot leave Sk′ (c)), and when c = ak+1 , it has the multiplier
+exp(2πitk ). Hence, the conjugate map fν(ak+1 ) has a neutral fixed point, and it
+interchanges the petals at this point with the same rotation number tk . It follows,
+ν(ak+1 ) = akk+1 , the unique point in the boundary of the main cardioid with the
+internal argument tk .
+    (2) assume that ν(am ) = akm holds for some m ≥ k+1. Then a similar argument
+shows that ν(am+1 ) = akm+1 .
+
+                                                                                       
+
+
+
+
+                                           26
+6.4    Maps with unbounded combinatorics
+Let us consider the case n = 1, that is we start with the main cardioid. Then we
+can reformulate Theorem 2 as follows.
+
+Theorem 8 Let a sequence pm /qm , m = 0, 1, ..., of non-zero rational numbers in
+(−1/2, 1/2) be such that:
+                          X∞
+                               pm
+                              | |1/qm−1 < ∞,
+                               qm
+                               m=1
+
+                                                       p2m
+                         pm > (2B0 )4nm ,     2n2m <       ,
+                                                       qm
+for all m large enough, where nm = q0 ...qm−1 .
+    Let fc be an infinitely renormalizable polynomial with the following combinato-
+rial data.
+    (1) The renormalization periods consists of the sequence {nm }∞ m=1 .
+    (2) Denote J0 = J(fc ), and, for every m > 0, Jm be the Julia set of the
+renormalization of period nm , which contains 0. Let αm and βm be the α (i.e.
+separating) and β (i.e. non separating) fixed points of fcnm : Jm → Jm . We
+assume that, for every m, βm+1 = αm , and the rotation number of αm w.r.t. the
+map fcnm : Jm → Jm is equal to pm /qm .
+    Then there exists a unique polynomial which satisfies the conditions (1)-(2),
+and its Julia set is not locally connected.
+
+
+References
+ [1] Carleson, L. & Gamelin, T.: Complex dynamics. Springer-Verlag, 1993
+ [2] Cheritat, A.: Estimates on the speed of explosion of the parabolic fixed points
+     of quadratic polynomials and applications. Preprint Nov. 23, 1999.
+ [3] Douady, A. & Hubbard, J.H.: Iteration des polynomes quadratiques com-
+     plexes. C.R.A.S., t. 294 (1982), 123-126
+ [4] Douady, A. & Hubbard, J.H.: Etude dynamique des polynomes complexes.
+     Pub. Math. d’Orsay, 84-02 (1984), 84-04 (1985)
+ [5] Douady, A. & Hubbard, J.H.: On the dynamics of polynomial-like maps. Ann.
+     Sc. Ec. Norm. Sup., v. 18 (1985), 287-343
+ [6] Eremenko, A. & Levin, G.: Estimating the characteristic exponents of poly-
+     nomials (in Russian). Theor. Funk., Funkts. Anal. i Prilozhen, no. 58 (1992),
+     30-40 (1993). Translation in Journal of Math. Scienes, 85 (1997), no. 5, 2164-
+     2171.
+
+
+
+                                        27
+ [7] Eremenko, A. & Levin, G.: Periodic points of polynomials (in Russian).
+     Ukrain. math. Zh. 41 (1989), no.11, 167-1471. Translation in Ukrainian Math.
+     J., no.11 (1990), 1258–1262
+ [8] Goluzin, G. M.: Geometric theory of functions of complex variable. Moscow,
+     1966.
+ [9] Guckenheimer, J. & McGehee, R.: A proof of the Mandelbrot N-square con-
+     jecture. Institut Mittag-Leffler. Report No. 15, 1984. (See first author’s web
+     page.)
+[10] Hubbard, J. H.:Local connectivity of Julia sets and bifurcation loci: three
+     theorems of J.-C. Yoccoz. In: “Topological Methods in Modern Mathematics.”
+     Publish or perish, 1993
+[11] Levin, G.: On explicit connections between dynamical and parameter spaces.
+     Journal d’Analyse Mathematique, 91( 2003), 297-327
+[12] Levin, G.: On bounds for multipliers of periodic points of holomorphic map-
+     pings (Russian). Sibirsk. Math. Zh. 31 (1990), no. 2, 104-110. Translation in
+     Siberian Mathematical Journal, v.31, no.2 (1990), 273–278.
+[13] Levin, G.: On Pommerenke’s inequality for the eigenvalue of fixed points.
+     Colloquium Mathematicum, LXII (1991), Fasc. 1, 168-177.
+[14] Levin, G. & Sodin, M.: Polynomials with disconnected Julia sets and Green
+     maps. Hebrew Univ. of Jerusalem, Preprint 23/1990-91.
+[15] Levin, G.: Disconnected Julia set and rotation sets. Ann. Scient. Ec. Norm.
+     Sup., 4 series, t. 29 (1996), 1-22.
+[16] Milnor, J.: Non locally connected Julia sets constructed by iterated tuning.
+     Birthday lecture for “Douady 70”. Revised May 26, 2006, SUNY, 28 pp. (See
+     author’s web page.)
+[17] Milnor, J.: Periodic orbits, external ray and the Mandelbrot set: an exposi-
+     tory account. “Geometrie Complexe et Systemes Dynamiques”. Colloque en
+     l’honneur d’Adrien Douady (Orsay, 1995). Asterisque 261 (2000), 277-331
+[18] Petersen, C. L.: On the Pommerenke-Levin-Yoccoz inequality. Ergodic Theory
+     Dynam. Systems 13 (1993), no 4, 785-806.
+[19] Pommerenke, Ch.: On conformal mappings and iteration of rational func-
+     tions. Complex Variables Th. and Appl. 5 (1986), no. 2-4
+[20] Sorensen, D. E. K.: Infinitely renormalizable quadratic polynomials with non-
+     locally connected Julia set. J. Geom. Anal. 10 (2000), 169-206.
+
+
+
+
+                                        28
+

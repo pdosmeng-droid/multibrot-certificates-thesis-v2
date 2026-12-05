@@ -1,0 +1,55 @@
+=== Axiom audit (#print axioms) — real run ===
+date_utc: 2026-12-05T11:13:59Z
+policy: clean = only propext / Classical.choice / Quot.sound
+
+===== area_decrease_scratch.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== center_chain.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== center_jet.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== escape_layers.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== failure_area_product.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== multibrot_gemini_porosity.lean (exit_code=0) =====
+'MultibrotGeminiPorosity.null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotGeminiPorosity.frontier_null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotGeminiPorosity.null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotGeminiPorosity.frontier_null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== multibrot_r1_h1.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== multibrot_r1_h2_limb_tube.lean (exit_code=0) =====
+'MultibrotR1H2LimbTube.groupedLimsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotR1H2LimbTube.groupedLimsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== multibrot_r1_h2_reduction.lean (exit_code=0) =====
+'MultibrotR1H2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotR1H2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== multibrot_r1_neutral_window.lean (exit_code=0) =====
+'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== orbit_tube.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== return_box.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== short_return_cover.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== tower_weight.lean (exit_code=0) =====
+  (no #print axioms output)
+
+===== weight_check.lean (exit_code=0) =====
+  (no #print axioms output)

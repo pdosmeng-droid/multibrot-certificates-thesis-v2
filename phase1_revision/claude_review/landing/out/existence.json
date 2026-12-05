@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "field": "existence",
+  "task": 6,
+  "patches": [
+    "imp_6_f0",
+    "imp_6_f4",
+    "imp_6_f5"
+  ],
+  "text": "设 $f_c(z)=z^2+c$，$F_n(c)=f_c^{\\circ n}(0)$，其中 $F_0=0$。令 $q\\ge1$ 为待验周期，$Z_q=\\{c\\in\\mathbb C:F_q(c)=0\\}$ 为 $F_q$ 的不同根之集。在给定的直接卫星边上，若父中心 $a$ 的精确周期为 $p$、既约有向内角为 $\\theta=j/k$，则 $k>1$，取 $q=pk$。记 $\\overline D(y,r)=\\{z\\in\\mathbb C:|z-y|\\le r\\}$。输入以精确存储点 $x$ 和经保证的复模绝对误差上界 $e\\ge0$ 表示，即真实参数 $c$ 属于 $C_{\\rm in}=\\overline D(x,e)$；单点输入取 $x=c$、$e=0$。\n\n在 $x$ 处核验定理 B 的适用条件后，令 $R_B(x)$ 为该定理所给存在半径的认证上界（数值计算时向上舍入）。直接应用定理 B 的证书须列明所用的半径公式、各适用条件的验证及所得上界。本节使用的结论是闭盘 $H_B=\\overline D(x,R_B(x))$ 中存在一个根 $\\alpha\\in Z_q$。即使原估计给出开盘含根，放宽到闭盘仍然有效，反向则不成立。对每个 $c\\in C_{\\rm in}$，由三角不等式，\n\\[\n|c-\\alpha|\\le e+R_B(x),\\qquad\n\\overline D(c,e+R_B(x))\\cap Z_q\\ne\\varnothing.\n\\]\n故对目标阈值 $\\rho>0$，$e+R_B(x)\\le\\rho$ 即可签发目标闭盘 $\\overline D(c,\\rho)$ 的存在性证书；若要由同一上界认证严格距离 $|c-\\alpha|<\\rho$，则使用 $e+R_B(x)<\\rho$。定理 B 的这一结论不保证根的唯一性、精确周期或卫星身份。\n\n对二次族的中心多项式，可直接由残量得到一个不依赖定理 B 的存在性半径。若定理 B 也在同一圆心给出经认证的半径上界，则两个上界可取较小者。具体地，$F_1(c)=c$，$F_{n+1}(c)=F_n(c)^2+c$，故由归纳知 $F_q$ 首一且次数为 $N_q=2^{q-1}$。用外向舍入递推取得 $U_{\\rm res}\\ge |F_q(x)|$，则可取独立存在半径 $U_{\\rm res}^{1/N_q}$。事实上，记 $d_1(x)=\\min_{\\gamma\\in Z_q}|x-\\gamma|$，将 $F_q$ 的根按重数列为 $\\alpha_1,\\ldots,\\alpha_{N_q}$，则\n\\[\nd_1(x)^{N_q}\\le\\prod_{i=1}^{N_q}|x-\\alpha_i|\n=|F_q(x)|\\le U_{\\rm res}.\n\\]\n因此无需数值开方：只要 $e\\le\\rho$ 且能认证 $U_{\\rm res}\\le(\\rho-e)^{N_q}$，就已证明对每个 $c\\in C_{\\rm in}$，目标闭盘 $\\overline D(c,\\rho)$ 含根。若另有认证下界 $0<L_{\\rm der}\\le|F'_q(x)|$，还可取独立存在半径\n\\[\n\\min\\left\\{U_{\\rm res}^{1/N_q},\\,\\frac{N_qU_{\\rm res}}{L_{\\rm der}}\\right\\}.\n\\]\n当 $F_q(x)\\ne0$ 时，对数导数给出\n\\[\n\\left|\\frac{F'_q(x)}{F_q(x)}\\right|\n=\\left|\\sum_{i=1}^{N_q}(x-\\alpha_i)^{-1}\\right|\n\\le\\frac{N_q}{d_1(x)},\n\\]\n从而 $d_1(x)\\le N_qU_{\\rm res}/L_{\\rm der}$；当 $F_q(x)=0$ 时，已有 $d_1(x)=0$。这些独立估计不需要参数路径，也不构成对定理 B 的核验。\n\n这些判据都是存在性的充分条件。半径上界未压到 $\\rho$ 不表示目标盘内无根；半径达标也不保证唯一。例如 $F_2(c)=c(c+1)$ 在 $x=-1/2$ 处给出残量半径 $1/2$，所得闭盘 $\\overline D(-1/2,1/2)$ 同时含有根 $0$ 和 $-1$。"
+}

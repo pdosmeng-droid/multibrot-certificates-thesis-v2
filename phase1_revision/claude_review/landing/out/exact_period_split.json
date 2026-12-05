@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "field": "exact_period_split",
+  "task": 5,
+  "patches": [
+    "imp_5_f0",
+    "imp_5_f1"
+  ],
+  "text": "令 $E_q$ 为临界点 $0$ 的精确周期为 $q$ 的参数集，定义首一动力分圆因子 $Q_q(c):=\\prod_{\\alpha\\in E_q}(c-\\alpha)$。对 $q>1$ 有单独的无路径全局界：\n\\[\n\\operatorname{dist}(c,E_q)\\le 2^{2q+1}\\sqrt{n_q}\\,\\beta_{q+1}|Q_q(c)|,\n\\]\n其中 $n_q=\\sum_{d\\mid q}\\mu_{\\rm M}(q/d)2^{d-1}$，$\\mu_{\\rm M}$ 为莫比乌斯函数。$q=1$ 时，距离恰为 $|Q_1(c)|=|c|$。\n\n证明：$F_q(\\alpha)=0$ 当且仅当 $0$ 在 $f_\\alpha$ 下是周期点且其首次正返回时间 $n_{\\rm ret}(\\alpha)$ 整除 $q$，故 $Z_q=\\bigsqcup_{d\\mid q}E_d$。由 Gleason 引理（G），$F_q$ 的每个根的重数均为一；再由首一性，$F_q=\\prod_{d\\mid q}Q_d$。莫比乌斯反演给出 $Q_q=\\prod_{d\\mid q}F_d^{\\mu_{\\rm M}(q/d)}$ 及 $n_q=\\deg Q_q$。记 $P_q=F_q/Q_q$。对 $\\alpha\\in E_q$，有 $1/Q'_q(\\alpha)=P_q(\\alpha)/F'_q(\\alpha)$。关键是不单独估计 $P_q$ 的莫比乌斯分母：在轨道权中它们全部消去。具体地，由 $A_q=2^q\\prod_{j=1}^{q-1}F_j$ 得\n\\[\nA_qP_q=2^q\\prod_{j=1}^{q-1}F_j^{e_j},\n\\qquad\ne_j=\n\\begin{cases}\n1-\\mu_{\\rm M}(q/j), & j\\mid q,\\\\\n1, & j\\nmid q.\n\\end{cases}\n\\]\n各 $e_j\\ge0$，且 $q>1$ 时由 $\\sum_{d\\mid q}\\mu_{\\rm M}(q/d)=0$ 得 $\\sum_{j=1}^{q-1}e_j=q$。故在 $\\Omega_q$ 上 $|A_qP_q|\\le 2^qR(|c|)^q$。因 $P_q=\\prod_{d\\mid q,\\,d<q}Q_d$ 为多项式，在联合面积估计中取 $W_q=P_q$、其余权为零，得到\n\\[\n\\sum_{\\alpha\\in E_q}|Q'_q(\\alpha)|^{-2}\\le 2^{4q}\\cdot4\\beta_{q+1}^2.\n\\]\n对 $1/Q_q$ 作部分分式分解并用柯西不等式，即得所述距离界；它是上界而非最优值断言。\n\n残量不能无条件换回 $|F_q|$：对 $q>1$，周期一中心 $0$ 到有限集 $E_q$ 的距离为正，而 $F_q(0)=0$。即使删去根本身，取趋近 $0$ 的非根也排除任何有限全局常数。若另加 $|P_q(c)|\\ge\\delta>0$ 的区域假设，才可直接用 $|F_q(c)|/\\delta$ 替代上述右端中的 $|Q_q(c)|$；两种界都只定位到集合 $E_q$，不指定其中某个中心。"
+}

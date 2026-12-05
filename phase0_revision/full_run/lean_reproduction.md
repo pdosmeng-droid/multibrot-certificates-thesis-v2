@@ -1,0 +1,7 @@
+# Lean 复现检查 | L0 对指定 runner 构建通过；发布提交的可复现性仍开放。
+[形] runner 时间 2026-12-04T21:16:42Z；Lean 4.33.1，x86_64-unknown-linux-gnu，Release，编译器 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6。gemini_porosity.lean、m12_endpoint_cert.lean、MainTheoremCertificate.lean、MainTheoremSkeleton.lean、multibrot_r1_h2_limb_tube.lean、multibrot_r1_neutral_window.lean、SatelliteFiberGate.lean 七份各 exit_code=0。证据来源为题给实测，不是本代理另行重跑。
+[形] 公理输出 15 行、12 个不同声明，每个所列声明的传递公理集均为 [propext, Classical.choice, Quot.sound]。重复打印的是 truncPairTransfer、main_skeleton、rootWindow。由此可排除所列声明依赖 sorryAx 或额外用户公理，不能据此证明仓库其他声明不存在 sorry/admit。
+[形/阻] 声明映射：SatelliteFiberGate.oneFiber、m12_endpoint_cert 有具名审计；SatelliteFiberGate.oneFiberBands、truncPairTransfer、enclosureDecides、main_certificate、main_certificate_enclosure（后五项同命名空间）也有具名审计。摘要未给其完整类型，不能由名称推断已实例化为 f_c、M_q、ψ_x。任务书所列 truncPairError 没有单独的公理输出，不将它计入上述 12 项，也不据此断言源码中没有它。
+[形] SatelliteFiberGate.main_skeleton 是条件式收尾：端点身份、间隙、截断误差是前提。它不证明这些前提对二次族成立。[形/阻] MultibrotGeminiPorosity.null_of_porous、frontier_null_of_porous（同命名空间）、MultibrotR1H2LimbTube.groupedLimsup、MultibrotR1Neutral.rootWindow 均有输出；没有证据把它们接到 A/B，也不能据条件性孔隙引理宣称 Mandelbrot 边界零测。
+[阻] L1：未提供关于 F_q 递推、次数、首一、单根、周期约化的具名构建链，本轮未完成。L2–L3：未验证具体结式、分离、Cauchy、Jacobian、部分分式与面积链；L4：未验证动力学对象与骨架前提的连接；L5：A/B 完整形式化未完成。已有逻辑引理不按整层完成计数。
+[阻] 实际 shell 命令、工作目录、原始 stdout/stderr、项目 commit、Mathlib 锁定版本未附；编译器 commit 不是项目 commit。发布复现须归档原 runner 命令与日志、lean-toolchain 和依赖锁，在干净检出上重放七项，导出声明类型及 #print axioms（补 truncPairError），核对与论文的逐项映射。本轮不生成冒充原始输出的 lean_build.log 或 axiom_audit.txt。

@@ -1,0 +1,117 @@
+                                                      PARAPUZZLE OF THE MULTIBROT SET
+                                                   AND TYPICAL DYNAMICS OF UNIMODAL MAPS
+arXiv:0804.2197v1 [math.DS] 14 Apr 2008
+
+
+
+
+                                                         ARTUR AVILA, MIKHAIL LYUBICH AND WEIXIAO SHEN
+
+                                                                           To memory of Adrien Douady
+
+
+                                                  Abstract. We study the parameter space of unicritical polynomials fc : z 7→
+                                                  z d +c. For complex parameters, we prove that for Lebesgue almost every c, the
+                                                  map fc is either hyperbolic or infinitely renormalizable. For real parameters,
+                                                  we prove that for Lebesgue almost every c, the map fc is either hyperbolic,
+                                                  or Collet-Eckmann, or infinitely renormalizable. These results are based on
+                                                  controlling the spacing between consecutive elements in the “principal nest”
+                                                  of parapuzzle pieces.
+
+
+
+
+                                                                                    Contents
+                                            1. Introduction                                                                                1
+                                            2. Holomorphic motions and a phase-parameter lemma                                             4
+                                            3. Puzzle and parapuzzle                                                                       7
+                                            4. The favorite nest and the principal nest                                                   15
+                                            5. Slow recurrence                                                                            18
+                                            6. Conclusion                                                                                 21
+                                            References                                                                                    25
+
+
+
+                                                                               1. Introduction
+                                            In this paper we are concerned with the dynamics of unicritical polynomials
+                                          (1.1)                                  fc : z 7→ z d + c,
+                                          where d ≥ 2, both on the real line (for real values of c) and on the complex plane
+                                          (in the general case).
+                                             Until recently, the dynamical theory of the quadratic family (d = 2) had been
+                                          developed much deeper than its counterpart for the higher degree unicritical poly-
+                                          nomials (see [H, M2, L1, S], [L3]–[L5], [AM1]). The reason was that the quadratic
+                                          maps possess some very special geometric features that distinguish them from their
+                                          higher degree cousins. Recently, new tools have been developed [KL1, KL2, AKLS]
+                                          that opened an opportunity to bring the higher degree case to the same level of
+                                          maturity as the quadratic one.1 In this paper that deals with the at most finitely
+
+                                            Date: November 21, 2021.
+                                            1See also [Sm, KSS, BSS2] for recent advances in the higher degree case that use different tools.
+
+
+
+                                                                                                       Stony Brook IMS Preprint #2008/3
+                                                                                                                               April 2008
+2               ARTUR AVILA, MIKHAIL LYUBICH AND WEIXIAO SHEN
+
+
+renormalizable case, combined with forthcoming notes dealing with the infinitely
+renormalizable case, we intend to accomplish this goal.
+   For d ≥ 2 fixed, let M = Md = {c ∈ C, the Julia set of fc is connected} be
+the corresponding Multibrot set. The dynamics when c ∈      / M is always trivial, so
+we are mostly concerned with the description of the dynamics for c ∈ M. When d
+is odd, the real dynamics is trivial for all c ∈ R, since fc is a homeomorphism, so
+when discussing real dynamics we will always assume that d is even. In this case,
+for c ∈ M ∩ R, fc is a unimodal map.
+   In what follows, various properties of a map fc will also be attributed to the
+corresponding parameter c. For a real c, the map fc (and the parameter c itself)
+are called
+• regular if fc has an attracting periodic orbit;
+• infinitely renormalizable if there exist periodic intervals of an arbitrarily large
+(minimal) period;
+• Collet-Eckmann if there exist C > 0 and λ > 1 such that
+                         |Df n (c)| ≥ Cλn ,   n = 0, 1, 2, . . .
+Such a map has a unique absolutely continuous invariant measure with strong
+statistical properties.
+    We can now formulate our main result on the real dynamics:
+Theorem 1.1. For almost every c ∈ Md ∩ R, the map fc is either regular, or
+Collet-Eckmann, or infinitely renormalizable.
+Remark 1.1. In [MN], Martens and Nowicki described a bigger class of unimodal
+maps that have an absolutely continuous invariant measure. In [L4], it was proved
+that for almost every real c ∈ M2 , the quadratic polynomial fc is either regular,
+or Martens-Nowicki, or infinitely renormalizable. The Martens-Nowicki property
+was then replaced in [AM1] with the much stronger Collet-Eckmann property, thus
+providing us with Theorem 1.1 in the quadratic case.
+Remark 1.2. With Theorem 1.1 in hands, we can go further, in the same way as
+in the quadratic case, to show that the whole fine statistical description of the
+dynamics of real quadratic maps [AM1], [AM4] is valid in the higher degree case as
+well.
+Remark 1.3. In the forthcoming notes, the above result will be complemented by
+showing that the set of infinitely renormalizable parameters in Md ∩ R has zero
+Lebesgue measure. (In the quadratic case, this was proved in [L5].)
+   To stress the difference between the quadratic and the higher degree cases, let
+us mention one consequence of Theorem 1.1. Recall that a wild attractor for a
+unimodal map is a measure-theoretic attractor (in the sense of Milnor [M1]) which
+is not a topological attractor. There are no wild attractors in the quadratic family
+[L2], but they do exist for a sufficiently high even criticality d [BKNS]. Moreover,
+if d is big enough, the set of parameters c ∈ Md ∩ R for which the wild attractor
+exists contains a Cantor set.
+Corollary 1.2. For any even criticality d, the set of parameters c ∈ Md ∩ R for
+which the wild attractor exists has zero Lebesgue measure.
+                           PARAPUZZLE OF THE MULTIBROT SET                                       3
+
+
+Remark 1.4. One can show (using the estimates of this paper) that for large even
+d, the set of parameters c ∈ Md ∩ R for which the wild attractor exists has positive
+Hausdorff dimension.
+
+Remark 1.5. In [BSS2], it was proved that for almost every c ∈ Md ∩ R, the map
+fc admits a physical measure2, which is either supported on an attracting periodic
+orbit, or is absolutely continuous (but fc is not necessarily Collet-Eckmann), or
+is supported on a uniquely ergodic Cantor set coinciding with the postcritical set
+(this possibility contains strictly the infinitely renormalizable case and the case of
+wild attractors).
+
+  The set of non-regular, non-infinitely renormalizable real parameters does have
+positive Lebesgue measure [J], [BC]. The situation is quite different for complex
+parameters:

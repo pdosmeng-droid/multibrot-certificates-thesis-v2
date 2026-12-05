@@ -1,0 +1,8 @@
+```improve
+{
+  "id": "imp_8_f2",
+  "stance": "IMPROVE",
+  "reason": "接受。条件推导式不能代替 Lean 签名：它不显示形参的类型、量词次序，也不能判定某项条件是独立假设还是结构字段。题给材料只有文件名、命名空间和标识，没有声明源码或 `#check @` 输出。本轮能修正证据表述并给出不改源文件的取证命令，但不能据此补写逐字输出；本条仍待取得输出并完成逐项映射后验收。",
+  "improved_text": "【替换 `coverage_audit` 的首两段】\n\n**签名证据。** 本节列出六个目标，现有材料所附的逐字 `#check @` 输出为 0/6。据前轮记录，第一项位于 `gemini_porosity.lean`，核对目标为 `MultibrotGeminiPorosity.main_skeleton`。前轮对其数学作用的说明是：保留端点身份、间隙和截断误差等条件时，可推出骨架结论。这是对应用义务的分类，不是该声明的签名，也没有确定各类义务分别由哪些形参或结构字段承载。\n\n**与定理 A 的核对对象。** 端点身份须核对骨架中的端点项分别对应论文指定的哪一个端点；间隙须核对比较的对象、相减方向及所需不等式，不能直接把本文的充分条件 `W < g` 当成签名中的假设；截断误差须核对原量、近似量及误差界是否针对同一参数和截断。最后还须核对实例化后的结论与定理 A 的量词和参数范围。以上是论文一侧的核对对象，尚不是逐形参对应结果。\n\n【紧接上述两段附取证说明】\n\n在已具备目标依赖的项目根目录中，可用以下 Bash 命令将查询接在源文件之后送入 Lean，无须改写该文件。下列是命令，不是运行输出：\n\n    set -o pipefail\n    lean_sig() {\n      { cat -- \"$1\" && printf '\\n#check @%s\\n#print %s\\n' \"$2\" \"$2\"; } | lake env lean --stdin\n    }\n    lean_sig 'gemini_porosity.lean' 'MultibrotGeminiPorosity.main_skeleton'\n\n若源文件在子目录，第一实参填其实际路径。验收时须逐字附入成功运行的 `#check @MultibrotGeminiPorosity.main_skeleton` 输出；另据 `#print` 及相关定义，按签名顺序逐项记录「形参原文及类型｜论文对象或条件｜实例化所用项或证明（缺则记待证）」，结论另列一行。若条件封装在结构中，须指出所用字段，并区分“从给定结构取出字段”与“为论文对象构造该结构”。\n\n对 `SatelliteFiberGate.oneFiber`、`m12_endpoint_cert`、`oneFiberBands`、`truncPairError`、`truncPairTransfer`，先用 `rg -n -g '*.lean' 'oneFiber|m12_endpoint_cert|truncPairError|truncPairTransfer'` 定位候选声明、结构字段或引用，再由定义处确定所属文件和命名空间，以实际路径、全名分别调用 `lean_sig`。在取得相应输出前，这五项只列作检索标识，不将其补写为已核实的全名或类型。"
+}
+```

@@ -1,0 +1,462 @@
+{
+  "summary": {
+    "verdicts": {
+      "A_paper_4_5": "MINOR_REVISION",
+      "B_paper_6_7": "MINOR_REVISION",
+      "C_phase0_audit": "MINOR_REVISION",
+      "D_lean_formalization": "MAJOR_REVISION",
+      "E_readme_repo": "MINOR_REVISION"
+    },
+    "missing_blocks": [],
+    "total": 44,
+    "math_count": 19,
+    "repo_count": 25,
+    "severity_breakdown": {
+      "CRITICAL": 0,
+      "MAJOR": 4,
+      "MINOR": 40
+    }
+  },
+  "issues": [
+    {
+      "id": "A1",
+      "block": "A_paper_4_5",
+      "block_desc": "论文§4-§5",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§4 weighted_estimate / smaller_exponent / lower_bound / low_period_check / local_bounds；§5 uniqueness",
+      "problem": "两节内符号重载较多，且有未定义符号：(1) beta_k 是加权因子，smaller_exponent 中 beta_t 又表示 g_t 的不动点（它就等于已定义的 R(t)），另有 beta_par 表示端点；(2) m 同时表示精确周期、根的重数和两根中点（lower_bound 与 low_period_check 均写 m=(alpha+gamma)/2）；(3) R(s) 是逃逸半径函数，local_bounds 中 R(c) 又是约化端点方程的左端，另有 R_q、R_B、R_x；(4) §5 用 C_m 表示 Taylor 系数上界，与 §4 的 C_q、C_q* 冲突；A 同时表示局部首项系数、r_q 下界中的常数、§5 的递推量 A_n 以及定理 A；(5) weighted_estimate 中「轨道因子 T_m」未定义；(6) weighted_estimate 写「§4 在其所讨论的周期范围内给出的无条件上界」，这是节内自指，且 4^{q+1} 本对所有 q≥1 成立，「周期范围」一语含糊。",
+      "suggestion": "把 beta_t 改写为 R(t)；中点改记 c_mid 或 mu；约化端点方程左端改记 R_red 之类；§5 的系数界改记 K_m；删去 T_m 或补上定义；把自指句改为「本节 smaller_exponent 证明的 C_q*≤4^{q+1}（对一切 q≥1）」。"
+    },
+    {
+      "id": "A2",
+      "block": "A_paper_4_5",
+      "block_desc": "论文§4-§5",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§4 local_bounds「指定卫星：中心与端点分开」段 vs §5 identity 末段、§5 boundary「对于一般周期，本文尚未给出无需路径资料的身份判据」、§5 correctness_termination「模式与定位」",
+      "problem": "§4 给出一组「严格无路径」的卫星身份充分条件（父端点唯一、闭包含该端点的周期 q 分量唯一、隔离根属于该分量），并称原则上可用实半代数分支与闭包判定核验。这在原则上构成对固定周期可终止的无路径身份判定方案。§5 却称本文未给出一般周期的无路径身份判据，并称严格模式缺少此类判据时不得 ACCEPT。两处对同一问题的状态表述不一致，读者无法判断严格无路径身份究竟属于「方案」还是「未给出」。",
+      "suggestion": "统一口径。建议在 §4 把该段明确标为「方案：原则上可判定，未实现，未给出复杂度与完整正确性证明」；在 §5 boundary 中引用这一方案，说明它是目前唯一的严格无路径身份途径，未实现，故不计入已证判据。也可以在 §5 中精确定义「判据」指已实现或已给出有效证书格式的检验。"
+    },
+    {
+      "id": "A3",
+      "block": "A_paper_4_5",
+      "block_desc": "论文§4-§5",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§5 end_to_end_example 第 4 步「身份」",
+      "problem": "算例自称独立认证，但只从「上半平面单根 c(sigma) 随 sigma 连续，c(0)=alpha，c(1)=beta_par」直接得出 beta_ch=beta_par。算例省略了两点：(i) 由 H_3 开且 c([0,1)) 连通，得 c([0,1)) 包含于 H_alpha，因而 c(sigma) 就是该分量乘子为 sigma 的点，即内角零射线；(ii) c(1) 处两个乘子候选为 1 与 14+3i·sqrt3，均不在开单位圆内，故 c(1) 不属于 H_3，从而是该射线的落点即根端点。这两步在 §5 identity 段已证，算例内没有引用。",
+      "suggestion": "在算例第 4 步补一句，引用 identity 段关于 H_3 开集性、分量归属和 c(1)∉H_3 的论证，或简要复述这两步，使「独立认证」名副其实。"
+    },
+    {
+      "id": "A4",
+      "block": "A_paper_4_5",
+      "block_desc": "论文§4-§5",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§5 boundary「周期三的 1/3 算例以独立的残量界代替定理 B 的存在半径」",
+      "problem": "算例中的残量界 |F_3(x)|^{1/4} 只给出约 0.33 的存在半径，远大于 rho=1/100，不能用作满足 e+r_w<rho 的存在见证。实际用于证书接口的见证盘是 H_w=D(x,1/120)，它来自小圆上的 Rouché 计数，算例正文也是这样写的。boundary 的概括与正文不符。",
+      "suggestion": "改为「以残量界（粗存在性）和两圆 Rouché 计数（给出满足误差要求的见证盘 r_w=1/120 及隔离）代替定理 B 的存在半径」。"
+    },
+    {
+      "id": "A5",
+      "block": "A_paper_4_5",
+      "block_desc": "论文§4-§5",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§5 next_steps 第 2 条「用 §6 的 q=3 算例」",
+      "problem": "q=3 的 1/3 兔形卫星端到端算例位于 §5 end_to_end_example，next_steps 却指向 §6，疑为过时或错误的交叉引用。",
+      "suggestion": "若 §6 没有同一算例，改为「§5 端到端算例」；若 §6 另有对应条目，应注明二者关系，并在 README 随文索引中保持一致。"
+    },
+    {
+      "id": "B1",
+      "block": "B_paper_6_7",
+      "block_desc": "论文§6-§7",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§6 phase1_result7: experiment_discipline「原始定理 A 的执行门槛」段；benchmarks ①；runner_checklist ④；boundary 第2段",
+      "problem": "§6 多处称定理 A 的先验 N 原式、取整条件和最终判决不等式“尚未列明”，并以此把原始 A 基线记为 NOT RUN。定理 A 及 §3.2、§5 属于本文本身，终稿出现这句话有两种可能：一是过时的流程措辞，原式其实已在前文给出；二是定理 A 本身没有给出显式 N。两种情形对 §6 的含义不同。前者应直接引用式号。后者意味着“严格无路径基线”原则上无法按原定理执行，不只是缺一份待补的规格。",
+      "suggestion": "若 §3.2/§5 已给出 N，在 §6 写明式号、所依赖的参数及取整规则，并删去“尚未列明”。若定理 A 只有存在性或含未显式化的常数，则在 §6 明确说明基线依赖哪些未显式常数，据此改写 NOT RUN 的原因。“规格齐备后先检验 q=2、q=3”的执行顺序也应改为条件句。"
+    },
+    {
+      "id": "B2",
+      "block": "B_paper_6_7",
+      "block_desc": "论文§6-§7",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: axiom_policy 第1段（AxAllow 的定义）及第3段；blockers；boundary 第3段",
+      "problem": "审计判据依赖白名单 AxAllow，但正文只规定它是 {propext, Classical.choice, Quot.sound} 的子集，“具体准入范围以本文的明确许可为准”，本文却没有任何地方给出这一许可。因此 blockers 与 boundary 中“符合既定公理政策 / 符合许可集”的结论无法核对。另外，记录摘要只写了未见 sorryAx 与自定义公理，没有说明对绝对禁项 Lean.ofReduceBool、Lean.trustCompiler 的检查结果。",
+      "suggestion": "明确写出 AxAllow。基于 Mathlib 实数的证明通常三项都会用到，建议取 AxAllow={propext, Classical.choice, Quot.sound}。记录摘要应逐项说明对全部禁项（含 Lean.ofReduceBool、Lean.trustCompiler）的检查结果。若原记录未覆盖某项，写明“记录未覆盖”。"
+    },
+    {
+      "id": "B3",
+      "block": "B_paper_6_7",
+      "block_desc": "论文§6-§7",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: formalization_matrix 首段“仅 main_skeleton 的条件依赖结构已确认”；对照 coverage_audit“逐字附有 #check @ 输出的目标数为 0/6”",
+      "problem": "首段称 main_skeleton 的条件依赖结构“已确认”。但 coverage_audit 承认包括 main_skeleton 在内六项均未附签名，该结论只来自既有记录的转述，“已确认”超出了随文证据。其余五行的环节归属按名称暂拟，章节因此尚未建立任何基于签名的映射。",
+      "suggestion": "将措辞改为“据既有记录，main_skeleton 为以端点身份、间隙、截断误差界为前提的条件式骨架；签名尚未随文附出”。取得 B4 所述清单后，附上 main_skeleton 的 #check @ 原文，并按形参逐项填写对照表。五个暂拟项改按签名确定归属，无法对应的从矩阵移除。"
+    },
+    {
+      "id": "B4",
+      "block": "B_paper_6_7",
+      "block_desc": "论文§6-§7",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: formalization_matrix 第2–6行“所属文件及命名空间待核实”；coverage_audit；blockers“该记录未绑定发布提交与依赖锁”；README 随文文件索引",
+      "problem": "五个声明在本仓库中，但论文与索引都没有给出它们的文件路径和全名。公理审计的受审声明清单和逐声明 #print axioms 原始输出都未发布。7/7 编译记录也没有绑定提交（commit）、lean-toolchain 与 lake-manifest.json。因此读者无法独立复现编译与审计结果，也无法核对表中引用的声明。",
+      "suggestion": "仓库维护者补一份 Lean 声明索引，列出全名、文件路径和行号。将记录中每份文件的编译日志及每个受审声明的 #check @、#print、#print axioms 原始输出存入仓库，注明对应的提交哈希、lean-toolchain 与 lake-manifest.json，并在 §7 与 README 中链接。这些工作不改动 .lean 源文件。"
+    },
+    {
+      "id": "B5",
+      "block": "B_paper_6_7",
+      "block_desc": "论文§6-§7",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§6 phase1_result7: strict_decision 末段（phase0_revision/Mandelbrot_Research_Revision_Plan.md“20 项字段”）；next_steps 第1条“查核尚缺的记录字段原表”",
+      "problem": "strict_decision 要求实验记录采用内部任务书路径下原表的 20 项字段，名称与顺序以原表为准。正文没有列出这些字段，也没有说明该文件是否随公开仓库发布。next_steps 第1条“查核尚缺的记录字段原表”又暗示原表缺失或尚未核对，与 strict_decision 的确定性引用不一致。",
+      "suggestion": "核实该文件在公开仓库中的实际路径并给出链接。最好在 §6 附录或 README 中原样列出 20 项字段名及顺序，使论文自足。按实际情况统一 next_steps 第1条的措辞：原表已在则删去“尚缺”；不在则把 strict_decision 的引用改为待补状态。"
+    },
+    {
+      "id": "B6",
+      "block": "B_paper_6_7",
+      "block_desc": "论文§6-§7",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "§7 phase1_result8: next_steps（整体格式）及其第3条“指定端点 a、b … b − a”",
+      "problem": "§7 的 next_steps 是单引号的 Python 式列表，不是合法 JSON；§6 的 next_steps 是双引号 JSON 数组。若下游按 JSON 解析，§7 会失败。此外，next_steps 用 a、b 表示端点，而 original_first 用 u、v。a 在 §6 中又表示父中心，同一符号在两节含义不同。",
+      "suggestion": "统一为双引号 JSON 数组。端点记号与 original_first 保持一致，改为 u、v，避免与 §6 的父中心 a 冲突。"
+    },
+    {
+      "id": "C1",
+      "block": "C_phase0_audit",
+      "block_desc": "Phase0定理审计",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "proof_audit.md: 总判定「定理B: PASS」;「定理 B · 面积公式、不交性与指数」;「定理 A · 乘子逆映射的使用范围」",
+      "problem": "定理 B 的全局上界依赖外部定理：二次族双曲分支的乘子映射 H→𝔻 为双全纯同构。面积公式需要全盘单射，局部逆不够。审计在条目内把它标为[已知文献结果]，并注明未比对引文全文，但总判定写成无条件的 PASS/[独立复核通过]。同类情形下，A 的卫星唯一性被标为 NEEDS_LIT 并计入 MINOR_GAP，两者处理口径不一致，也不符合修订计划执行规则 6（外部经典定理需核对原始来源及假设）。",
+      "suggestion": "总判定改为「定理B: PASS（以乘子映射一致化定理为外部前提，属[已知文献结果]，引文全文待文献审查核对）」，或给该条目加 NEEDS_LIT/info 标签。数学结论本身无需改动。"
+    },
+    {
+      "id": "C2",
+      "block": "C_phase0_audit",
+      "block_desc": "Phase0定理审计",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "proof_audit.md:「定理 A · 卫星分岔的逆向量词」与「定理 A · 乘子逆映射的使用范围」",
+      "problem": "条目 2 说端点极限可由结式与连通性得到，不必假设 ψ 在闭盘上单射延拓。这对极限的存在性成立。但条目 1 的识别步骤用到「以 u 为乘子坐标 1 的根点」。在经典根点理论（Douady–Hubbard、Milnor 关于周期轨道与外射线的综述）中，根点定义为乘子映射延拓到闭包后 1 的原像，「每个抛物参数恰为一个双曲分支的根」的证明也用到这一延拓。仅知径向极限 lim_{s→1⁻}ψ_r(s)=u，要推出 u 是 H_r 的根，仍需闭包延拓或等价论证。审计目前只写「待核实唯一性引文」，没有写出实际要用的精确形式，容易让读者以为 A 的外部依赖整体弱于闭盘延拓。",
+      "suggestion": "在 NEEDS_LIT 条目中写出所需事实的精确形式：设 H 为精确周期 pk 的双曲分支，若 lim_{s→1⁻}ψ_H(s)=ψ_a(ζ)，则 H 为指定卫星。注明其经典来源依赖乘子映射到闭包的同胚延拓，并把该延拓与一致化定理、卫星存在性一起列入外部事实清单。条目 2 的表述限定为「极限存在性不依赖延拓」。拒绝方向只需正向事实（指定子分支的径向极限为 u），可单独列出。"
+    },
+    {
+      "id": "C3",
+      "block": "C_phase0_audit",
+      "block_desc": "Phase0定理审计",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "errata.md: 问题 C 建议替换文本及「残留/待核」",
+      "problem": "替换文本用 s 表示 c₀ 到其他零点距离的下界，用 b 表示 |Q^{(μ)}(c₀)|/μ! 的下界。论文中 s 已是曲线参数（A(s)=ψ_a(ζs)，B_r(s)=ψ_r(s^k)），b 在根间距界中已是平方自由部分的首项，直接落地会产生符号冲突。此外，残留项以[失败阻塞]登记「须核对 M 是否为按点未约化结式」，而修订计划 §2.1 已写出 M(c,t)=Res_z(f_c^q(z)−z, ∂_z f_c^q(z)−t)，proof_audit 的「Q 非零」条目也以此定义为前提，这个阻塞可以解除，或降为与论文原文的一致性核对。数学推导本身（μ≥p 及局部下界）经复核正确。",
+      "suggestion": "改用未被占用的符号（如 β、η）。将阻塞改写为「M 的定义与计划 §2.1 一致，待与论文对应节逐字核对」，核对后改标[独立复核通过]。"
+    },
+    {
+      "id": "C4",
+      "block": "C_phase0_audit",
+      "block_desc": "Phase0定理审计",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "proof_audit.md 文首证据标签说明与总判定；errata.md 各条标签；Revision_Plan §0 执行规则 2",
+      "problem": "proof_audit 文首定义的证据标签是 VERIFIED/GAP/ERROR/NEEDS_LIT，总判定却用了未定义的 MINOR_GAP 与 PASS。行内中文标签与计划规则 2 的措辞不一致：[本文证明(待复核)] 对应计划的「本文证明（待独立复核）」，[已形式化且编译通过] 对应「已形式化且实际编译通过」，[失败阻塞] 对应「失败/阻塞」。errata 问题 A 把定理 B 标为[本文证明(待复核)]，与 proof_audit 的「定理B: PASS」不一致。两个 Lean 条目放在「定理 A ·」标题下，但内容同时涉及 A 与 B。",
+      "suggestion": "在文首补充总判定取值（PASS/MINOR_GAP 等）的定义。行内标签逐字采用计划规则 2 的措辞。errata 问题 A 改为引用 proof_audit 对 B 的结论。Lean 条目移入独立的「形式化」小节。"
+    },
+    {
+      "id": "C5",
+      "block": "C_phase0_audit",
+      "block_desc": "Phase0定理审计",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "proof_audit.md:「定理 A · Lean 表格与日志对照」[GAP/warn] 与「runner 实测证据（L0）」",
+      "problem": "GAP 条目称 SatelliteFiberGate.oneFiber 和 m12_endpoint_cert 未出现在 #print axioms 名单中。L0 段又称「补审计：…亦干净」，但没有给出日志出处，GAP 条目也没有相应关闭，同一文件内状态矛盾。L0 段写「全部实际声明仅依赖三公理」，而审计条目只确认了「实际点名的声明」，前者范围更大且没有依据。M12Endpoint.lean 与 m12_endpoint_cert.lean 的文件名差异在 L0 段也未处理。",
+      "suggestion": "写明补审计结果所在的文件与段落（如 axiom_audit.txt 的对应部分）及运行日期，然后把 GAP 条目改为已解决并保留原记录。把「全部实际声明」改为逐名列出已审计的声明。说明两个文件名是重命名还是两个不同文件。"
+    },
+    {
+      "id": "C6",
+      "block": "C_phase0_audit",
+      "block_desc": "Phase0定理审计",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "Revision_Plan §7「现状」与「具体任务」 vs proof_audit.md「定理 A · Lean 已证范围」及 L0 段",
+      "problem": "计划 §7 列出的审计对象是 SatelliteFiberGate.oneFiber、m12_endpoint_cert、oneFiberBands、truncPairError、truncPairTransfer、main_skeleton，并说附录有三份主要源码和三个未提供源码的伴随声明。proof_audit 点名了 main_certificate，没有提到 main_skeleton 和 truncPairError，并报告编译了七个文件。两份清单无法逐一对应。L0 段也没有记录计划 §7 要求的 Git commit、Lean/Mathlib 版本和运行日期，无法判断编译的是否为发布提交。",
+      "suggestion": "列出七个文件名及 commit、toolchain 信息。在 formalization_matrix 中建立声明对照，说明 main_certificate 与 main_skeleton 的关系以及 truncPairError 的审计状态。未审计的声明标为 NOT RUN。"
+    },
+    {
+      "id": "C7",
+      "block": "C_phase0_audit",
+      "block_desc": "Phase0定理审计",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "Mandelbrot_Research_Revision_Plan.md: §1、§2 勾选框，§7「现状」，§11 Phase 0",
+      "problem": "proof_audit.md 与 errata.md 已经交付，但计划中的 P0 条目全部未勾选，§7 仍写「发布提交上的审计尚未记录」。读者无法从计划得知 Phase 0 哪些已完成，哪些仍开放（文献对照、卫星唯一性引文、发布提交审计）。",
+      "suggestion": "把计划标为某一日期冻结的任务书，并在文首加状态表，链接 proof_audit.md、errata.md 和日志文件，列出仍开放的项目。或者按实际进度更新勾选框与 §7 现状。"
+    },
+    {
+      "id": "D1",
+      "block": "D_lean_formalization",
+      "block_desc": "Lean形式化",
+      "category": "MATH",
+      "severity": "MAJOR",
+      "location": "axiom_audit.txt: 结论句「全部实际声明公理干净」; lean_build.log 覆盖范围",
+      "problem": "所交 15 个源码中有 11 个（area_decrease_scratch、center_chain、center_jet、escape_layers、failure_area_product、multibrot_r1_h1、orbit_tube、return_box、short_return_cover、tower_weight、weight_check）不在 lean_build.log 或 axiom_audit.txt 中，也没有单独的编译日志，文件内也没有 #print axioms。因此 MultibrotR1.main、MultibrotEscapeLayers.next_two、ReturnBox.orbit_error、tower_weight 的 main 等声明目前只能算「源码已写、未见编译与公理审计记录」，不能列为 Lean 已验证或公理干净。已审计的文件内部也有缺口：MainTheoremCertificate.lean 头部列出了 truncPairError，但没有对应输出；MainTheoremSkeleton.lean 列出了 oneFiberBands 和 truncPairError，同样没有输出；补审计只补了 oneFiber 与 m12_endpoint_cert。结论句中的「全部」超出了实际打印的声明范围。",
+      "suggestion": "对 15 个文件逐一编译，并对每个顶层 theorem 执行 #print axioms。把审计结论改成逐声明的表格，列出声明名、文件、exit code 和公理集合，未打印的声明明确标「未审计」。若 truncPairError 或 oneFiberBands 处于 main_certificate 的依赖锥内，可写明「经 main_certificate 间接覆盖」并给出依据，否则补打印。补齐记录之前，论文与 README 中凡引用上述 11 个文件的命题，一律降级为「Lean 源码已写、未编译验证」。"
+    },
+    {
+      "id": "D2",
+      "block": "D_lean_formalization",
+      "block_desc": "Lean形式化",
+      "category": "MATH",
+      "severity": "MAJOR",
+      "location": "short_return_cover.lean: main（hs、hc、hp 三步）",
+      "problem": "该定理有三个关键步骤：srH q 在 ℂ 上分裂、根数等于次数、首一多项式等于 ∏(X − C a)。这三步都写成 `first | 候选 | exact? | symm; exact?` 的形式，并在两种 Splits API 之间分支，属于未定稿的搜索式证明。maxHeartbeats 被提到 1200000，且该文件没有任何编译记录。数学内容我逐项核对无误：三个因式分解成立，次数 1、3、6 正确，根窗论证（首一分裂多项式在 c 处的模 ≥ r^D）成立。但 Lean 层面的「已证」状态目前不成立，结果还依赖未锁定的 Mathlib 版本。另外，roots.card 按重数计数，不包含根两两互异的结论。",
+      "suggestion": "按锁定的 Mathlib 版本改用确定的引理：分裂性用 IsAlgClosed.splits，乘积表示用代码中已出现的 prod_multiset_X_sub_C_of_monic_of_roots_card_eq 或同版本中的等价引理，名称以实际版本为准。删除 exact? 与 first 分支，编译后 #print axioms main。在此之前，论文对该命题只能标为「手算验证、Lean 未验证」。若正文写的是「恰有 1、3、6 个不同中心」，根互异需另外证明（Gleason 引理）或另加注明；仅用于覆盖上界时，按重数计数已经足够。"
+    },
+    {
+      "id": "D3",
+      "block": "D_lean_formalization",
+      "block_desc": "Lean形式化",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "center_jet.lean、orbit_tube.lean、return_box.lean、short_return_cover.lean、tower_weight.lean",
+      "problem": "这些文件的迭代都是 z² + c：center_jet 的 P、orbit_tube 的 z、return_box 的递推 d_{j+1} = 2a_j d_j、short_return_cover 的 srF。tower_weight 的子块数 1、3、6 也是二次族周期 2、3、4 的中心数。只有 escape_layers（对一般 d ≥ 2）和 multibrot_r1_h1 涉及一般次数。若论文的对应命题针对一般 Multibrot M_d（d ≥ 2），这些 Lean 声明只覆盖 d = 2，不能当作一般 d 的形式化。",
+      "suggestion": "在声明与命题的对照中写明每个声明适用的次数。若需要一般 d：center_jet 的差分恒等式应改为 x^d − y^d = (x − y)·Σ x^{d−1−i} y^i 的形式；orbit_tube 与 return_box 的导数递推要换成 d·z^{d−1}；tower_weight 的子块计数与半径比要按 d 重新计算。"
+    },
+    {
+      "id": "D4",
+      "block": "D_lean_formalization",
+      "block_desc": "Lean形式化",
+      "category": "REPO",
+      "severity": "MAJOR",
+      "location": "lean_build.log、axiom_audit.txt、h2_reduction_compile.log、gemini_porosity_compile.log",
+      "problem": "构建记录与所交源码集合对不上。lean_build.log 称编译了 /workspace/thesis_repo/lean/*.lean，但只列出 7 个文件。其中 m12_endpoint_cert.lean、MainTheoremCertificate.lean、MainTheoremSkeleton.lean、SatelliteFiberGate.lean 不在本次提交的 15 个源码中，无法审查内容。日志中的 gemini_porosity.lean 与提交的 multibrot_gemini_porosity.lean 文件名不一致。multibrot_r1_h2_reduction.lean 只出现在单独的 h2_reduction_compile.log 中，该日志没有 exit code、时间戳和 Lean 版本。其余 11 个提交文件不在 lean/ 目录的构建范围内。",
+      "suggestion": "给出唯一的 Lean 文件清单并附 sha256。用一个脚本按清单全量构建，日志逐文件记录路径、exit code、警告和公理输出。统一文件名。只在日志中出现的四个文件，要么纳入提交，要么从日志和审计中移除。"
+    },
+    {
+      "id": "D5",
+      "block": "D_lean_formalization",
+      "block_desc": "Lean形式化",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "lean_build.log 头部; axiom_audit.txt 补审计段",
+      "problem": "日志只记录了 Lean 4.33.1 和 lean_path_entries: 9，没有 Mathlib 提交号、lean-toolchain 或 lake-manifest。short_return_cover 与 tower_weight 用 first 在不同 API 名之间分支，说明代码并未针对某个固定版本编写，不锁版本就无法复现。补审计用「文件追加法」修改了源文件，但没有记录追加后重新编译的 exit code，也没有说明追加的 #print 行是否保留在仓库中。",
+      "suggestion": "提交 lean-toolchain 与 lake-manifest.json，或在日志中记录 Mathlib commit。补审计段附上重新编译的 exit code，并说明 #print 行是否已写回源码。"
+    },
+    {
+      "id": "D6",
+      "block": "D_lean_formalization",
+      "block_desc": "Lean形式化",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "multibrot_r1_h2_limb_tube.lean:30; tower_weight.lean 末行; multibrot_r1_neutral_window.lean 末尾; multibrot_gemini_porosity.lean 文档注释; area_decrease_scratch.lean 文件名",
+      "problem": "limb_tube 第 30 行残留 `first | exact … | exact?`，编译日志已报 unreachable tactic 和 unused tactic 警告。tower_weight 末行的 `first | exact ENNReal.tsum_le_tsum … | gcongr …` 是 API 兜底写法。neutral_window 有两行重复的 #print axioms，日志输出也随之重复。porosity 的文档注释含内部流程残留「Independent scratch (not OMA.solution)」。定稿仓库中还保留着 scratch 命名的文件。",
+      "suggestion": "删除 exact? 和未执行的分支，只保留在锁定版本下实际生效的那一支。删去重复的 #print。清理内部注释。scratch 文件改名，或移入 archive 并在索引中说明。"
+    },
+    {
+      "id": "D7",
+      "block": "D_lean_formalization",
+      "block_desc": "Lean形式化",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "center_chain.lean、failure_area_product.lean、short_return_cover.lean、tower_weight.lean（根命名空间 theorem main）; 各文件头",
+      "problem": "四个文件在根命名空间声明 theorem main，short_return_cover 还在根级定义了 srF、srB、srD、srH，放进同一个 Lean 库会发生名字冲突。其余文件也大多以 main 命名。命名空间 MultibrotCenterJet、MultibrotProbe 下的内容只适用于二次族，名称与内容不符。除 porosity 外，各文件都没有指向论文命题编号的注释，读者无法从源码核对声明与命题的对应关系。",
+      "suggestion": "每个文件放进独立的命名空间，并使用描述性的定理名。文件头加 docstring，写明对应的论文命题编号、适用次数，以及哪些前提是 Lean 中未证明的假设。在 README 中给出「声明、命题、状态」三列对照表。"
+    },
+    {
+      "id": "E1",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MAJOR",
+      "location": "README.md 五.3「并入与安全处置」；二.3 phase1_revision/gemini_env.config（英文版对应段落）",
+      "problem": "README 说明 API key 已从工作树脱敏、从 git 历史清理并强制推送，但没有说明该密钥是否已在服务方吊销或轮换。密钥一旦推送到公开远端，改写历史不能清除已有的克隆、fork 与缓存。README 还把 gemini_env.config 作为配置入口公开引用，却未说明其当前内容是否只含占位符。",
+      "suggestion": "在服务方吊销并轮换该密钥，并在 README 写明「已吊销」及日期。确认 gemini_env.config 不含任何凭据，建议改为 gemini_env.config.example，并在 .gitignore 中排除真实配置。启用 GitHub secret scanning 或 gitleaks 预提交检查。提示协作者在历史改写后重新克隆。"
+    },
+    {
+      "id": "E2",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "README.md 主要结果一览「记号」；五.2 Phase 1 表 §3.1 行；五.3「机器计算证据」（英文版同）",
+      "problem": "记号节定义 Q_q 为 F_q 的精确周期因子（F_q=∏_{d|q}Q_d）。按此定义，Q_4=F_4/(c(c+1)) 是 6 次多项式，只有 6 个单根（周期 4 中心）。c=-5/4 是周期 2 分量的倍周期根点（λ_2=4(c+1)=-1），不是中心。因此在 README 自己的记号下，「Q_4 含因子 (4c+5)^6」不成立；Q_2=c+1 是一次式，对它做「精确因式分解」也没有意义。§3.1 实际指的是另一个对象（未约化结式或其约化因子）。同类重载还有两处：R 在 §3.1 行表示约化方程 R=U_{p,k}Δ_q，在 §5 行与第六节第 3 条表示见证盘半径；d 在记号节是 q 的因子，在 §3.2 行是距离尺度。这与「全局记号按唯一符号表统一」的说法不符。",
+      "suggestion": "§3.1 行与五.3 改用 §3.1 定稿中该多项式的专用符号（例如未约化结式 Res_q 或带波浪号的 Q_q），并写出其定义。见证盘半径与约化方程、因子 d 与距离 d 各用不同符号。同步核对 multiplicity_obstruction.md 与 compute_dynatomic.out 中的变量名。"
+    },
+    {
+      "id": "E3",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "README.md 主要结果一览表「外射线 tuning 射线角分母对」行（英文版 Pairs of ray-angle denominators）",
+      "problem": "所列 (22,25)、(38,41)、(10,17)、(46,53)、(28,35) 是射线角的分子，公分母为 2^6-1=63。经核对：22/63、25/63 与 38/63、41/63 分别是 basilica 以兔形、共轭兔形 tuning 得到的角对（周期 2 父分量，k=3）；10/63、17/63，46/63、53/63，28/63、35/63 分别是兔形、共轭兔形、airplane 以 basilica tuning 得到的角对（k=2）。数值正确，但称为「分母」是错误陈述。",
+      "suggestion": "改为「周期 6 卫星的外射线角对（分子，公分母 63）」，或直接写出 22/63、25/63 等。注明这 5 对对应 7 个周期 6 卫星中经 tuning 得到的 5 个，另 2 个是主心形的 k=6 卫星。若 §6 定稿用了同样措辞，一并修改。"
+    },
+    {
+      "id": "E4",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "README.md 主要结果一览「定理 A」段与表第 1 行；第六节第 2 条（英文版同）",
+      "problem": "定理 A 摘要写成无前提的判定：给定 a、ζ、r，以泰勒截断距离判据判定 r 的卫星身份，无需路径追踪。摘要没有列出截断阶、阈值或分离前提。第六节第 2 条又说无路径版本不区分分岔角、共享同一端点的候选无法区分，读者无法判断定理 A 中 ζ 如何进入判据，也无法判断哪一版本对角度不敏感。另外，按本文件定义，「条件性」要求已证的是蕴含、应用依赖列明的条件，但此处没有列出条件。「端点变体待核」实际是该变体的证明缺口尚未补上，属于部分未证，不属于条件性。",
+      "suggestion": "按原陈述写出定理 A 的前提，包括截断阶、距离阈值、端点 b 与 λ_p(b)=ζ 的关系等。在定理 A 或第六节第 2 条说明：角度信息在哪一步由 ζ 提供，在哪一版本中丢失（例如对分圆多项式消元之后）。状态拆为两项：「主陈述：已证（Phase 0 审计，MINOR_GAP 之外的部分）」与「端点变体：证明缺口未补」。"
+    },
+    {
+      "id": "E5",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "README.md 主要结果一览表「q=3 全盘 Rouché 身份证书」行；「§5 判据（附 q=3 算例）」行",
+      "problem": "该行标「已证」，但 README 同时声明 §5、§6 的内嵌代码均未运行，Phase 1 的机器计算也不含 §6。Rouché 证书需要在圆周上给出 |g| 的显式下界和 |f-g| 的显式上界，会用到 Q_3 根的近似值。README 没有说明这些不等式是在正文中以精确有理数或区间算术逐项核验的，还是依赖未运行的代码或浮点值。§5 的 q=3 算例有同样的疑问。",
+      "suggestion": "请作者确认，并在 §6 定稿中注明：证书所用的圆心、半径和上下界均为显式有理数，并给出逐项核验过程。若任何一步依赖未运行的代码或浮点近似，就把该行状态改为「方案」或「数值复核」，待机器严格核算后再标「已证」。"
+    },
+    {
+      "id": "E6",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "README.md 五.2 Phase 1 表 §7 行；第六节第 5 条（英文版同）",
+      "problem": "README 以「缺少可核对的完整类型签名」作为其余五项覆盖范围待核的理由。这个理由需要区分两种情况。若这五个目标声明就在 Phase 0 已编译、已做公理审计的 7 份 Lean 文件中（例如已补审计的 SatelliteFiberGate.oneFiber、m12_endpoint_cert），其完整类型签名可以直接从源文件或 #check 取得，理由不成立。若它们尚未写入归档源文件，就应称为「尚未实现」，不应称为「签名缺失」。两种情况对论文命题与 Lean 声明之间对应关系的含义不同。",
+      "suggestion": "逐项说明六个目标声明是否存在于归档源文件。对已存在的声明，附上 #check 输出的完整签名，逐条比对其前提与论文命题的前提，并给出「已覆盖 / 部分覆盖 / 仅骨架」的结论。对不存在的声明，改称「待实现目标」。"
+    },
+    {
+      "id": "E7",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "README.md 主要结果一览表「加权估计 β_q≤sqrt(3/(q-1))」行；五.2 §4 行（英文版同）",
+      "problem": "记号节规定 q≥1，但 sqrt(3/(q-1)) 在 q=1 时无定义，表中没有写出适用范围。β_q 本身在 README 中也没有定义。",
+      "suggestion": "写明 q≥2（或 §4 定稿中实际证明的范围），并在记号节给出 β_q 的定义，或指向 §4 中的定义处。"
+    },
+    {
+      "id": "E8",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 三 随文文件索引 §6 experiment_report.md 行；五.2 §6 行；第六节第 4 条（英文版同）",
+      "problem": "主要结果表把「已证」的 q=3 全盘 Rouché 证书、组合标签和计数核对都归在 §6。但索引、Phase 1 表与第六节对 experiment_report.md 的描述都只说它是实验方案、不含实测数据，没有提到其中含有已证证书。读者按索引查找时会认为 §6 不含任何已证内容。",
+      "suggestion": "在这三处描述中补一句「另含 q=3 全盘 Rouché 证书（纸面论证）、中心计数与射线角标签」。也可以把证书移入 §4 或 §5，并相应修改主要结果表的位置列。"
+    },
+    {
+      "id": "E9",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.en.md V.1 Phase 0 表「Independent mathematical correctness audit」行；README.md 五.1 对应行",
+      "problem": "英文写作「endpoint variant supplemented with proof that a nonzero resultant can still be constant」。这句话读作端点变体已经补证，而且所证内容是「非零结式可以是常数」，与主要结果表中的「the endpoint variant awaits verification」矛盾。中文「端点变体补证『非零结式仍可能为常数』」本身也有歧义，分不清是已补证还是待补证。",
+      "suggestion": "中文改为明确的待办表述，例如「端点变体待补证：结式非零不足以推出其非常数」。英文对应改为「the endpoint variant still requires a supplementary argument, since a nonzero resultant may be a nonzero constant」。具体措辞以 proof_audit.md 原文为准核定。"
+    },
+    {
+      "id": "E10",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.en.md 多处（见 problem 所列各项）",
+      "problem": "README 称两版「逐节对应」，但有以下不对应：(1) 英文主要结果表位置列的链接文字仍为中文「定理 A 原陈述」「定理 B 原陈述」；(2) 英文索引 improvement_dossier.md 行缺少中文所列的「2026-12-05 逐字段统稿落地的并入状态（全部已并入）」；(3) 英文双向复核要点删去了中文注「此后 Claude 专家终审另提出…」，又新增了中文没有的「did not overturn the review」「fully converged」；(4) 英文把「Claude expert final-review round」缩进为 Gemini 条目的子项，中文是并列的顶层条目，归属关系因此改变；(5) 英文 §4 行的「see §6」会被读作论文 §6（实验方案），实际应指 README 第 VI 节，而数值复核的详细结果在 V.3；(6) 英文把 gpt-6.2-astra 所在通道写作 relay，中文写作新通道，而 relay 在 II.3 指旧中转站；(7) 英文参考文献后一段是祈使句（identify…, Provide…），像遗留的修订指令。",
+      "suggestion": "以中文权威版为准逐项对齐：(1) 改为 Original statement of Theorem A/B；(2) 补齐并入状态；(3) 删去新增的断言并补上注；(4) 恢复为顶层条目；(5) 中英两版都改为指向「五.3 低周期数值夹界独立复核」与 low_period_verify_result.log；(6) 统一为 new endpoint；(7) 中英两版都改为陈述句，说明正文在何处注明了所用命题。改完后重新渲染两份 PDF。"
+    },
+    {
+      "id": "E11",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 一 工作线 B「关键产出」列；五.3 双向复核要点末尾注（英文版同）",
+      "problem": "这两处把 Claude 终审的 44 条改善称为「体例增强项」。按五.3 的记录，分块终审的 25 条含数学严谨性与诚信边界意见，全文终审的 19 条含合并缺失、「三方验证」失实、密钥泄露等 must_fix 项，统称为体例会淡化其性质。此外，第一节写「确定性修正与 44 条体例增强项」，暗示确定性修正在 44 条之外；五.3 写的是 5 条确定性修正加 39 条统稿补丁，合计 44 条。两处的计数关系不一致。",
+      "suggestion": "统一表述为「44 条改善（含 5 条确定性修正与 39 条统稿补丁，涉及数学严谨性、诚信边界与体例）」。"
+    },
+    {
+      "id": "E12",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 五.3 标题与末条「统稿落地完成」；五.2 §4 行（英文版同）",
+      "problem": "(1) 末条写「具备复审转为 PASS 的条件」，这是对评审结果的自我预判，不应出现在权威入口，复审结束后也会过时；(2) 全文终审已指出「三方验证」的统称失实，但五.3 标题仍为「三方验证与终审闭环 / Tripartite Verification」；(3) §4 行写「已独立数值复核」，没有带上第六节第 4 条要求的「待严格认证」。",
+      "suggestion": "删去自评句，改为记录复审事实（日期、结论、文件）。标题改为「复核记录与终审闭环」一类的中性表述。§4 行改为「已获独立高精度数值复核，待严格认证」。"
+    },
+    {
+      "id": "E13",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 主要结果一览表「定理 B」行证据列（英文版同）",
+      "problem": "按状态读法，「已证」指正文给出证明或可由严格证书推出，证据列应当定位到证明。定理 B 行只指向 proof_audit.md 的审计结论 PASS，没有给出证明所在的文件与位置。README 第六节第 4 条也说明，模型复核不构成认证。",
+      "suggestion": "证据列先给出定理 B 证明所在的文件与小节，再附 proof_audit.md 作为审计记录。定理 A 行同样补上证明位置。"
+    },
+    {
+      "id": "E14",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 一 工作线 A 行；四.3；五.1「Lean 编译复现与公理审计」行；第六节第 5 条（英文版同）",
+      "problem": "README 称工作线 A 的 6 份 Lean 文件 RC=0、无 sorry/axiom/admit/native_decide，但没有给出编译日志或公理审计输出的路径；只有工作线 B 有 lean_build.log 与 axiom_audit.txt。两条工作线「公理干净」的判据也不同：A 指源码中没有这些关键字，B 指声明只依赖 propext、Classical.choice、Quot.sound，前者不能代替 #print axioms。此外，Mathlib 版本（提交号）没有给出，工作线 B 的 Lean 版本也没有写，Phase 0 的 7 份 Lean 源文件名不在任何索引中。",
+      "suggestion": "为工作线 A 补上编译日志与 #print axioms 输出，并写明路径。把「公理干净」统一定义为 #print axioms 的结果。给出 lean-toolchain、lake-manifest.json（含 Mathlib 提交号）及复现命令。在索引中列出 Phase 0 的 7 份 Lean 源文件。"
+    },
+    {
+      "id": "E15",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 三 随文文件索引；五.1、五.3 中的文件引用（英文版同）",
+      "problem": "(1) README 自称全仓库唯一权威入口，但索引只覆盖 §4–§7，§3.1–§3.4 的 multiplicity_obstruction.md、compute_dynatomic.out、root_separation.md、compute_task2_check.log、transversality.md、complexity_analysis.md 都未入索引；(2) low_period_verify_mpmath.py 及其日志用于复核 §4 的断言，却归在 §6；(3) gemini_lit_ls/lev07/lev02.answer.md、claude_review{5..8}.answer.md 是简写，不是可定位的路径，fulltext/fulltext_review.md、fulltext/gpt_improve/、landing/、claude_vs_gpt_reconciliation.md 缺少 phase1_revision/claude_review/ 前缀；(4) phase1_revision/crosscheck_gemini.md 与 phase0_revision/gemini_crosscheck.answer.md 并列引用，没有说明以哪份为准；(5) 主要结果表的位置列只写 §4/§5/§6，没有链接到文件。",
+      "suggestion": "把索引扩展为全仓库清单，至少覆盖 §3.1–§3.4、Phase 0 与 claude_review/ 子目录。mpmath 文件改列 §4，或标为「§4（§6 引用）」。全部路径展开为相对仓库根目录的完整路径。说明两份 crosscheck 文件的关系。位置列加上链接。"
+    },
+    {
+      "id": "E16",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 一 工作线 A 行；四.2；四.3；五.1；五.3（英文版同）",
+      "problem": "(1) 第一节写「方向评估 + 6 轮攻坚」，但四.2 表中只有方向评估与第 2–6 轮共 5 轮；「五轮复盘」排在第 5 轮之后，说明方向评估被计为第 1 轮，与「方向评估 + 6 轮」重复计数；(2) 五.1 写「4 份文献对照」，列出的 gemini_lit_ls/lev07/lev02 只有 3 份；(3) 五.3 写「7/7 复核闭环完成」，但所述 Gemini 终审只有 task5–task8 四项，7 指什么没有说明；(4) 四.3 称「6 个 Lean 局部引理」，实际是 6 份文件，其中 escape_layers.lean 与 center_jet.lean 各含两个具名引理。",
+      "suggestion": "统一为「方向评估（第 1 轮）+ 第 2–6 轮 + 复盘」，或补列第 1 轮的文件。列全第 4 份文献对照文件，或改为 3 份。说明 7/7 的计数对象。改称「6 份 Lean 文件」。"
+    },
+    {
+      "id": "E17",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md、README.en.md「参考文献」节",
+      "problem": "Levin 2002、Levin 2007、Lau–Schleicher 三条都缺论文标题，Levin 2002 还缺页码。正文提到的 Avila–Lyubich–Shen、PLY 乘子不等式、Leau–Fatou 花瓣定理、Milnor、Basu–Pollack–Roy 不在列表中。参考文献节放在正文各节之前，也不合论文体例。",
+      "suggestion": "依据 phase0_revision/sources/ 中已抓取的 PDF 补全标题与页码。为正文引用的经典结果补上条目；未取得全文的文献照常列出，并保留第六节第 6 条的边界声明。把参考文献移到文末。"
+    },
+    {
+      "id": "E18",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 主要结果一览「记号」与「状态读法」（英文版同）",
+      "problem": "表中用到的 S_q 与 β_q 没有在记号节定义。「计数核对」的说明只讲它区分中心计数与验收基准，没有给出它属于哪一级证据。(3,15)、(4,56)、(7,182) 两个分量的含义也没有说明。经核对：中心计数 1,1,3,6,15,27 等于 Σ_{d|q} μ(q/d)2^{d-1}；若把验收值解释为（真卫星三元组数，其余三元组数），即 (3,18-3)、(4,60-4)、(7,189-7)，数值成立。",
+      "suggestion": "在记号节定义 S_q 与 β_q，或注明它们在 §4 中的定义处。把「计数核对」定义为一级证据，例如「由经典计数公式与组合枚举得到的基准值」。写明验收值对中两个分量的含义。"
+    },
+    {
+      "id": "E19",
+      "block": "E_readme_repo",
+      "block_desc": "README与仓库",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "README.md 与 README.en.md 主要结果表「两段严格不等式」行；README.md 五.1「原创性文献对照」行",
+      "problem": "数学式 $q≥3$ 在 math 模式内使用 Unicode 字符 ≥，全文其他地方都用 \\ge；部分 LaTeX 引擎渲染 PDF 时会报错或缺字形。中文「判定理 B 为『定量加强』」漏了一个字，应为「判定定理 B」。",
+      "suggestion": "改为 $q\\ge 3$，修正错字，改完后检查两份 PDF 的对应位置。"
+    }
+  ]
+}

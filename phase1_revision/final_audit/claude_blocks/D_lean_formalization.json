@@ -1,0 +1,62 @@
+{
+  "verdict": "MAJOR_REVISION",
+  "issues": [
+    {
+      "id": "D1",
+      "category": "MATH",
+      "severity": "MAJOR",
+      "location": "axiom_audit.txt: 结论句「全部实际声明公理干净」; lean_build.log 覆盖范围",
+      "problem": "所交 15 个源码中有 11 个（area_decrease_scratch、center_chain、center_jet、escape_layers、failure_area_product、multibrot_r1_h1、orbit_tube、return_box、short_return_cover、tower_weight、weight_check）不在 lean_build.log 或 axiom_audit.txt 中，也没有单独的编译日志，文件内也没有 #print axioms。因此 MultibrotR1.main、MultibrotEscapeLayers.next_two、ReturnBox.orbit_error、tower_weight 的 main 等声明目前只能算「源码已写、未见编译与公理审计记录」，不能列为 Lean 已验证或公理干净。已审计的文件内部也有缺口：MainTheoremCertificate.lean 头部列出了 truncPairError，但没有对应输出；MainTheoremSkeleton.lean 列出了 oneFiberBands 和 truncPairError，同样没有输出；补审计只补了 oneFiber 与 m12_endpoint_cert。结论句中的「全部」超出了实际打印的声明范围。",
+      "suggestion": "对 15 个文件逐一编译，并对每个顶层 theorem 执行 #print axioms。把审计结论改成逐声明的表格，列出声明名、文件、exit code 和公理集合，未打印的声明明确标「未审计」。若 truncPairError 或 oneFiberBands 处于 main_certificate 的依赖锥内，可写明「经 main_certificate 间接覆盖」并给出依据，否则补打印。补齐记录之前，论文与 README 中凡引用上述 11 个文件的命题，一律降级为「Lean 源码已写、未编译验证」。"
+    },
+    {
+      "id": "D2",
+      "category": "MATH",
+      "severity": "MAJOR",
+      "location": "short_return_cover.lean: main（hs、hc、hp 三步）",
+      "problem": "该定理有三个关键步骤：srH q 在 ℂ 上分裂、根数等于次数、首一多项式等于 ∏(X − C a)。这三步都写成 `first | 候选 | exact? | symm; exact?` 的形式，并在两种 Splits API 之间分支，属于未定稿的搜索式证明。maxHeartbeats 被提到 1200000，且该文件没有任何编译记录。数学内容我逐项核对无误：三个因式分解成立，次数 1、3、6 正确，根窗论证（首一分裂多项式在 c 处的模 ≥ r^D）成立。但 Lean 层面的「已证」状态目前不成立，结果还依赖未锁定的 Mathlib 版本。另外，roots.card 按重数计数，不包含根两两互异的结论。",
+      "suggestion": "按锁定的 Mathlib 版本改用确定的引理：分裂性用 IsAlgClosed.splits，乘积表示用代码中已出现的 prod_multiset_X_sub_C_of_monic_of_roots_card_eq 或同版本中的等价引理，名称以实际版本为准。删除 exact? 与 first 分支，编译后 #print axioms main。在此之前，论文对该命题只能标为「手算验证、Lean 未验证」。若正文写的是「恰有 1、3、6 个不同中心」，根互异需另外证明（Gleason 引理）或另加注明；仅用于覆盖上界时，按重数计数已经足够。"
+    },
+    {
+      "id": "D3",
+      "category": "MATH",
+      "severity": "MINOR",
+      "location": "center_jet.lean、orbit_tube.lean、return_box.lean、short_return_cover.lean、tower_weight.lean",
+      "problem": "这些文件的迭代都是 z² + c：center_jet 的 P、orbit_tube 的 z、return_box 的递推 d_{j+1} = 2a_j d_j、short_return_cover 的 srF。tower_weight 的子块数 1、3、6 也是二次族周期 2、3、4 的中心数。只有 escape_layers（对一般 d ≥ 2）和 multibrot_r1_h1 涉及一般次数。若论文的对应命题针对一般 Multibrot M_d（d ≥ 2），这些 Lean 声明只覆盖 d = 2，不能当作一般 d 的形式化。",
+      "suggestion": "在声明与命题的对照中写明每个声明适用的次数。若需要一般 d：center_jet 的差分恒等式应改为 x^d − y^d = (x − y)·Σ x^{d−1−i} y^i 的形式；orbit_tube 与 return_box 的导数递推要换成 d·z^{d−1}；tower_weight 的子块计数与半径比要按 d 重新计算。"
+    },
+    {
+      "id": "D4",
+      "category": "REPO",
+      "severity": "MAJOR",
+      "location": "lean_build.log、axiom_audit.txt、h2_reduction_compile.log、gemini_porosity_compile.log",
+      "problem": "构建记录与所交源码集合对不上。lean_build.log 称编译了 /workspace/thesis_repo/lean/*.lean，但只列出 7 个文件。其中 m12_endpoint_cert.lean、MainTheoremCertificate.lean、MainTheoremSkeleton.lean、SatelliteFiberGate.lean 不在本次提交的 15 个源码中，无法审查内容。日志中的 gemini_porosity.lean 与提交的 multibrot_gemini_porosity.lean 文件名不一致。multibrot_r1_h2_reduction.lean 只出现在单独的 h2_reduction_compile.log 中，该日志没有 exit code、时间戳和 Lean 版本。其余 11 个提交文件不在 lean/ 目录的构建范围内。",
+      "suggestion": "给出唯一的 Lean 文件清单并附 sha256。用一个脚本按清单全量构建，日志逐文件记录路径、exit code、警告和公理输出。统一文件名。只在日志中出现的四个文件，要么纳入提交，要么从日志和审计中移除。"
+    },
+    {
+      "id": "D5",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "lean_build.log 头部; axiom_audit.txt 补审计段",
+      "problem": "日志只记录了 Lean 4.33.1 和 lean_path_entries: 9，没有 Mathlib 提交号、lean-toolchain 或 lake-manifest。short_return_cover 与 tower_weight 用 first 在不同 API 名之间分支，说明代码并未针对某个固定版本编写，不锁版本就无法复现。补审计用「文件追加法」修改了源文件，但没有记录追加后重新编译的 exit code，也没有说明追加的 #print 行是否保留在仓库中。",
+      "suggestion": "提交 lean-toolchain 与 lake-manifest.json，或在日志中记录 Mathlib commit。补审计段附上重新编译的 exit code，并说明 #print 行是否已写回源码。"
+    },
+    {
+      "id": "D6",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "multibrot_r1_h2_limb_tube.lean:30; tower_weight.lean 末行; multibrot_r1_neutral_window.lean 末尾; multibrot_gemini_porosity.lean 文档注释; area_decrease_scratch.lean 文件名",
+      "problem": "limb_tube 第 30 行残留 `first | exact … | exact?`，编译日志已报 unreachable tactic 和 unused tactic 警告。tower_weight 末行的 `first | exact ENNReal.tsum_le_tsum … | gcongr …` 是 API 兜底写法。neutral_window 有两行重复的 #print axioms，日志输出也随之重复。porosity 的文档注释含内部流程残留「Independent scratch (not OMA.solution)」。定稿仓库中还保留着 scratch 命名的文件。",
+      "suggestion": "删除 exact? 和未执行的分支，只保留在锁定版本下实际生效的那一支。删去重复的 #print。清理内部注释。scratch 文件改名，或移入 archive 并在索引中说明。"
+    },
+    {
+      "id": "D7",
+      "category": "REPO",
+      "severity": "MINOR",
+      "location": "center_chain.lean、failure_area_product.lean、short_return_cover.lean、tower_weight.lean（根命名空间 theorem main）; 各文件头",
+      "problem": "四个文件在根命名空间声明 theorem main，short_return_cover 还在根级定义了 srF、srB、srD、srH，放进同一个 Lean 库会发生名字冲突。其余文件也大多以 main 命名。命名空间 MultibrotCenterJet、MultibrotProbe 下的内容只适用于二次族，名称与内容不符。除 porosity 外，各文件都没有指向论文命题编号的注释，读者无法从源码核对声明与命题的对应关系。",
+      "suggestion": "每个文件放进独立的命名空间，并使用描述性的定理名。文件头加 docstring，写明对应的论文命题编号、适用次数，以及哪些前提是 Lean 中未证明的假设。在 README 中给出「声明、命题、状态」三列对照表。"
+    }
+  ],
+  "summary": "逐行核对后，15 个 Lean 文件的数学内容与代码逻辑没有发现错误，前提均显式写出，没有 sorry 或 axiom 声明。这些声明都是抽象的测度或代数包装（Lebesgue 密度、Borel–Cantelli、几何级数、多项式根窗、轨道误差递推），动力学的实质内容全部在 cover、tube、budget、htyp 和密度亏损等前提中，正文必须把它们标为条件性结论。multibrot_r1_h1 只处理退化次数 n ≤ 1，不构成 d ≥ 2 面积问题的证据。修改的重点是证据：编译与公理审计只覆盖 15 个提交文件中的 4 个；审计结论「全部实际声明公理干净」超出了实际打印范围；short_return_cover 的证明仍是 exact? 搜索式写法；日志与源码集合、文件名不一致，Mathlib 版本也未锁定。补齐逐文件的编译与公理记录、定稿 short_return_cover、写明次数范围与对照表之后，这一节可以达到答辩水准。非必须建议：porosity 的 null_of_porous 实际假设的是「每点都不是密度一点」，比孔隙性弱，因此定理更强；若论文从真正的孔隙性出发，需补一句「孔隙球 B(y, κr) 推出密度比 ≤ 1 − κ²」作为桥接；也可以考虑把定理改名为 null_of_no_density_point。"
+}

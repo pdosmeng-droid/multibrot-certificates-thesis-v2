@@ -1,0 +1,10 @@
+gemini-3.1-pro-preview        OK(真干活) 6.0s :: ```ans {"value":"gemini-3.1-pro-preview"} ```
+gemini-3.1-pro-preview        OK(真干活) 3.8s :: ```ans {"value":"gemini-3.1-pro-preview"} ```
+gemini-3.1-pro-preview        OK(真干活) 4.4s :: ```ans {"value":"gemini-3.1-pro-preview"} ```
+gemini-3.1-pro-preview        HTTP 502 {"error":{"message":"All available accounts exhausted","type":"server_error"}} 1.8s
+gemini-3.1-pro-preview          HTTP 502 {"error":{"message":"All available accounts exhausted","type":"server_error"}} 1.8s
+gemini-sonnet-5-5      HTTP 503 {"error":{"message":"All available accounts exhausted","type":"server_error"}} 22.6s
+gemini-sonnet-5        HTTP 502 {"error":{"message":"All available accounts exhausted","type":"server_error"}} 1.9s
+gemini-sonnet-4-6      OK(真干活) 6.0s :: ```ans {"value":"gemini-3.1-pro-preview"} ```
+gemini-haiku-5-5       HTTP 429 {"error":{"message":"All available accounts exhausted","type":"server_error"}} 30.2s
+gemini-fable-5-2       HTTP 404 {"error":{"message":"Model \"gemini-fable-5-2\" is not supported by any configured account 0.1s

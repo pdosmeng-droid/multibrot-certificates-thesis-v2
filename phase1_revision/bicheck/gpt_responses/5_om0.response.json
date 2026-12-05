@@ -1,0 +1,6 @@
+{
+  "item": "5_om0",
+  "stance": "ACCEPT",
+  "reason": "由分解 $F_q=\\prod_{d\\mid q}Q_d$，约去因子 $Q_q$ 即得 $P_q=\\prod_{d\\mid q,\\,d<q}Q_d$。各 $Q_d$ 均为多项式，故 $W_q=P_q$ 满足联合面积估计的多项式权假设。补句明确了这一点，不改变原证明或结论。",
+  "counter_text": ""
+}

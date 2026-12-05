@@ -1,0 +1,15018 @@
+
+
+
+
+
+
+Multipliers of periodic orbits of quadratic polynomials and the parameter plane
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+
+
+
+
+
+
+
+Report GitHub Issue
+
+
+×
+
+
+
+
+
+
+Title:
+
+
+
+
+Content selection saved. Describe the issue below:
+
+
+Description:
+
+
+
+
+
+
+
+
+Submit without GitHub
+
+
+Submit in GitHub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+Why HTML?
+
+
+
+
+Report Issue
+
+
+ 
+
+
+Back to Abstract
+
+
+
+
+
+
+Download PDF
+
+
+ 
+
+
+Contents
+
+
+
+
+
+
+Reading mode
+
+
+
+
+
+
+Colour theme
+
+
+
+
+
+
+
+
+
+
+
+
+Abstract
+
+
+1 
+Introduction
+
+
+
+
+1.1 
+Notations
+
+
+
+
+2 
+Main inequality
+
+
+3 
+Proof of Theorem 
+
+
+
+
+3.1 
+Derivative of multiplier and Ruelle operator
+
+
+3.2 
+Two identities
+
+
+3.3 
+Estimate from above
+
+
+3.4 
+Estimate from below
+
+
+3.5 
+The constant
+
+
+
+
+4 
+Analytic extension of the multiplier
+
+
+
+
+4.1 
+A set of domains
+
+
+4.2 
+Hyperbolic components and related definitions
+
+
+4.3 
+Extension of the multiplier
+
+
+
+
+5 
+Limbs
+
+
+
+
+5.1 
+Yoccoz’s circles
+
+
+5.2 
+Condition on the internal argument
+
+
+5.3 
+Uniform bound on the size of some limbs
+
+
+
+
+6 
+Selecting internal arguments
+
+
+
+
+6.1 
+Bifurcations
+
+
+6.2 
+Non locally connected Julia sets
+
+
+6.3 
+Proof of Theorem 
+
+
+6.4 
+Maps with unbounded combinatorics
+
+
+
+
+References
+
+
+
+
+
+
+
+
+
+
+
+    License: Assumed arXiv.org perpetual non-exclusive license
+  
+
+
+
+arXiv:math/0702011v1 [math.DS] 01 Feb 2007
+
+
+
+
+
+
+
+Multipliers of periodic orbits of quadratic polynomials
+and the parameter plane
+
+
+
+
+
+
+
+Genadi Levin
+
+
+
+Affiliation: 
+Inst. of Math., Hebrew University, Jerusalem 91904, Israel
+
+
+
+
+Abstract
+
+
+We prove an extension result for the multiplier
+of an attracting periodic orbit of a quadratic
+map as a function of the parameter.
+This has applications to the problem of geometry
+of the Mandelbrot and Julia sets. In particular, we
+prove that the size of 
+p
+/
+q
+p/q
+-limb of a hyperbolic component
+of the Mandelbrot set of period 
+n
+n
+ is 
+O
+⁡
+(
+4
+n
+/
+p
+)
+O(4^{n}/p)
+, and
+give an explicit condition on internal arguments
+under which the Julia set of corresponding
+(unique) infinitely renormalizable quadratic polynomial
+is not locally connected.
+
+
+
+
+
+
+1 
+Introduction
+
+
+
+
+Douady-Hubbard-Sullivan (DHS) theorem 
+[
+3
+]
+, 
+[
+1
+]
+ states that
+the multiplier 
+ρ
+\rho
+ of an attracting periodic orbit
+is a conformal isomorphism from
+a hyperbolic component of the Mandelbrot set onto the unit disk
+
+{
+|
+ρ
+|
+<
+1
+}
+\{|\rho|<1\}
+,
+and it extends homeomorpically to the boundaries.
+
+
+
+
+
+
+In Theorem 
+4
+
+we prove that
+
+ρ
+\rho
+ extends further to an analytic isomorphism from
+a region containing the hyperbolic component onto
+a simply connected
+domain 
+Ω
+~
+n
+\tilde{\Omega}_{n}
+ containing 
+{
+|
+ρ
+|
+≤
+1
+}
+∖
+{
+1
+}
+\{|\rho|\leq 1\}\setminus\{1\}
+,
+such that the domain 
+Ω
+~
+n
+\tilde{\Omega}_{n}
+ is explicitely defined by the
+period 
+n
+n
+ of the attracting orbit.
+This follows from the Main Inequality,
+see Theorem 
+3
+ below,
+which in turn is based upon Theorem 2 of 
+[
+11
+]
+,
+see formulation in Subsection 
+3.1
+ below.
+We derive from Theorem 
+4
+ few consequences
+including stated below Theorems 
+1
+- 
+2
+.
+
+
+
+
+
+
+Let us be more precise.
+A hyperbolic component 
+W
+W
+ of period 
+n
+n
+ is a component of the interior
+of the Mandelbrot set 
+M
+M
+, such that, for 
+c
+c
+ in 
+W
+W
+,
+the quadratic map 
+f
+c
+​
+(
+z
+)
+=
+z
+2
++
+c
+f_{c}(z)=z^{2}+c
+ has an attracting
+periodic orbit of period 
+n
+n
+. Denote by 
+ρ
+W
+​
+(
+c
+)
+\rho_{W}(c)
+
+the multiplier of this orbit of 
+f
+c
+f_{c}
+, 
+c
+∈
+W
+c\in W
+.
+By DHS theorem, 
+ρ
+W
+\rho_{W}
+ performs a homeomorphism
+of the closure of 
+W
+W
+ onto the closed unit disk.
+A number 
+t
+t
+ is called an internal argument of a point 
+c
+∈
+∂
+W
+c\in\partial W
+
+iff 
+ρ
+W
+​
+(
+c
+)
+=
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+)
+\rho_{W}(c)=\exp(2\pi it)
+. The point 
+c
+c
+
+with 
+t
+=
+0
+t=0
+ is called the root of 
+W
+W
+.
+If 
+c
+∈
+∂
+W
+c\in\partial W
+
+is not the root and has a rational internal argument 
+t
+t
+,
+the connected component of 
+M
+∖
+{
+c
+}
+M\setminus\{c\}
+ which is disjoint
+with 
+W
+W
+ is not empty and called the 
+t
+t
+-limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+ of 
+W
+W
+.
+
+
+
+
+
+
+The first consequence of Theorem 
+4
+
+concerns the size of the limbs. It
+strengthens Yoccoz’s bound (off the root), see Section 
+5
+,
+particularly,
+part (b) of Proposition 
+2
+ and Comment 
+8
+. .
+
+
+
+
+
+
+Theorem 1
+
+
+
+
+There exists 
+A
+>
+0
+A>0
+, such that, for
+every hyperbolic component 
+W
+W
+ of period 
+n
+n
+
+and every 
+t
+=
+p
+/
+q
+∈
+[
+−
+1
+/
+2
+,
+1
+/
+2
+]
+∖
+{
+0
+}
+t=p/q\in[-1/2,1/2]\setminus\{0\}
+,
+the diameter of the limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+ is bounded by:
+
+
+
+
+
+
+
+
+d
+​
+i
+​
+a
+​
+m
+​
+L
+​
+(
+W
+,
+t
+)
+≤
+A
+​
+4
+n
+p
+diamL(W,t)\leq A\frac{4^{n}}{p}
+
+
+
+
+(1)
+
+
+
+
+
+
+
+
+
+
+This bound immediately implies the local connectivity of the Mandelbrot set
+at some parameters 
+c
+∗
+c_{*}
+, where 
+f
+c
+∗
+f_{c_{*}}
+ is infinitely renormalizable
+with prescribed unbounded combinatorics, see Corollary 
+5.1
+.
+
+
+
+
+
+
+Let’s discuss another result.
+Douady and Hubbard proposed an inductive construction
+to build an infinitely renormalizable quadratic map
+with non locally connected Julia set, and such that
+the Mandelbrot set is locally connected at this parameter
+ 
+[
+20
+]
+, 
+[
+16
+]
+.
+Their construction consists in
+choosing a sequence of internal arguments 
+t
+m
+t_{m}
+
+of successive bifurcations step by step,
+by continuity in the corresponding dynamical planes
+and in the parameter plane (with help of Yoccoz’s bound).
+Next statement makes explicit
+the two sides of Douady-Hubbard’s construction
+(parameter and dynamical).
+
+
+
+
+
+
+Theorem 2
+
+
+
+
+Let 
+n
+≥
+1
+n\geq 1
+. Let
+
+
+
+
+
+
+
+
+t
+0
+,
+t
+1
+,
+…
+,
+t
+m
+,
+…
+t_{0},t_{1},...,t_{m},...
+
+
+
+
+
+
+be any sequence
+of rational numbers 
+t
+m
+=
+p
+m
+/
+q
+m
+∈
+(
+−
+1
+/
+2
+,
+1
+/
+2
+]
+t_{m}=p_{m}/q_{m}\in(-1/2,1/2]
+ which satisfy
+the following properties:
+if we denote 
+n
+0
+=
+n
+n_{0}=n
+, 
+n
+m
+=
+n
+​
+q
+0
+​
+…
+​
+q
+m
+−
+1
+n_{m}=nq_{0}...q_{m-1}
+, 
+m
+>
+0
+m>0
+, then,
+for all 
+m
+m
+ large enough,
+
+
+
+
+
+
+
+
+p
+m
+>
+(
+2
+​
+B
+0
+)
+​
+4
+n
+m
+,
+    2
+​
+n
+m
+2
+<
+p
+m
+2
+q
+m
+,
+p_{m}>(2B_{0})4^{n_{m}},\ \ \ \ 2n_{m}^{2}<\frac{p_{m}^{2}}{q_{m}},
+
+
+
+
+(2)
+
+
+
+
+(where the constant 
+B
+0
+B_{0}
+ is taken from Theorem 
+3
+ below),
+and also
+
+
+
+
+
+
+
+
+∑
+m
+=
+1
+∞
+|
+t
+m
+|
+1
+/
+q
+m
+−
+1
+<
+∞
+.
+\sum_{m=1}^{\infty}|t_{m}|^{1/q_{m-1}}<\infty.
+
+
+
+
+(3)
+
+
+
+
+Given a hyperbolic component 
+W
+W
+ of the Mandelbrot set
+of period 
+n
+n
+,
+consider the following sequence of hyperbolic
+components 
+W
+m
+W^{m}
+: 
+W
+0
+=
+W
+W_{0}=W
+, and, for 
+m
+>
+0
+m>0
+,
+
+W
+m
+W^{m}
+ touches the hyperbolic
+component 
+W
+m
+−
+1
+W^{m-1}
+ at the point with an internal argument
+
+t
+m
+−
+1
+t_{m-1}
+.
+For every 
+m
+m
+, consider the 
+t
+m
+t_{m}
+-limb 
+L
+⁡
+(
+W
+m
+,
+t
+m
+)
+L(W^{m},t_{m})
+ of 
+W
+m
+W^{m}
+
+(it contains 
+W
+m
++
+1
+W^{m+1}
+).
+Then the limbs 
+L
+⁡
+(
+W
+m
+,
+t
+m
+)
+L(W^{m},t_{m})
+ shrink
+to a unique point 
+c
+∗
+c_{*}
+,
+the Mandelbrot set is locally connected at 
+c
+∗
+c_{*}
+, and
+the map 
+f
+c
+∗
+f_{c_{*}}
+ is infinitely renormalizable
+with non locally connected Julia set.
+
+
+
+
+
+
+
+
+This statement can be reformulated in term
+of the combinatorial data
+of a fixed infinitely renormalizable map, see Theorem 
+8
+.
+
+
+
+
+
+
+Let us comment on the inequalities ( 
+2
+)-( 
+3
+)
+above.
+Conditions ( 
+2
+) guarantee
+that the corresponding multipliers are local parameters.
+Namely, if 
+ρ
+W
+m
+​
+(
+c
+)
+\rho_{W^{m}}(c)
+ is the multiplier of the
+periodic orbit of 
+f
+c
+f_{c}
+, which is attracting for 
+c
+∈
+W
+m
+c\in W^{m}
+,
+and 
+ψ
+m
+\psi_{m}
+ denotes an inverse to
+
+log
+⁡
+ρ
+W
+m
+\log\rho_{W^{m}}
+, then the first inequality
+in ( 
+2
+) ensures that 
+ψ
+m
+\psi_{m}
+
+extends as a holomorphic function
+to a disk of radius proportional to 
+n
+m
+/
+q
+m
+n_{m}/q_{m}
+ around
+
+2
+​
+π
+​
+i
+​
+t
+m
+2\pi it_{m}
+
+while the second inequality in ( 
+2
+)
+implies that this analytic continuation
+is in fact injective.
+In turn,
+condition ( 
+3
+) will guarantee that
+the bifurcated periodic orbits stay away from the origin.
+It confirms
+Milnor’s “guess” from 
+[
+16
+]
+, p. 21.
+
+
+
+
+
+
+1.1 
+Notations
+
+
+
+
+We collect some notations to be used throughout the paper.
+
+
+
+
+
+
+f
+c
+​
+(
+z
+)
+=
+z
+2
++
+c
+f_{c}(z)=z^{2}+c
+, 
+J
+c
+=
+J
+⁡
+(
+f
+c
+)
+J_{c}=J(f_{c})
+ the Julia set,
+
+D
+∞
+​
+(
+c
+)
+D_{\infty}(c)
+ the basin of infinity,
+
+
+
+
+
+
+M
+=
+{
+c
+∈
+𝐂
+:
+J
+c
+c
+o
+n
+n
+e
+c
+t
+e
+d
+}
+M=\{c\in{\bf C}:J_{c}\ \ connected\}
+ is the Mandelbrot set,
+
+
+
+
+
+
+B
+c
+B_{c}
+ is the Bottcher coordinate at infinity
+normalized by 
+B
+c
+​
+(
+z
+)
+∼
+z
+B_{c}(z)\sim z
+ as 
+z
+→
+∞
+z\to\infty
+,
+
+
+
+
+
+
+G
+c
+=
+lim
+n
+→
+∞
+2
+−
+n
+​
+log
+⁡
+|
+f
+c
+n
+​
+(
+z
+)
+|
+G_{c}=\lim_{n\to\infty}2^{-n}\log|f_{c}^{n}(z)|
+ Green’s function
+of 
+D
+∞
+​
+(
+c
+)
+D_{\infty}(c)
+, 
+G
+⁡
+(
+z
+)
+∼
+log
+⁡
+|
+z
+|
+G(z)\sim\log|z|
+ at 
+∞
+\infty
+ extended
+by 
+0
+0
+ to the whole plane, so that 
+G
+c
+​
+(
+z
+)
+=
+log
+⁡
+B
+c
+​
+(
+z
+)
+G_{c}(z)=\log B_{c}(z)
+ near infinity.
+
+
+
+
+
+
+B
+⁡
+(
+a
+,
+r
+)
+=
+{
+z
+:
+|
+z
+−
+a
+|
+<
+r
+}
+B(a,r)=\{z:|z-a|<r\}
+.
+
+
+
+
+
+
+
+
+
+
+2 
+Main inequality
+
+
+
+
+Let 
+O
+=
+{
+b
+k
+}
+k
+=
+1
+n
+O=\{b_{k}\}_{k=1}^{n}
+ be a periodic orbit
+of 
+f
+=
+f
+c
+0
+f=f_{c_{0}}
+ of exact period 
+n
+n
+.
+Its multiplier is the number
+
+ρ
+=
+(
+f
+n
+)
+′
+​
+(
+b
+k
+)
+\rho=(f^{n})^{\prime}(b_{k})
+.
+If 
+ρ
+≠
+1
+\rho\not=1
+, by the Implicit function theorem,
+there exist 
+n
+n
+ holomorphic
+functions 
+b
+k
+​
+(
+c
+)
+b_{k}(c)
+, 
+k
+=
+1
+,
+.
+.
+,
+n
+k=1,..,n
+ defined in a neighborhood
+of 
+c
+0
+c_{0}
+, such that 
+O
+⁡
+(
+c
+)
+=
+{
+b
+k
+​
+(
+c
+)
+}
+k
+=
+1
+n
+O(c)=\{b_{k}(c)\}_{k=1}^{n}
+
+is a periodic orbit of 
+f
+c
+f_{c}
+, and 
+O
+⁡
+(
+c
+0
+)
+=
+O
+O(c_{0})=O
+.
+In particular, if
+
+ρ
+⁡
+(
+c
+)
+=
+(
+f
+c
+n
+)
+′
+​
+(
+b
+k
+​
+(
+c
+)
+)
+=
+2
+n
+​
+b
+1
+​
+(
+c
+)
+​
+…
+​
+b
+n
+​
+(
+c
+)
+\rho(c)=(f_{c}^{n})^{\prime}(b_{k}(c))=2^{n}b_{1}(c)...b_{n}(c)
+
+denotes the multiplier of 
+O
+⁡
+(
+c
+)
+O(c)
+, it is holomorphic
+in 
+c
+c
+ in this neighborhood.
+
+
+
+
+
+
+In what follows we assume that the multiplier 
+ρ
+\rho
+ is not very
+big because we are interested in studying the behavior
+of a multiplier not far from the hyperbolic component
+where the corresponding periodic orbit is attracting.
+So, we will always assume that
+
+
+
+
+
+
+
+
+|
+ρ
+|
+<
+e
+.
+|\rho|<e.
+
+
+
+
+
+
+
+
+
+
+Theorem 3
+
+
+
+
+There exist 
+λ
+∗
+\lambda_{*}
+, 
+B
+B
+, 
+B
+0
+B_{0}
+ as follows.
+Let 
+O
+⁡
+(
+c
+)
+O(c)
+ be a repelling periodic orbit
+of 
+f
+c
+f_{c}
+ of exact period 
+n
+n
+, and the multiplier
+of 
+O
+⁡
+(
+c
+)
+O(c)
+ is equal to 
+ρ
+\rho
+. Then
+the following inequality holds:
+
+
+
+
+
+
+
+
+|
+n
+​
+ρ
+−
+n
++
+2
+​
+c
+​
+ρ
+′
+​
+(
+c
+)
+ρ
+⁡
+(
+c
+)
+|
+≤
+K
+n
+​
+(
+c
+)
+​
+{
+log
+⁡
+|
+ρ
+⁡
+(
+c
+)
+|
++
+|
+ρ
+′
+​
+(
+c
+)
+|
+|
+ρ
+⁡
+(
+c
+)
+|
+​
+1
+π
+​
+𝐚𝐫𝐞𝐚
+​
+(
+{
+z
+:
+0
+<
+G
+c
+​
+(
+z
+)
+<
+2
+−
+n
+​
+log
+⁡
+λ
+∗
+}
+)
+}
+|n\rho-n+2c\frac{\rho^{\prime}(c)}{\rho(c)}|\leq K_{n}(c)\{\log|\rho(c)|+\frac{|\rho^{\prime}(c)|}{|\rho(c)|}\frac{1}{\pi}{{\bf area}}(\{z:0<G_{c}(z)<2^{-n}\log\lambda_{*}\})\}
+
+
+
+
+(4)
+
+
+
+
+Here
+
+
+
+
+
+
+
+
+K
+n
+​
+(
+c
+)
+=
+2
+log
+⁡
+λ
+∗
+​
+max
+⁡
+{
+|
+(
+f
+c
+n
+)
+′
+​
+(
+z
+)
+|
+:
+G
+c
+​
+(
+f
+c
+n
+​
+(
+z
+)
+)
+=
+2
+​
+log
+⁡
+λ
+∗
+}
+,
+K_{n}(c)=\frac{2}{\log\lambda_{*}}\max\{|(f_{c}^{n})^{\prime}(z)|:G_{c}(f_{c}^{n}(z))=2\log\lambda_{*}\},
+
+
+
+
+
+
+and we have:
+
+
+
+
+
+
+
+
+K
+n
+​
+(
+c
+)
+≤
+B
+​
+(
+2
+​
+β
+)
+n
+K_{n}(c)\leq B(2\beta)^{n}
+
+
+
+
+(5)
+
+
+
+
+where 
+β
+\beta
+ is the unique positive solution of the equation
+
+β
+2
+−
+|
+c
+|
+=
+β
+\beta^{2}-|c|=\beta
+,
+and also
+
+
+
+
+
+
+
+
+K
+n
+​
+(
+c
+)
+≤
+B
+0
+​
+4
+n
+.
+K_{n}(c)\leq B_{0}4^{n}.
+
+
+
+
+
+
+
+
+
+
+
+
+Comment 1
+
+
+
+
+Let us notice for the future use few bounds related to the number 
+G
+c
+​
+(
+0
+)
+G_{c}(0)
+.
+
+
+
+
+
+
+(a) First, the following fact was established in 
+[
+6
+]
+:
+for the multiplier 
+ρ
+\rho
+ of every repelling periodic
+orbit of 
+f
+c
+f_{c}
+ of period 
+n
+n
+, we have
+
+
+
+
+
+
+
+
+G
+c
+​
+(
+0
+)
+≤
+1
+n
+​
+log
+⁡
+|
+ρ
+|
+.
+G_{c}(0)\leq\frac{1}{n}\log|\rho|.
+
+
+
+
+
+
+In particular, since we assume 
+|
+ρ
+|
+<
+e
+|\rho|<e
+, then
+
+c
+c
+ belongs to a neighborhood of 
+M
+M
+ where
+
+G
+c
+​
+(
+0
+)
+≤
+n
+−
+1
+≤
+1
+G_{c}(0)\leq n^{-1}\leq 1
+.
+
+
+
+
+
+
+(b) Second, the transfinite diameter of the set
+
+{
+z
+:
+0
+≤
+G
+c
+​
+(
+z
+)
+<
+2
+−
+n
+​
+log
+⁡
+λ
+}
+\{z:0\leq G_{c}(z)<2^{-n}\log\lambda\}
+ (
+λ
+>
+1
+\lambda>1
+) is equal to
+
+λ
+2
+−
+n
+\lambda^{2^{-n}}
+, and, hence, by a theorem of Polya 
+[
+8
+]
+,
+
+
+
+
+
+
+
+
+𝐚𝐫𝐞𝐚
+⁡
+(
+{
+z
+:
+0
+≤
+G
+c
+​
+(
+z
+)
+<
+2
+−
+n
+​
+log
+⁡
+λ
+}
+)
+≤
+π
+​
+λ
+2
+−
+n
++
+1
+.
+{{\bf area}}(\{z:0\leq G_{c}(z)<2^{-n}\log\lambda\})\leq\pi\lambda^{2^{-n+1}}.
+
+
+
+
+
+
+
+
+
+
+
+
+Consider two particular cases of the inequality ( 
+4
+).
+One case corresponds to passing to a limit as 
+|
+ρ
+|
+→
+1
+|\rho|\to 1
+,
+and in another one put 
+ρ
+′
+=
+0
+\rho^{\prime}=0
+. Then we get
+the following corollary.
+
+
+
+
+
+
+Corollary 2.1
+
+
+
+
+(A) There is 
+C
+0
+C_{0}
+, such that, if, for some 
+c
+0
+c_{0}
+,
+
+|
+ρ
+⁡
+(
+c
+0
+)
+|
+=
+1
+|\rho(c_{0})|=1
+, then
+
+
+
+
+
+
+
+
+|
+ρ
+′
+​
+(
+c
+0
+)
+|
+≥
+C
+0
+​
+n
+​
+|
+ρ
+⁡
+(
+c
+0
+)
+−
+1
+|
+K
+n
+​
+(
+c
+0
+)
+|\rho^{\prime}(c_{0})|\geq C_{0}\frac{n|\rho(c_{0})-1|}{K_{n}(c_{0})}
+
+
+
+
+(6)
+
+
+
+
+
+
+
+
+(B) For every 
+n
+n
+-periodic orbit 
+O
+O
+ of 
+f
+c
+f_{c}
+
+with the multiplier 
+ρ
+\rho
+,
+if 
+1
+<
+|
+ρ
+|
+<
+e
+1<|\rho|<e
+ and
+
+
+
+
+
+
+
+
+n
+​
+|
+ρ
+−
+1
+|
+>
+K
+n
+​
+(
+c
+)
+​
+log
+⁡
+|
+ρ
+|
+,
+n|\rho-1|>K_{n}(c)\log|\rho|,
+
+
+
+
+(7)
+
+
+
+
+then 
+ρ
+′
+≠
+0
+\rho^{\prime}\not=0
+.
+
+
+
+
+
+
+
+
+Comment 2
+
+
+
+
+(A) implies, of course, that 
+ρ
+′
+≠
+0
+\rho^{\prime}\not=0
+ on the boundary
+of a hyperbolic component where 
+|
+ρ
+|
+=
+1
+|\rho|=1
+, and it was known
+after 
+[
+4
+]
+.
+
+
+
+
+
+
+
+
+
+
+3 
+Proof of Theorem 
+3
+
+
+
+
+3.1 
+Derivative of multiplier and Ruelle operator
+
+
+
+
+The proof is based on the following result, see Theorem 2 of 
+[
+11
+]
+.
+Consider the Ruelle transfer operator
+
+
+
+
+
+
+
+
+T
+g
+(
+z
+)
+=
+∑
+w
+:
+f
+c
+​
+(
+w
+)
+=
+z
+g
+⁡
+(
+w
+)
+(
+f
+c
+′
+​
+(
+w
+)
+)
+2
+Tg(z)=\sum_{w:f_{c}(w)=z}\frac{g(w)}{(f_{c}^{\prime}(w))^{2}}
+
+
+
+
+
+
+Given a periodic orbit 
+O
+=
+{
+b
+k
+}
+k
+=
+1
+n
+O=\{b_{k}\}_{k=1}^{n}
+ of 
+f
+f
+ of exact
+period 
+n
+n
+ and with the multiplier 
+ρ
+≠
+0
+,
+1
+\rho\not=0,1
+, associate to 
+O
+O
+ a function
+
+
+
+
+
+
+
+
+A
+⁡
+(
+z
+)
+=
+A
+O
+​
+(
+z
+)
+=
+∑
+k
+=
+1
+n
+1
+(
+z
+−
+b
+k
+)
+2
++
+1
+ρ
+⁡
+(
+1
+−
+ρ
+)
+​
+∑
+k
+=
+1
+n
+(
+f
+n
+)
+′′
+​
+(
+b
+k
+)
+z
+−
+b
+k
+A(z)=A_{O}(z)=\sum_{k=1}^{n}\frac{1}{(z-b_{k})^{2}}+\frac{1}{\rho(1-\rho)}\sum_{k=1}^{n}\frac{(f^{n})^{\prime\prime}(b_{k})}{z-b_{k}}
+
+
+
+
+(8)
+
+
+
+
+where 
+(
+f
+n
+)
+′′
+​
+(
+z
+)
+(f^{n})^{\prime\prime}(z)
+ is the second derivative of the 
+n
+n
+-iterate
+of 
+f
+f
+ w.r.t. 
+z
+z
+.
+Then
+
+
+
+
+
+
+
+
+A
+⁡
+(
+z
+)
+=
+(
+T
+​
+A
+)
+​
+(
+z
+)
++
+2
+​
+ρ
+′
+ρ
+​
+(
+T
+​
+1
+)
+​
+(
+z
+)
+.
+A(z)=(TA)(z)+2\frac{\rho^{\prime}}{\rho}(T1)(z).
+
+
+
+
+(9)
+
+
+
+
+
+
+
+
+Comment 3
+
+
+
+
+In 
+[
+11
+]
+ we use this to give another, local, proof
+of DHS theorem.
+
+
+
+
+
+
+
+
+
+
+3.2 
+Two identities
+
+
+
+
+Denote
+
+
+
+
+
+
+
+
+γ
+k
+=
+(
+f
+n
+)
+′′
+​
+(
+b
+k
+)
+ρ
+⁡
+(
+1
+−
+ρ
+)
+.
+\gamma_{k}=\frac{(f^{n})^{\prime\prime}(b_{k})}{\rho(1-\rho)}.
+
+
+
+
+
+
+Let’s find the coefficients 
+C
+1
+C_{1}
+ and 
+C
+2
+C_{2}
+
+in the expansion of the function 
+A
+A
+ at infinity:
+
+
+
+
+
+
+
+
+A
+⁡
+(
+z
+)
+=
+C
+1
+​
+z
+−
+1
++
+C
+2
+​
+z
+−
+2
++
+O
+⁡
+(
+|
+z
+|
+−
+3
+)
+.
+A(z)=C_{1}z^{-1}+C_{2}z^{-2}+O(|z|^{-3}).
+
+
+
+
+
+
+Since
+
+
+
+
+
+
+
+
+A
+⁡
+(
+z
+)
+=
+∑
+k
+=
+1
+n
+(
+1
+(
+z
+−
+b
+k
+)
+2
++
+γ
+k
+z
+−
+b
+k
+)
+,
+A(z)=\sum_{k=1}^{n}(\frac{1}{(z-b_{k})^{2}}+\frac{\gamma_{k}}{z-b_{k}}),
+
+
+
+
+
+
+then
+
+
+
+
+
+
+
+
+C
+1
+=
+∑
+k
+=
+1
+n
+γ
+k
+,
+C
+2
+=
+n
++
+∑
+k
+=
+1
+n
+b
+k
+​
+γ
+k
+C_{1}=\sum_{k=1}^{n}\gamma_{k},\ \ \ C_{2}=n+\sum_{k=1}^{n}b_{k}\gamma_{k}
+
+
+
+
+
+
+On the other hand, comparing the expansions at 
+∞
+\infty
+
+in ( 
+9
+), one can see that
+
+
+
+
+
+
+
+
+C
+1
+=
+ρ
+′
+ρ
+,
+C
+2
+=
+2
+​
+c
+​
+ρ
+′
+ρ
+.
+C_{1}=\frac{\rho^{\prime}}{\rho},\ \ \ C_{2}=2c\frac{\rho^{\prime}}{\rho}.
+
+
+
+
+
+
+Thus we have
+
+
+
+
+
+
+
+
+∑
+k
+=
+1
+n
+γ
+k
+,
+=
+ρ
+′
+ρ
+,
+∑
+k
+=
+1
+n
+b
+k
+​
+γ
+k
+=
+−
+n
++
+2
+​
+c
+​
+ρ
+′
+ρ
+\sum_{k=1}^{n}\gamma_{k},=\frac{\rho^{\prime}}{\rho},\ \ \ \sum_{k=1}^{n}b_{k}\gamma_{k}=-n+2c\frac{\rho^{\prime}}{\rho}
+
+
+
+
+(10)
+
+
+
+
+
+
+
+
+
+
+3.3 
+Estimate from above
+
+
+
+
+Fix 
+c
+c
+ and denote 
+f
+=
+f
+c
+f=f_{c}
+, 
+G
+=
+G
+c
+G=G_{c}
+ etc.
+Given 
+λ
+>
+1
+\lambda>1
+, denote 
+U
+λ
+=
+{
+z
+:
+0
+<
+G
+⁡
+(
+z
+)
+<
+log
+⁡
+λ
+}
+U_{\lambda}=\{z:0<G(z)<\log\lambda\}
+
+and 
+C
+λ
+=
+U
+λ
+∖
+f
+−
+1
+​
+(
+U
+λ
+)
+C_{\lambda}=U_{\lambda}\setminus f^{-1}(U_{\lambda})
+.
+Introduce also a number associated to the cycle 
+O
+O
+
+as follows:
+
+
+
+
+
+
+
+
+M
+=
+lim inf
+δ
+→
+0
+∫
+B
+⁡
+(
+b
+,
+δ
+)
+∖
+f
+O
+−
+n
+​
+(
+B
+⁡
+(
+b
+,
+δ
+)
+)
+d
+​
+σ
+z
+|
+z
+−
+b
+|
+2
+M=\liminf_{\delta\to 0}\int_{B(b,\delta)\setminus f_{O}^{-n}(B(b,\delta))}\frac{d\sigma_{z}}{|z-b|^{2}}
+
+
+
+
+(11)
+
+
+
+
+where 
+b
+b
+ is a point of the orbit, and
+
+d
+​
+σ
+z
+d\sigma_{z}
+ is the area element in the 
+z
+z
+-plane,
+
+b
+b
+ is any point in 
+O
+O
+,
+and 
+f
+O
+−
+n
+f^{-n}_{O}
+ is a branch defined near 
+b
+b
+
+that fixes 
+b
+b
+.
+It is easy to see that
+
+
+
+
+
+
+
+
+M
+≤
+2
+​
+π
+​
+log
+⁡
+|
+ρ
+|
+.
+M\leq 2\pi\log|\rho|.
+
+
+
+
+
+
+
+
+
+
+Comment 4
+
+
+
+
+One can show
+(though we’ll not use this fact below) that 
+M
+=
+2
+​
+π
+​
+α
+​
+log
+⁡
+|
+ρ
+|
+M=2\pi\alpha\log|\rho|
+ where
+
+α
+\alpha
+ is the the density of 
+D
+∞
+D_{\infty}
+ at the point 
+b
+b
+
+in the logarithmic metric 
+[
+13
+]
+.
+
+
+
+
+
+
+
+
+Lemma 3.1
+
+
+
+
+For every 
+λ
+>
+1
+\lambda>1
+,
+
+
+
+
+
+
+
+
+∫
+C
+λ
+|
+A
+⁡
+(
+z
+)
+|
+d
+​
+σ
+z
+≤
+M
++
+2
+​
+|
+ρ
+′
+|
+|
+ρ
+|
+​
+𝐚𝐫𝐞𝐚
+​
+(
+{
+z
+:
+0
+<
+G
+⁡
+(
+z
+)
+<
+1
+2
+​
+log
+⁡
+λ
+}
+)
+\int_{C_{\lambda}}|A(z)|d\sigma_{z}\leq M+2\frac{|\rho^{\prime}|}{|\rho|}{{\bf area}}(\{z:0<G(z)<\frac{1}{2}\log\lambda\})
+
+
+
+
+(12)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Denote by 
+f
+O
+−
+i
+f_{O}^{-i}
+ a local branch sending
+a point 
+b
+b
+ of the orbit 
+)
+)
+
+to 
+f
+n
+−
+i
+​
+(
+b
+)
+f^{n-i}(b)
+, 
+i
+=
+1
+,
+2
+,
+…
+,
+n
+i=1,2,...,n
+. For 
+δ
+>
+0
+\delta>0
+, let
+
+V
+δ
+=
+U
+λ
+∖
+∪
+i
+=
+0
+n
+−
+1
+f
+O
+−
+i
+(
+B
+(
+b
+,
+δ
+)
+)
+V_{\delta}=U_{\lambda}\setminus\cup_{i=0}^{n-1}f_{O}^{-i}(B(b,\delta))
+.
+Then 
+A
+A
+ is integrable in 
+V
+δ
+V_{\delta}
+, and one can write
+
+
+
+
+
+
+
+
+∫
+V
+δ
+|
+A
+|
+​
+𝑑
+σ
+=
+∫
+V
+δ
+|
+T
+​
+A
+​
+(
+z
+)
++
+2
+​
+ρ
+′
+ρ
+​
+T
+​
+1
+​
+(
+z
+)
+|
+​
+𝑑
+σ
+≤
+∫
+f
+−
+1
+​
+(
+V
+δ
+)
+|
+A
+|
+​
+𝑑
+σ
++
+2
+​
+|
+ρ
+′
+|
+|
+ρ
+|
+​
+𝐚𝐫𝐞𝐚
+​
+(
+f
+−
+1
+​
+(
+V
+δ
+)
+)
+.
+\int_{V_{\delta}}|A|d\sigma=\int_{V_{\delta}}|TA(z)+2\frac{\rho^{\prime}}{\rho}T1(z)|d\sigma\leq\int_{f^{-1}(V_{\delta})}|A|d\sigma+2\frac{|\rho^{\prime}|}{|\rho|}{{\bf area}}(f^{-1}(V_{\delta})).
+
+
+
+
+
+
+Note that
+
+V
+δ
+=
+f
+−
+1
+​
+(
+V
+δ
+)
+∪
+C
+λ
+∪
+Δ
+∖
+(
+B
+⁡
+(
+b
+,
+δ
+)
+∖
+f
+O
+−
+n
+​
+(
+B
+⁡
+(
+b
+,
+δ
+)
+)
+CLOSE
+V_{\delta}=f^{-1}(V_{\delta})\cup C_{\lambda}\cup\Delta\setminus(B(b,\delta)\setminus f_{O}^{-n}(B(b,\delta))
+
+where 
+Δ
+\Delta
+ is an open set, which shrinks
+to 
+−
+O
+=
+(
+−
+b
+1
+,
+…
+,
+−
+b
+n
+)
+-O=(-b_{1},...,-b_{n})
+ as 
+δ
+→
+0
+\delta\to 0
+.
+Therefore,
+
+
+
+
+
+
+
+
+∫
+C
+λ
+|
+A
+|
+​
+𝑑
+σ
+≤
+lim inf
+δ
+→
+0
+∫
+B
+⁡
+(
+b
+,
+δ
+)
+∖
+f
+O
+−
+n
+​
+(
+B
+⁡
+(
+b
+,
+δ
+)
+)
+|
+A
+⁡
+(
+z
+)
+|
+​
+d
+​
+σ
+z
++
+2
+​
+|
+ρ
+′
+|
+|
+ρ
+|
+​
+𝐚𝐫𝐞𝐚
+​
+(
+U
+λ
+1
+/
+2
+)
+.
+\int_{C_{\lambda}}|A|d\sigma\leq\liminf_{\delta\to 0}\int_{B(b,\delta)\setminus f_{O}^{-n}(B(b,\delta))}|A(z)|d\sigma_{z}+2\frac{|\rho^{\prime}|}{|\rho|}{{\bf area}}(U_{\lambda^{1/2}}).
+
+
+
+
+
+
+We have: 
+A
+⁡
+(
+z
+)
+=
+(
+z
+−
+b
+)
+−
+2
++
+r
+⁡
+(
+z
+)
+A(z)=(z-b)^{-2}+r(z)
+ where 
+r
+⁡
+(
+z
+)
+r(z)
+ is integrable
+at 
+b
+b
+.
+Sending 
+δ
+→
+0
+\delta\to 0
+, we get the desired inequality.
+
+
+□
+\square
+
+
+
+
+
+
+
+
+3.4 
+Estimate from below
+
+
+
+
+We are left with the problem to estimate the integral
+
+
+
+
+
+
+
+
+I
+⁡
+(
+λ
+)
+:=
+∫
+C
+λ
+|
+A
+⁡
+(
+z
+)
+|
+​
+d
+​
+σ
+z
+I(\lambda):=\int_{C_{\lambda}}|A(z)|d\sigma_{z}
+
+
+
+
+(13)
+
+
+
+
+from below.
+
+
+
+
+
+
+To be able to deal with 
+I
+⁡
+(
+λ
+)
+I(\lambda)
+ when 
+J
+J
+ is disconnected
+and 
+λ
+\lambda
+ close to 
+1
+1
+, let us extend the Bottcher function
+
+B
+B
+ of 
+f
+f
+ at 
+∞
+\infty
+ to the following simply connected
+domain (on the Riemann sphere) 
+D
+∞
+∗
+D_{\infty}^{*}
+: it is
+obtained from 
+D
+∞
+D_{\infty}
+ by deleting
+all arcs of external rays (gradient curves of 
+G
+G
+) starting
+from 
+0
+0
+ and
+all its preimages up to the Julia set.
+Denote the extended Bottcher function again by 
+B
+B
+.
+It maps 
+D
+∞
+∗
+D_{\infty}^{*}
+ onto a domain 
+A
+A
+ whose
+boundary is a ’hedgehog’, see 
+[
+14
+]
+, 
+[
+15
+]
+.
+Let 
+ϕ
+:
+A
+→
+D
+∞
+∗
+\phi:A\to D_{\infty}^{*}
+ be the inverse map.
+Note that 
+ϕ
+′
+\phi^{\prime}
+ has a singularity at the
+vertex 
+p
+p
+ of every needle (i.e. the image by 
+B
+B
+ of a
+critical point of 
+G
+c
+G_{c}
+), but it is of the type
+
+|
+w
+−
+p
+|
+−
+1
+/
+2
+|w-p|^{-1/2}
+, i.e.
+integrable against the area.
+
+
+
+
+
+
+Let 
+λ
+>
+1
+\lambda>1
+. One writes:
+
+
+
+
+
+
+
+
+I
+⁡
+(
+λ
+)
+=
+∫
+C
+λ
+|
+A
+⁡
+(
+z
+)
+|
+​
+d
+​
+σ
+z
+=
+∫
+λ
+<
+|
+w
+|
+<
+λ
+2
+|
+A
+⁡
+(
+ϕ
+⁡
+(
+w
+)
+)
+|
+​
+|
+ϕ
+′
+​
+(
+w
+)
+|
+2
+​
+d
+​
+σ
+w
+.
+I(\lambda)=\int_{C_{\lambda}}|A(z)|d\sigma_{z}=\int_{\lambda<|w|<\lambda^{2}}|A(\phi(w))||\phi^{\prime}(w)|^{2}d\sigma_{w}.
+
+
+
+
+
+
+Let us assume that 
+f
+n
+​
+(
+ϕ
+​
+(
+w
+)
+)
+≠
+0
+f^{n}(\phi(w))\not=0
+
+for every 
+λ
+≤
+|
+w
+|
+≤
+λ
+2
+\lambda\leq|w|\leq\lambda^{2}
+,
+in other words, that 
+λ
+2
+n
+>
+G
+⁡
+(
+0
+)
+\lambda^{2^{n}}>G(0)
+.
+By Fubini theorem,
+we can continue as follows:
+
+
+
+
+
+
+
+
+∫
+λ
+<
+|
+w
+|
+<
+λ
+2
+|
+A
+(
+ϕ
+(
+w
+)
+)
+|
+|
+ϕ
+′
+(
+w
+)
+|
+2
+d
+σ
+w
+≥
+∫
+λ
+λ
+2
+min
+|
+w
+|
+=
+r
+|
+ϕ
+′
+​
+(
+w
+)
+|
+|
+f
+n
+​
+(
+ϕ
+​
+(
+w
+)
+)
+|
+d
+r
+∫
+{
+z
+:
+G
+⁡
+(
+z
+)
+=
+log
+⁡
+r
+}
+|
+A
+(
+z
+)
+f
+n
+(
+z
+)
+|
+|
+d
+z
+|
+.
+\int_{\lambda<|w|<\lambda^{2}}|A(\phi(w))||\phi^{\prime}(w)|^{2}d\sigma_{w}\geq\int_{\lambda}^{\lambda^{2}}\min_{|w|=r}\frac{|\phi^{\prime}(w)|}{|f^{n}(\phi(w))|}dr\int_{\{z:G(z)=\log r\}}|A(z)f^{n}(z)||dz|.
+
+
+
+
+
+
+Now,
+
+
+
+
+
+
+
+
+∫
+{
+z
+:
+G
+⁡
+(
+z
+)
+=
+log
+⁡
+r
+}
+|
+A
+(
+z
+)
+f
+n
+(
+z
+)
+|
+|
+d
+z
+|
+≥
+|
+∫
+{
+z
+:
+G
+⁡
+(
+z
+)
+=
+log
+⁡
+r
+}
+A
+(
+z
+)
+f
+n
+(
+z
+)
+d
+z
+|
+=
+2
+π
+|
+R
+|
+,
+\int_{\{z:G(z)=\log r\}}|A(z)f^{n}(z)||dz|\geq|\int_{\{z:G(z)=\log r\}}A(z)f^{n}(z)dz|=2\pi|R|,
+
+
+
+
+
+
+where
+
+
+
+
+
+
+
+
+R
+=
+1
+2
+​
+π
+​
+i
+∫
+{
+z
+:
+G
+⁡
+(
+z
+)
+=
+log
+⁡
+r
+}
+A
+(
+z
+)
+f
+n
+(
+z
+)
+d
+z
+.
+R=\frac{1}{2\pi i}\int_{\{z:G(z)=\log r\}}A(z)f^{n}(z)dz.
+
+
+
+
+
+
+By the definition of 
+A
+A
+ and the Cauchy formula,
+
+
+
+
+
+
+
+
+R
+=
+∑
+k
+=
+1
+n
+(
+(
+f
+n
+)
+′
+​
+(
+b
+k
+)
++
+γ
+k
+​
+f
+n
+​
+(
+b
+k
+)
+)
+=
+n
+​
+ρ
+−
+n
++
+2
+​
+c
+​
+ρ
+′
+ρ
+,
+R=\sum_{k=1}^{n}((f^{n})^{\prime}(b_{k})+\gamma_{k}f^{n}(b_{k}))=n\rho-n+2c\frac{\rho^{\prime}}{\rho},
+
+
+
+
+
+
+where we use the identity ( 
+10
+).
+Thus, for every 
+λ
+>
+1
+\lambda>1
+, such that 
+λ
+2
+n
+>
+G
+⁡
+(
+0
+)
+\lambda^{2^{n}}>G(0)
+,
+
+
+
+
+
+
+
+
+I
+⁡
+(
+λ
+)
+≥
+2
+​
+π
+​
+|
+R
+|
+​
+∫
+λ
+λ
+2
+min
+|
+w
+|
+=
+r
+⁡
+|
+ϕ
+′
+​
+(
+w
+)
+|
+|
+f
+n
+​
+(
+ϕ
+​
+(
+w
+)
+)
+|
+​
+𝑑
+r
+.
+I(\lambda)\geq 2\pi|R|\int_{\lambda}^{\lambda^{2}}\min_{|w|=r}\frac{|\phi^{\prime}(w)|}{|f^{n}(\phi(w))|}dr.
+
+
+
+
+(14)
+
+
+
+
+Now, from 
+f
+​
+ϕ
+​
+(
+w
+)
+=
+ϕ
+⁡
+(
+w
+2
+)
+f\phi(w)=\phi(w^{2})
+ we conclude that
+
+
+
+
+
+
+
+
+ϕ
+′
+​
+(
+w
+)
+f
+n
+​
+(
+ϕ
+​
+(
+w
+)
+)
+=
+2
+n
+​
+w
+2
+n
+−
+1
+​
+ϕ
+′
+​
+(
+w
+2
+n
+)
+ϕ
+⁡
+(
+w
+2
+n
+)
+​
+(
+f
+n
+)
+′
+​
+(
+ϕ
+⁡
+(
+w
+)
+)
+.
+\frac{\phi^{\prime}(w)}{f^{n}(\phi(w))}=\frac{2^{n}w^{2^{n}-1}\phi^{\prime}(w^{2^{n}})}{\phi(w^{2^{n}})(f^{n})^{\prime}(\phi(w))}.
+
+
+
+
+
+
+There is a choice for 
+λ
+>
+1
+\lambda>1
+.
+Take 
+λ
+=
+λ
+n
+\lambda=\lambda_{n}
+ where 
+λ
+n
+2
+n
+=
+λ
+∗
+\lambda_{n}^{2^{n}}=\lambda_{*}
+ and
+
+λ
+∗
+\lambda_{*}
+ is fixed.
+
+
+
+
+
+
+Let us estimate 
+|
+c
+|
+|c|
+.
+By Comment 
+1
+, (a),
+
+G
+c
+​
+(
+0
+)
+≤
+n
+−
+1
+G_{c}(0)\leq n^{-1}
+.
+If 
+J
+c
+J_{c}
+ is connected, then 
+|
+c
+|
+≤
+2
+|c|\leq 2
+.
+Otherwise
+the function 
+Ψ
+c
+\Psi_{c}
+ which is inverse to the Bottcher
+coordinate 
+B
+c
+B_{c}
+ of 
+f
+c
+f_{c}
+ extends in a univalent fashion to the disk
+
+{
+|
+w
+|
+>
+exp
+(
+G
+c
+(
+0
+)
+)
+}
+\{|w|>\exp(G_{c}(0))\}
+. Besides, 
+c
+=
+Ψ
+⁡
+(
+w
+c
+)
+c=\Psi(w_{c})
+, for some
+
+|
+w
+c
+|
+=
+exp
+⁡
+(
+2
+​
+G
+c
+​
+(
+0
+)
+)
+|w_{c}|=\exp(2G_{c}(0))
+, and 
+Ψ
+\Psi
+ is odd.
+Therefore, by a classical
+distortion theorem, see e.g. 
+[
+8
+]
+,
+
+
+
+
+
+
+
+
+|
+c
+|
+=
+|
+Ψ
+⁡
+(
+w
+c
+)
+|
+≤
+2
+​
+exp
+⁡
+(
+2
+​
+G
+c
+​
+(
+0
+)
+)
+≤
+2
+​
+exp
+⁡
+(
+2
+n
+)
+,
+n
+>
+0
+.
+|c|=|\Psi(w_{c})|\leq 2\exp(2G_{c}(0))\leq 2\exp(\frac{2}{n}),n>0.
+
+
+
+
+(15)
+
+
+
+
+Thus 
+c
+c
+ belongs to a bounded neighborhood of the Mandelbrot set.
+Hence, we can fix 
+λ
+∗
+\lambda_{*}
+ in such
+a way
+that for all 
+c
+c
+ in the fixed neighborhood,
+
+|
+ϕ
+′
+​
+(
+w
+)
+/
+ϕ
+⁡
+(
+w
+)
+|
+>
+1
+/
+(
+2
+​
+|
+w
+|
+)
+|\phi^{\prime}(w)/\phi(w)|>1/(2|w|)
+
+for all 
+λ
+∗
+<
+|
+w
+|
+<
+λ
+∗
+2
+\lambda_{*}<|w|<\lambda_{*}^{2}
+.
+We define
+
+
+
+
+
+
+
+
+K
+n
+(
+c
+)
+=
+2
+​
+max
+⁡
+{
+|
+(
+f
+c
+n
+)
+′
+​
+(
+z
+)
+|
+:
+G
+c
+​
+(
+z
+)
+=
+2
+−
+n
++
+1
+​
+log
+⁡
+λ
+∗
+}
+log
+⁡
+λ
+∗
+.
+K_{n}(c)=\frac{2\max\{|(f_{c}^{n})^{\prime}(z)|:G_{c}(z)=2^{-n+1}\log\lambda_{*}\}}{\log\lambda_{*}}.
+
+
+
+
+
+
+The inequality ( 
+4
+) follows.
+
+
+
+
+
+
+
+
+3.5 
+The constant
+
+
+
+
+It remains to estimate 
+K
+n
+​
+(
+c
+)
+K_{n}(c)
+.
+Let us show that there is 
+B
+B
+ such that
+
+
+
+
+
+
+
+
+K
+n
+​
+(
+c
+)
+≤
+B
+​
+(
+2
+​
+β
+)
+n
+K_{n}(c)\leq B(2\beta)^{n}
+
+
+
+
+(16)
+
+
+
+
+where 
+β
+\beta
+ is a unique positive solution of the equation
+
+β
+2
+−
+|
+c
+|
+=
+β
+\beta^{2}-|c|=\beta
+.
+(Note that 
+β
+>
+1
+\beta>1
+ because 
+c
+≠
+0
+c\not=0
+.)
+Indeed, if, for some 
+δ
+>
+0
+\delta>0
+,
+
+|
+z
+|
+=
+β
++
+δ
+|z|=\beta+\delta
+, then 
+|
+f
+c
+​
+(
+z
+)
+|
+>
+β
++
+2
+​
+β
+​
+δ
+|f_{c}(z)|>\beta+2\beta\delta
+.
+Hence, if 
+|
+f
+c
+n
+​
+(
+z
+)
+|
+=
+R
+|f_{c}^{n}(z)|=R
+ where 
+R
+>
+1
++
+β
+R>1+\beta
+, then it follows
+
+|
+f
+c
+k
+​
+(
+z
+)
+|
+−
+β
+<
+(
+R
+−
+β
+)
+​
+(
+2
+​
+β
+)
+k
+−
+n
+|f_{c}^{k}(z)|-\beta<(R-\beta)(2\beta)^{k-n}
+.
+Let us choose and fix 
+R
+R
+, such that 
+R
+>
+1
++
+β
+R>1+\beta
+
+and 
+{
+z
+:
+G
+c
+​
+(
+z
+)
+=
+2
+​
+log
+⁡
+λ
+∗
+}
+⊂
+B
+⁡
+(
+0
+,
+R
+)
+\{z:G_{c}(z)=2\log\lambda_{*}\}\subset B(0,R)
+ for every 
+c
+c
+ from the neighborhood of 
+M
+M
+.
+Then we get ( 
+16
+) with
+
+
+
+
+
+
+
+
+B
+=
+2
+log
+⁡
+λ
+∗
+​
+Π
+k
+=
+1
+∞
+​
+(
+1
++
+R
+2
+k
+)
+.
+B=\frac{2}{\log\lambda_{*}}\Pi_{k=1}^{\infty}(1+\frac{R}{2^{k}}).
+
+
+
+
+
+
+
+
+
+
+On the other hand, as we know,
+
+
+
+
+
+
+
+
+|
+c
+|
+≤
+2
+​
+exp
+⁡
+(
+2
+n
+)
+≤
+2
+​
+(
+1
++
+A
+1
+n
+)
+,
+|c|\leq 2\exp(\frac{2}{n})\leq 2(1+\frac{A_{1}}{n}),
+
+
+
+
+
+
+for some 
+A
+1
+A_{1}
+.
+Therefore,
+
+
+
+
+
+
+
+
+β
+≤
+2
++
+A
+2
+n
+\beta\leq 2+\frac{A_{2}}{n}
+
+
+
+
+
+
+and, hence,
+
+
+
+
+
+
+
+
+K
+n
+​
+(
+c
+)
+≤
+B
+​
+4
+n
+​
+(
+1
++
+A
+2
+2
+​
+n
+)
+n
+≤
+4
+n
+​
+B
+0
+,
+K_{n}(c)\leq B4^{n}(1+\frac{A_{2}}{2n})^{n}\leq 4^{n}B_{0},
+
+
+
+
+
+
+for some 
+A
+2
+A_{2}
+ and 
+B
+0
+B_{0}
+.
+
+
+
+
+
+
+
+
+
+
+4 
+Analytic extension of the multiplier
+
+
+
+
+4.1 
+A set of domains
+
+
+
+
+Given 
+C
+>
+1
+C>1
+, consider an open set of points 
+Ω
+\Omega
+
+in the punctured 
+ρ
+\rho
+-plane defined by the inequality
+
+
+
+
+
+
+
+
+|
+ρ
+−
+1
+|
+>
+C
+​
+log
+⁡
+|
+ρ
+|
+|\rho-1|>C\log|\rho|
+
+
+
+
+(17)
+
+
+
+
+It obviously contains the set 
+D
+∗
+=
+{
+ρ
+:
+0
+<
+|
+ρ
+|
+≤
+1
+,
+ρ
+≠
+1
+}
+D_{*}=\{\rho:0<|\rho|\leq 1,\rho\not=1\}
+
+and is disjoint with an interval 
+1
+<
+ρ
+<
+1
++
+ϵ
+1<\rho<1+\epsilon
+.
+Denote by 
+Ω
+C
+\Omega_{C}
+ a connected component of 
+Ω
+\Omega
+
+which contains the set 
+D
+∗
+D_{*}
+ completed by 
+0
+0
+.
+Denote also by 
+Ω
+C
+log
+\Omega_{C}^{\log}
+ the set of points
+
+
+
+
+
+
+
+
+L
+=
+log
+⁡
+ρ
+=
+x
++
+i
+​
+y
+,
+ρ
+∈
+Ω
+C
+,
+|
+y
+|
+≤
+π
+L=\log\rho=x+iy,\ \ \rho\in\Omega_{C},\ \ |y|\leq\pi
+
+
+
+
+
+
+Note that 
+Ω
+C
+log
+\Omega_{C}^{\log}
+ is symmetric w.r.t. the real axis.
+
+
+
+
+
+
+Lemma 4.1
+
+
+
+
+Ω
+C
+\Omega_{C}
+ is simply-connected.
+More precisely, the intersection of 
+Ω
+C
+log
+\Omega_{C}^{\log}
+ with
+any vertical line with 
+x
+=
+x
+0
+>
+0
+x=x_{0}>0
+ is either empty
+or equal to two (mirror symmetric) intervals.
+If 
+C
+>
+2
+C>2
+, then 
+x
+<
+2
+/
+(
+C
+−
+2
+)
+x<2/(C-2)
+ for all 
+L
+=
+x
++
+i
+​
+y
+L=x+iy
+ in 
+Ω
+C
+log
+\Omega_{C}^{\log}
+.
+If 
+C
+C
+ is large enough,
+
+Ω
+C
+log
+\Omega_{C}^{\log}
+ contains two (mirror symmetric) domains
+bounded by the lines 
+y
+=
+±
+(
+C
+/
+2
+)
+​
+x
+y=\pm(C/2)x
+ (
+x
+>
+0
+x>0
+) and 
+y
+=
+±
+π
+y=\pm\pi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+In the log-coordinate
+
+L
+=
+log
+⁡
+ρ
+=
+x
++
+i
+​
+y
+L=\log\rho=x+iy
+, 
+|
+y
+|
+≤
+π
+|y|\leq\pi
+, the condition
+( 
+17
+) with 
+x
+>
+0
+x>0
+ is equivalent to
+
+
+
+
+
+
+
+
+sin
+2
+⁡
+(
+y
+2
+)
+>
+C
+2
+​
+x
+2
+−
+(
+exp
+⁡
+(
+x
+)
+−
+1
+)
+2
+4
+​
+exp
+⁡
+(
+x
+)
+\sin^{2}(\frac{y}{2})>\frac{C^{2}x^{2}-(\exp(x)-1)^{2}}{4\exp(x)}
+
+
+
+
+(18)
+
+
+
+
+Given 
+x
+x
+, the set of 
+y
+y
+ which satisfies the latter inequality
+is either empty or a union
+
+[
+−
+π
+,
+−
+y
+)
+∪
+(
+y
+,
+π
+]
+[-\pi,-y)\cup(y,\pi]
+ with some 
+y
+>
+0
+y>0
+.
+We have for 
+x
++
+i
+​
+y
+∈
+Ω
+C
+log
+x+iy\in\Omega_{C}^{\log}
+:
+
+1
+≥
+(
+C
+2
+​
+x
+2
+−
+(
+exp
+⁡
+(
+x
+)
+−
+1
+)
+2
+)
+/
+4
+​
+exp
+⁡
+(
+x
+)
+1\geq(C^{2}x^{2}-(\exp(x)-1)^{2})/4\exp(x)
+, and since 
+x
+>
+0
+x>0
+, then
+
+C
+​
+x
+<
+exp
+⁡
+(
+x
+)
++
+1
+Cx<\exp(x)+1
+. If 
+C
+>
+2
+C>2
+, it implies 
+x
+<
+2
+/
+(
+C
+−
+2
+)
+x<2/(C-2)
+.
+If 
+C
+C
+ large, then by this 
+x
+>
+0
+x>0
+ must be small,
+and the boundary curve of 
+Ω
+C
+log
+\Omega_{C}^{\log}
+
+can be written in the form
+
+sin
+⁡
+(
+y
+/
+2
+)
+=
+±
+(
+1
+/
+2
+)
+​
+(
+C
+2
+−
+1
+)
+1
+/
+2
+​
+x
+​
+(
+1
+−
+x
+/
+2
++
+x
+​
+r
+​
+(
+x
+,
+C
+)
+)
+\sin(y/2)=\pm(1/2)(C^{2}-1)^{1/2}x(1-x/2+xr(x,C))
+ where
+
+r
+⁡
+(
+x
+,
+C
+)
+=
+o
+⁡
+(
+1
+/
+C
+2
+)
+r(x,C)=o(1/C^{2})
+ uniformly in 
+x
+x
+. The statement follows.
+
+
+□
+\square
+
+
+
+
+
+
+
+
+4.2 
+Hyperbolic components and related definitions
+
+
+
+
+Let 
+W
+W
+ be a component of the interior of 
+M
+M
+.
+It is called a hyperbolic component if
+
+f
+c
+f_{c}
+, 
+c
+∈
+W
+c\in W
+, has an attracting periodic orbit 
+O
+⁡
+(
+c
+)
+O(c)
+.
+Let us call 
+W
+W
+ 
+n
+n
+-hyperbolic, if the
+exact period of the latter orbit is 
+n
+n
+.
+
+
+
+
+
+
+Denote by 
+ρ
+W
+​
+(
+c
+)
+\rho_{W}(c)
+ the
+multiplier of 
+O
+⁡
+(
+c
+)
+O(c)
+.
+By the DHS theorem, 
+ρ
+W
+\rho_{W}
+
+is a analytic isomorphism of 
+W
+W
+ onto the unit disk,
+and it extends homeomorphically to the boundaries.
+Given a number 
+t
+∈
+(
+−
+1
+/
+2
+,
+1
+/
+2
+]
+t\in(-1/2,1/2]
+, denote by
+
+c
+⁡
+(
+W
+,
+t
+)
+c(W,t)
+ the unique point in 
+∂
+W
+\partial W
+ with the
+
+internal argument
+ 
+t
+t
+, i.e.
+
+ρ
+W
+\rho_{W}
+ at this points is equal to 
+exp
+⁡
+(
+2
+​
+π
+​
+t
+)
+\exp(2\pi t)
+.
+Root of 
+W
+W
+ is the point 
+c
+W
+=
+c
+⁡
+(
+W
+,
+0
+)
+c_{W}=c(W,0)
+ with the internal argument zero.
+
+W
+W
+ is called primitive iff its root is not a point of other
+hyperbolic component.
+
+
+
+
+
+
+If 
+t
+=
+p
+/
+q
+t=p/q
+
+is a rational number, we will always assume that 
+p
+,
+q
+p,q
+ are
+co-primes.
+For any rational 
+t
+≠
+0
+t\not=0
+, denote
+by 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+ the connected component
+of 
+M
+∖
+{
+c
+⁡
+(
+W
+,
+t
+)
+}
+M\setminus\{c(W,t)\}
+ which is disjoint with 
+W
+W
+.
+It is called the 
+t
+t
+-limb of 
+W
+W
+.
+Denote also by 
+W
+⁡
+(
+t
+)
+W(t)
+ a 
+n
+​
+q
+nq
+-hyperbolic component
+with the root point 
+c
+⁡
+(
+W
+,
+t
+)
+c(W,t)
+; it
+touches 
+W
+W
+ at this point. The limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+ contains 
+W
+⁡
+(
+t
+)
+W(t)
+.
+The root 
+c
+W
+c_{W}
+ of 
+W
+W
+ is the landing point of precisely two
+external rays of the Mandelbrot set 
+[
+4
+]
+.
+In what follows,
+it will be important the notion
+of the wake of a hyperbolic component 
+W
+W
+ 
+[
+10
+]
+:
+it is the only component 
+W
+∗
+W^{*}
+ of the plane cut by two external rays to
+the root of 
+W
+W
+ that contains 
+W
+W
+.
+We’ll use also the following fact
+(see e.g. 
+[
+15
+]
+, Theorem 7.2):
+
+
+
+
+
+
+Proposition 1
+
+
+
+
+The points of periodic orbit
+
+O
+⁡
+(
+c
+)
+O(c)
+ as well as its multiplier
+
+ρ
+W
+\rho_{W}
+ extend as analytic functions to the wake 
+W
+∗
+W^{*}
+.
+Moreover, 
+|
+ρ
+W
+|
+>
+1
+|\rho_{W}|>1
+ in 
+W
+∗
+∖
+W
+¯
+W^{*}\setminus\overline{W}
+.
+
+
+
+
+
+
+
+
+The map 
+ρ
+W
+\rho_{W}
+ from 
+W
+W
+
+onto the unit disk
+
+c
+↦
+ρ
+W
+​
+(
+c
+)
+c\mapsto\rho_{W}(c)
+ has an inverse, which we denote by
+
+c
+=
+ψ
+W
+​
+(
+ρ
+)
+c=\psi_{W}(\rho)
+. It is defined so far in the unit disk.
+
+
+
+
+
+
+
+
+4.3 
+Extension of the multiplier
+
+
+
+
+Introduce
+
+
+
+
+
+
+
+
+Ω
+n
+=
+Ω
+n
+−
+1
+​
+4
+n
+​
+B
+0
+=
+{
+ρ
+:
+|
+ρ
+−
+1
+|
+>
+4
+n
+​
+B
+0
+n
+​
+log
+⁡
+|
+ρ
+|
+}
+\Omega_{n}=\Omega_{n^{-1}4^{n}B_{0}}=\{\rho:|\rho-1|>\frac{4^{n}B_{0}}{n}\log|\rho|\}
+
+
+
+
+
+
+and
+
+
+
+
+
+
+
+
+Ω
+n
+log
+=
+Ω
+n
+−
+1
+​
+4
+n
+​
+B
+0
+log
+=
+{
+L
+=
+x
++
+i
+y
+:
+exp
+(
+L
+)
+∈
+Ω
+n
+,
+|
+y
+|
+≤
+π
+}
+.
+\Omega_{n}^{\log}=\Omega_{n^{-1}4^{n}B_{0}}^{\log}=\{L=x+iy:\exp(L)\in\Omega_{n},|y|\leq\pi\}.
+
+
+
+
+
+
+
+
+
+
+Theorem 4
+
+
+
+
+(a) The function 
+ψ
+=
+ψ
+W
+\psi=\psi_{W}
+ extends to a holomorphic function
+in the domain 
+Ω
+n
+\Omega_{n}
+.
+
+
+
+
+
+
+(b) The function 
+ψ
+\psi
+ is univalent
+in a subset 
+Ω
+~
+n
+\tilde{\Omega}_{n}
+ of 
+Ω
+n
+\Omega_{n}
+
+defined by its log-projection
+
+Ω
+~
+n
+log
+=
+{
+log
+⁡
+ρ
+:
+ρ
+∈
+Ω
+~
+n
+}
+\tilde{\Omega}_{n}^{\log}=\{\log\rho:\rho\in\tilde{\Omega}_{n}\}
+
+as follows:
+
+
+
+
+
+
+
+
+Ω
+~
+n
+log
+=
+Ω
+n
+log
+∖
+{
+L
+:
+|
+L
+−
+R
+n
+|
+<
+R
+n
+}
+\tilde{\Omega}_{n}^{\log}=\Omega_{n}^{\log}\setminus\{L:|L-R_{n}|<R_{n}\}
+
+
+
+
+
+
+where 
+R
+n
+R_{n}
+ depends on 
+n
+n
+ only and has an asymptotics
+
+
+
+
+
+
+
+
+R
+n
+=
+(
+2
++
+O
+⁡
+(
+2
+−
+n
+)
+)
+​
+n
+​
+log
+⁡
+2
+R_{n}=(2+O(2^{-n}))n\log 2
+
+
+
+
+
+
+as 
+n
+→
+∞
+n\to\infty
+.
+
+
+
+
+
+
+Finally, the image of 
+Ω
+~
+n
+\tilde{\Omega}_{n}
+ by 
+ψ
+\psi
+ is contained
+in the wake 
+W
+∗
+W^{*}
+.
+
+
+
+
+
+
+
+
+Comment 5
+
+
+
+
+The disk 
+{
+L
+:
+|
+L
+−
+R
+n
+|
+<
+R
+n
+}
+\{L:|L-R_{n}|<R_{n}\}
+ cuts off from 
+Ω
+n
+log
+\Omega_{n}^{\log}
+
+an asymptotically negligible portion:
+the deleted part is contained in the
+disk 
+{
+|
+L
+|
+<
+r
+n
+}
+\{|L|<r_{n}\}
+, where 
+r
+n
+∼
+(
+4
+​
+log
+⁡
+2
+/
+B
+0
+)
+​
+(
+n
+2
+/
+4
+n
+)
+r_{n}\sim(4\log 2/B_{0})(n^{2}/4^{n})
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Let 
+ρ
+\rho
+ be a multiplier of some
+repelling orbit of period 
+n
+n
+ for some 
+f
+c
+f_{c}
+.
+By Corollary 
+2.1
+, part (B),
+if 
+ρ
+∈
+Ω
+n
+\rho\in\Omega_{n}
+,
+then 
+ρ
+′
+≠
+0
+\rho^{\prime}\not=0
+.
+
+
+
+
+
+
+(a) Since 
+Ω
+n
+\Omega_{n}
+ is simply connected,
+it is enough to show that 
+ψ
+\psi
+
+has an analytic extension along any curve
+in 
+Ω
+n
+\Omega_{n}
+ (which starts at 
+0
+0
+).
+
+
+
+
+
+
+Firstly, 
+c
+c
+ is an algebraic function of 
+ρ
+\rho
+.
+Indeed, consider two functions
+
+Q
+⁡
+(
+c
+,
+b
+)
+=
+f
+c
+n
+​
+(
+b
+)
+−
+b
+Q(c,b)=f_{c}^{n}(b)-b
+ and 
+P
+⁡
+(
+c
+,
+b
+,
+ρ
+)
+=
+b
+​
+f
+c
+​
+(
+b
+)
+​
+…
+​
+f
+c
+n
+−
+1
+​
+(
+b
+)
+−
+ρ
+/
+2
+n
+P(c,b,\rho)=bf_{c}(b)...f_{c}^{n-1}(b)-\rho/2^{n}
+.
+They
+are polynomials in 
+c
+,
+b
+c,b
+ and 
+ρ
+\rho
+, which are of degrees
+
+2
+n
+2^{n}
+ and 
+2
+n
+−
+1
+2^{n}-1
+ respectively w.r.t. 
+b
+b
+ and with
+leading coefficients 
+1
+1
+. Hence, resultant
+
+R
+⁡
+(
+c
+,
+ρ
+)
+R(c,\rho)
+ of 
+Q
+Q
+ and 
+P
+P
+ w.r.t. 
+b
+b
+ is a polynomial
+such that 
+R
+⁡
+(
+c
+,
+ρ
+)
+=
+0
+R(c,\rho)=0
+ if and only if 
+Q
+Q
+ and 
+P
+P
+ have a joint
+root 
+b
+b
+, which means that 
+b
+b
+ is a fixed point of
+
+f
+c
+n
+f_{c}^{n}
+ and 
+ρ
+=
+(
+f
+c
+n
+)
+′
+​
+(
+b
+)
+\rho=(f_{c}^{n})^{\prime}(b)
+.
+
+
+
+
+
+
+Now assume that 
+ψ
+\psi
+ does not have an analytic continuation
+along a (simple) curve 
+β
+\beta
+ in 
+Ω
+n
+\Omega_{n}
+ starting in 
+0
+0
+.
+By the above, it means that 
+β
+\beta
+ contains
+a singular point 
+ρ
+0
+\rho_{0}
+ of the algebraic function 
+c
+c
+,
+that is, when we make a small loop around 
+ρ
+0
+\rho_{0}
+ then we get
+a different value of 
+c
+c
+. Let 
+ρ
+0
+\rho_{0}
+ be the first such point
+when we move from 
+0
+0
+.
+Denote 
+c
+0
+=
+ψ
+⁡
+(
+ρ
+0
+)
+c_{0}=\psi(\rho_{0})
+ the limit value
+of 
+ψ
+\psi
+ when 
+ρ
+\rho
+ approaches 
+ρ
+0
+\rho_{0}
+ along 
+β
+\beta
+.
+Since 
+c
+c
+ is algebraic,
+
+c
+c
+ and 
+ρ
+\rho
+ can be written in a form:
+
+
+
+
+
+
+
+
+c
+−
+c
+0
+=
+u
+j
+,
+ρ
+−
+ρ
+0
+=
+(
+ϕ
+⁡
+(
+u
+)
+)
+k
+c-c_{0}=u^{j},\rho-\rho_{0}=(\phi(u))^{k}
+
+
+
+
+
+
+where the integers 
+j
+,
+k
+>
+0
+j,k>0
+ and 
+ϕ
+\phi
+ is holomorphic near 
+u
+=
+0
+u=0
+
+such that 
+ϕ
+⁡
+(
+0
+)
+=
+0
+,
+ϕ
+′
+​
+(
+0
+)
+≠
+0
+\phi(0)=0,\phi^{\prime}(0)\not=0
+.
+Note that 
+ρ
+0
+≠
+1
+\rho_{0}\not=1
+, hence 
+ρ
+\rho
+ is holomorphic
+in 
+c
+c
+ in a neighborhood of 
+c
+0
+c_{0}
+.
+By the same reason, the period of the corresponding periodic orbit
+of 
+f
+c
+0
+f_{c_{0}}
+ (=limit of the orbit of 
+f
+ψ
+⁡
+(
+ρ
+)
+f_{\psi(\rho)}
+
+when 
+ρ
+\rho
+ tends to 
+ρ
+0
+\rho_{0}
+ along 
+β
+\beta
+)
+is exactly 
+n
+n
+.
+
+ρ
+∈
+Ω
+n
+\rho\in\Omega_{n}
+, hence, 
+ρ
+′
+​
+(
+c
+0
+)
+≠
+0
+\rho^{\prime}(c_{0})\not=0
+.
+But 
+d
+​
+c
+/
+d
+​
+ρ
+∼
+(
+j
+/
+k
+)
+​
+u
+j
+−
+k
+/
+ϕ
+′
+​
+(
+0
+)
+dc/d\rho\sim(j/k)u^{j-k}/\phi^{\prime}(0)
+, which
+implies 
+j
+=
+k
+j=k
+.
+Since 
+ρ
+\rho
+ is holomorphic in 
+c
+c
+ near 
+c
+0
+c_{0}
+, we get
+
+
+
+
+
+
+
+
+(
+ϕ
+⁡
+(
+u
+)
+)
+k
+=
+ϕ
+~
+​
+(
+u
+k
+)
+(\phi(u))^{k}=\tilde{\phi}(u^{k})
+
+
+
+
+
+
+for another holomorphic near 
+u
+=
+0
+u=0
+
+function 
+ϕ
+~
+\tilde{\phi}
+. Here 
+ϕ
+~
+′
+​
+(
+0
+)
+≠
+0
+\tilde{\phi}^{\prime}(0)\not=0
+ because
+
+ϕ
+′
+​
+(
+0
+)
+≠
+0
+\phi^{\prime}(0)\not=0
+. Thus in a new local coordinate
+
+u
+~
+=
+u
+k
+\tilde{u}=u^{k}
+ we have 
+c
+−
+c
+0
+=
+u
+~
+c-c_{0}=\tilde{u}
+, 
+ρ
+−
+ρ
+0
+=
+ϕ
+~
+​
+(
+u
+~
+)
+\rho-\rho_{0}=\tilde{\phi}(\tilde{u})
+.
+It follows 
+ψ
+\psi
+ can be extended through 
+ρ
+0
+\rho_{0}
+,
+a contradiction.
+
+
+
+
+
+
+(b) 
+ψ
+\psi
+ is univalent in some domain if
+it takes values in a simply connected domain
+in the 
+c
+c
+-plane where the function 
+ρ
+⁡
+(
+c
+)
+\rho(c)
+
+(local inverse to 
+ψ
+\psi
+)
+is well-defined. Let us choose as such a domain
+in the 
+c
+c
+-plane the wake of 
+W
+W
+.
+The choice is correct
+because as we know
+the function
+
+ρ
+\rho
+ extends to a holomorphic function from 
+W
+W
+ to
+its wake 
+W
+∗
+W^{*}
+.
+Now it is enough to show that, for any 
+L
+=
+log
+⁡
+ρ
+∈
+Ω
+~
+n
+log
+L=\log\rho\in\tilde{\Omega}_{n}^{\log}
+,
+the value 
+ψ
+⁡
+(
+ρ
+)
+\psi(\rho)
+ cannot belong to the boundary of
+
+W
+∗
+W^{*}
+. The latter consists of two external rays in the 
+c
+c
+-plane
+to the root of 
+W
+W
+ (including the root itself).
+Assume it is not the case. Then we find
+a curve 
+l
+l
+ in 
+Ω
+n
+~
+\tilde{\Omega_{n}}
+, which starts at 
+0
+0
+
+and ends at some 
+ρ
+0
+\rho_{0}
+, such that
+
+ψ
+⁡
+(
+ρ
+)
+∈
+W
+∗
+\psi(\rho)\in W^{*}
+ for all 
+ρ
+∈
+l
+∖
+{
+ρ
+0
+}
+\rho\in l\setminus\{\rho_{0}\}
+
+while
+
+c
+0
+=
+ψ
+⁡
+(
+ρ
+0
+)
+c_{0}=\psi(\rho_{0})
+,
+for 
+L
+0
+=
+log
+⁡
+ρ
+0
+∈
+Ω
+n
+log
+L_{0}=\log\rho_{0}\in\Omega_{n}^{\log}
+ does belong
+to such a ray. Consider a continuation
+of the 
+n
+n
+-periodic orbit 
+O
+⁡
+(
+c
+)
+O(c)
+ of 
+f
+c
+f_{c}
+
+along the curve 
+l
+l
+
+which is attracting for 
+c
+∈
+W
+c\in W
+. Then
+the rotation number
+of the periodic orbit 
+O
+⁡
+(
+c
+0
+)
+O(c_{0})
+ of 
+f
+c
+0
+f_{c_{0}}
+ is zero
+(see e.g. Remark 7.2 of 
+[
+15
+]
+). Now, by
+Theorem 5.1 of  
+[
+14
+]
+,
+
+
+
+
+
+
+
+
+|
+L
+0
+|
+2
+R
+​
+e
+​
+(
+L
+0
+)
+≤
+2
+​
+π
+​
+n
+​
+log
+⁡
+2
+π
+/
+2
+−
+arctan
+⁡
+[
+(
+2
+n
+−
+1
+)
+​
+a
+0
+/
+π
+]
+\frac{|L_{0}|^{2}}{Re(L_{0})}\leq\frac{2\pi n\log 2}{\pi/2-\arctan[(2^{n}-1)a_{0}/\pi]}
+
+
+
+
+(19)
+
+
+
+
+where 
+a
+0
+=
+G
+c
+0
+​
+(
+0
+)
+a_{0}=G_{c_{0}}(0)
+.
+Let’s estimate 
+a
+0
+a_{0}
+ from above.
+According to 
+[
+6
+]
+, Theorem 1.6,
+
+R
+​
+e
+​
+(
+L
+0
+)
+=
+log
+⁡
+|
+ρ
+0
+|
+≥
+n
+​
+a
+0
+Re(L_{0})=\log|\rho_{0}|\geq na_{0}
+.
+By Lemma 
+4.1
+, 
+R
+​
+e
+​
+(
+L
+0
+)
+<
+2
+/
+(
+C
+n
+−
+2
+)
+Re(L_{0})<2/(C_{n}-2)
+, where
+
+C
+n
+=
+4
+n
+​
+B
+0
+/
+n
+C_{n}=4^{n}B_{0}/n
+. Hence,
+
+a
+0
+<
+2
+/
+(
+4
+n
+​
+B
+0
+−
+2
+​
+n
+)
+a_{0}<2/(4^{n}B_{0}-2n)
+.
+It allows us to define
+
+
+
+
+
+
+
+
+R
+n
+=
+π
+​
+n
+​
+log
+⁡
+2
+π
+/
+2
+−
+arctan
+⁡
+[
+2
+​
+(
+2
+n
+−
+1
+)
+π
+⁡
+(
+4
+n
+​
+B
+0
+−
+2
+​
+n
+)
+]
+.
+R_{n}=\frac{\pi n\log 2}{\pi/2-\arctan[\frac{2(2^{n}-1)}{\pi(4^{n}B_{0}-2n)}]}.
+
+
+
+
+
+
+Note that 
+R
+n
+=
+(
+2
++
+O
+⁡
+(
+2
+−
+n
+)
+)
+​
+n
+​
+log
+⁡
+2
+R_{n}=(2+O(2^{-n}))n\log 2
+ as 
+n
+→
+∞
+n\to\infty
+.
+Now, ( 
+19
+) implies that
+
+|
+L
+0
+−
+R
+n
+|
+<
+R
+n
+|L_{0}-R_{n}|<R_{n}
+, i.e. 
+ρ
+0
+\rho_{0}
+ belongs to the part of
+
+Ω
+n
+\Omega_{n}
+ that we delete, a contradiction.
+
+
+□
+\square
+
+
+
+
+
+
+
+
+
+
+5 
+Limbs
+
+
+
+
+5.1 
+Yoccoz’s circles
+
+
+
+
+Let 
+W
+W
+ be an 
+n
+n
+-hyperbolic component.
+As we know, the multiplier 
+ρ
+W
+\rho_{W}
+ is defined and analytic throughout
+the wake 
+W
+∗
+W^{*}
+.
+Let us formulate a result due to Yoccoz, which is
+a basic point for further considerations.
+For every 
+t
+=
+p
+/
+q
+≠
+0
+t=p/q\not=0
+, consider the limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+.
+Then, for every 
+c
+∈
+L
+⁡
+(
+W
+,
+t
+)
+c\in L(W,t)
+,
+a branch of 
+log
+⁡
+ρ
+W
+​
+(
+c
+)
+\log\rho_{W}(c)
+ is
+contained in the following round disk (Yoccoz’s circle):
+
+
+
+
+
+
+
+
+Y
+n
+​
+(
+t
+)
+=
+{
+L
+:
+|
+L
+−
+(
+2
+​
+π
+​
+i
+​
+t
++
+n
+​
+log
+⁡
+2
+q
+)
+|
+<
+n
+​
+log
+⁡
+2
+q
+}
+,
+Y_{n}(t)=\{L:|L-(2\pi it+\frac{n\log 2}{q})|<\frac{n\log 2}{q}\},
+
+
+
+
+(20)
+
+
+
+
+see 
+[
+10
+]
+, 
+[
+18
+]
+ as well as
+ 
+[
+19
+]
+, 
+[
+11
+]
+, 
+[
+7
+]
+, 
+[
+6
+]
+, 
+[
+15
+]
+.
+
+
+
+
+
+
+As a well known corollary 
+[
+10
+]
+, we have:
+
+
+
+
+
+
+Proposition 2
+
+
+
+
+(a) The intersection of the wake 
+W
+∗
+W^{*}
+ of 
+W
+W
+ (completed by the root)
+with 
+M
+M
+
+is equal to the union of 
+W
+¯
+\overline{W}
+ and its limbs.
+
+
+
+
+
+
+(b) For every hyperbolic component 
+W
+W
+ there exists
+a constant 
+C
+W
+C_{W}
+ depending on 
+W
+W
+, such that, if 
+W
+W
+
+is not primitive, then
+
+
+
+
+
+
+
+
+d
+​
+i
+​
+a
+​
+m
+​
+L
+​
+(
+W
+,
+p
+/
+q
+)
+≤
+C
+W
+q
+diamL(W,p/q)\leq\frac{C_{W}}{q}
+
+
+
+
+
+
+and if 
+W
+W
+ is primitive, then
+
+
+
+
+
+
+
+
+d
+​
+i
+​
+a
+​
+m
+​
+L
+​
+(
+W
+,
+p
+/
+q
+)
+≤
+C
+W
+q
+1
+/
+2
+.
+diamL(W,p/q)\leq\frac{C_{W}}{q^{1/2}}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5.2 
+Condition on the internal argument
+
+
+
+
+Definition 5.1
+
+
+
+
+Given 
+n
+n
+, let us call a rational numbers 
+t
+=
+p
+/
+q
+∈
+[
+−
+1
+/
+2
+,
+1
+/
+2
+]
+t=p/q\in[-1/2,1/2]
+
+
+n
+n
+-deep, iff,
+for every 
+n
+′
+≤
+n
+n^{\prime}\leq n
+ and every 
+n
+′
+n^{\prime}
+-hyperbolic component 
+W
+W
+,
+there is a disk 
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+)
+B(2\pi it,d)
+ with 
+d
+<
+π
+d<\pi
+, such that the following holds:
+
+
+
+
+
+
+(a) the image 
+exp
+⁡
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+/
+2
+)
+)
+\exp(B(2\pi it,d/2))
+
+of 
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+/
+2
+)
+B(2\pi it,d/2)
+ by the exponential map covers the limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+,
+
+
+
+
+
+
+(b) the inverse 
+ψ
+W
+\psi_{W}
+ to the map 
+ρ
+W
+\rho_{W}
+ extends to a univalent function
+defined in the union of the
+unit disk and the domain 
+exp
+⁡
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+)
+)
+\exp(B(2\pi it,d))
+.
+
+
+
+
+
+
+Comment 6
+
+
+
+
+By (
+20
+),
+
+
+
+
+
+
+
+
+d
+<
+4
+​
+n
+​
+log
+⁡
+2
+q
+.
+d<\frac{4n\log 2}{q}.
+
+
+
+
+
+
+Conjecturely,
+
+d
+d
+ should be comparable to 
+n
+/
+q
+2
+n/q^{2}
+. For simplicity, we will
+always assume that
+
+
+
+
+
+
+
+
+d
+>
+n
+q
+4
+.
+d>\frac{n}{q^{4}}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Comment 7
+
+
+
+
+By the proof of Theorem 
+4
+,
+if 
+ψ
+W
+\psi_{W}
+ extends just holomorphically
+into 
+exp
+⁡
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+)
+)
+\exp(B(2\pi it,d))
+ and
+maps it into the wake 
+W
+∗
+W^{*}
+, then 
+t
+t
+ is 
+n
+n
+-deep.
+In particular, if
+
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+(
+4
+​
+n
+​
+log
+⁡
+2
+)
+/
+q
+)
+⊂
+Ω
+~
+n
+log
+B(2\pi it,(4n\log 2)/q)\subset\tilde{\Omega}_{n}^{\log}
+, then
+
+t
+t
+ is 
+n
+n
+-deep.
+
+
+
+
+
+
+
+
+Proposition 3
+
+
+
+
+(1) For every fixed 
+n
+n
+,
+
+
+
+
+
+
+(1a) 
+n
+n
+-deep rationals are dense
+in 
+(
+−
+1
+/
+2
+,
+1
+/
+2
+)
+(-1/2,1/2)
+;
+
+
+
+
+
+
+(1b) the set of all 
+t
+t
+, which are not 
+n
+n
+-deep has
+a unique concentration point 
+0
+0
+.
+
+
+
+
+
+
+(2) there exists 
+n
+0
+n_{0}
+, such that, for every 
+n
+>
+n
+0
+n>n_{0}
+,
+the point 
+t
+=
+p
+/
+q
+∈
+(
+−
+1
+/
+2
+,
+1
+/
+2
+)
+t=p/q\in(-1/2,1/2)
+ is 
+n
+n
+-deep
+if the following two inequalities hold:
+
+
+
+
+
+
+
+
+p
+>
+4
+n
+​
+(
+2
+​
+B
+0
+)
+,
+p>4^{n}(2B_{0}),
+
+
+
+
+(21)
+
+
+
+
+
+
+
+
+
+
+p
+2
+q
+>
+2
+​
+n
+2
+.
+\frac{p^{2}}{q}>2n^{2}.
+
+
+
+
+(22)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(1) follows from Comment 
+7
+. As for (2), by
+the same Comment
+it is enough to check that the
+inequalities ( 
+21
+)-( 
+22
+) guarantee
+that the disk of radius 
+(
+4
+​
+n
+​
+log
+⁡
+2
+)
+/
+q
+(4n\log 2)/q
+ centered
+at the point 
+2
+​
+π
+​
+i
+​
+t
+2\pi it
+ is contained in the domain 
+Ω
+~
+n
+log
+\tilde{\Omega}_{n}^{\log}
+.
+Denote 
+θ
+=
+2
+​
+π
+​
+t
+\theta=2\pi t
+ and
+consider the disk 
+B
+⁡
+(
+i
+​
+θ
+,
+r
+)
+B(i\theta,r)
+.
+Then for 
+C
+>
+0
+C>0
+ and 
+L
+=
+i
+​
+θ
++
+w
+L=i\theta+w
+ where 
+|
+w
+|
+<
+r
+|w|<r
+, 
+r
+<
+1
+r<1
+,
+one can write:
+
+
+
+
+
+
+
+
+|
+exp
+⁡
+(
+L
+)
+−
+1
+|
+−
+C
+​
+R
+​
+e
+​
+(
+L
+)
+≥
+|
+exp
+⁡
+(
+−
+i
+​
+θ
+)
+−
+1
+|
+−
+|
+e
+​
+x
+​
+p
+​
+(
+w
+)
+−
+1
+​
+|
+−
+C
+|
+​
+w
+|
+≥
+2
+|
+sin
+⁡
+(
+θ
+/
+2
+)
+|
+−
+(
+C
++
+2
+)
+​
+r
+.
+|\exp(L)-1|-CRe(L)\geq|\exp(-i\theta)-1|-|exp(w)-1|-C|w|\geq 2|\sin(\theta/2)|-(C+2)r.
+
+
+
+
+(23)
+
+
+
+
+That is, if 
+r
+<
+2
+​
+|
+sin
+⁡
+(
+θ
+/
+2
+)
+|
+/
+(
+C
++
+2
+)
+r<2|\sin(\theta/2)|/(C+2)
+, then
+the disk 
+B
+⁡
+(
+i
+​
+θ
+,
+r
+)
+B(i\theta,r)
+ lies inside of 
+Ω
+C
+log
+\Omega_{C}^{\log}
+.
+Note that 
+|
+sin
+⁡
+(
+θ
+)
+|
+≥
+2
+​
+θ
+/
+π
+|\sin(\theta)|\geq 2\theta/\pi
+.
+This shows that if we put here 
+C
+=
+C
+n
+=
+4
+n
+​
+B
+0
+/
+n
+C=C_{n}=4^{n}B_{0}/n
+ and
+
+r
+=
+r
+n
+=
+(
+4
+​
+n
+​
+log
+⁡
+2
+)
+/
+q
+r=r_{n}=(4n\log 2)/q
+, then
+the inequality ( 
+21
+) ensures for 
+n
+n
+ big that
+
+B
+⁡
+(
+i
+​
+θ
+,
+r
+n
+)
+B(i\theta,r_{n})
+ lies in 
+Ω
+n
+log
+\Omega_{n}^{\log}
+.
+
+
+
+
+
+
+It is also easy to check that the inequality ( 
+22
+)
+means that 
+B
+⁡
+(
+i
+​
+θ
+,
+r
+n
+)
+B(i\theta,r_{n})
+ is disjoint with the disk
+
+B
+⁡
+(
+R
+n
+,
+R
+n
+)
+B(R_{n},R_{n})
+, for 
+n
+n
+ big, so that both inequalities imply that
+
+B
+⁡
+(
+i
+​
+θ
+,
+r
+n
+)
+B(i\theta,r_{n})
+ is contained in 
+Ω
+~
+n
+log
+\tilde{\Omega}_{n}^{\log}
+.
+
+
+□
+\square
+
+
+
+
+
+
+
+
+5.3 
+Uniform bound on the size of some limbs
+
+
+
+
+Theorem 5
+
+
+
+
+(1) Let 
+W
+W
+ be an 
+n
+n
+-hyperbolic component, and let
+
+c
+∈
+∂
+W
+c\in\partial W
+ have an internal argument
+
+t
+t
+, such that 
+t
+t
+ is 
+n
+n
+-deep. Then
+there is a topological disk 
+B
+⁡
+(
+c
+)
+B(c)
+, such that:
+
+
+
+
+
+
+B
+⁡
+(
+c
+)
+B(c)
+ does not contain the root 
+c
+W
+c_{W}
+ of 
+W
+W
+ and it
+is “roughly”
+a round disk around the point 
+c
+c
+: for some 
+r
+r
+,
+
+
+
+
+
+
+
+
+B
+⁡
+(
+c
+,
+r
+/
+4
+)
+⊂
+B
+⁡
+(
+c
+)
+⊂
+B
+⁡
+(
+c
+,
+4
+​
+r
+)
+.
+B(c,r/4)\subset B(c)\subset B(c,4r).
+
+
+
+
+
+
+The function 
+log
+⁡
+ρ
+W
+\log\rho_{W}
+
+is univalent in 
+B
+⁡
+(
+c
+)
+B(c)
+ and maps it
+onto a disk 
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+/
+2
+)
+B(2\pi it,d/2)
+.
+Moreover, 
+log
+⁡
+ρ
+W
+\log\rho_{W}
+ extends univalently to
+a topological disk containing 
+B
+⁡
+(
+c
+)
+B(c)
+,
+and maps this bigger domain onto 
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+)
+B(2\pi it,d)
+.
+
+
+
+
+
+
+The limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+ is contained in 
+B
+⁡
+(
+c
+)
+B(c)
+.
+
+
+
+
+
+
+(2) There exists 
+A
+>
+0
+A>0
+, such that, for
+every 
+n
+n
+-hyperbolic component 
+W
+W
+ and every 
+t
+=
+p
+/
+q
+∈
+[
+−
+1
+/
+2
+,
+1
+/
+2
+]
+t=p/q\in[-1/2,1/2]
+,
+the diameter of the limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+ is bounded by:
+
+
+
+
+
+
+
+
+d
+​
+i
+​
+a
+​
+m
+​
+L
+​
+(
+W
+,
+t
+)
+≤
+A
+​
+4
+n
+p
+=
+A
+​
+4
+n
+t
+​
+1
+q
+diamL(W,t)\leq A\frac{4^{n}}{p}=A\frac{4^{n}}{t}\frac{1}{q}
+
+
+
+
+(24)
+
+
+
+
+
+
+
+
+
+
+Comment 8
+
+
+
+
+Part (2) is Theorem 
+1
+ announced in the Introduction.
+It strengthens the bound of part (b)
+of Proposition 
+2
+ (off the root, i.e. if 
+t
+=
+p
+/
+q
+t=p/q
+ is outside
+of a neighborhood of zero).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(1) Following the Definition 
+5.1
+,
+one can take 
+B
+⁡
+(
+c
+)
+=
+ψ
+W
+​
+(
+exp
+⁡
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+,
+d
+/
+2
+)
+)
+)
+B(c)=\psi_{W}(\exp(B(2\pi it,d/2)))
+.
+We use here and later on the following classical distortion bounds
+for univalent maps, see e.g. 
+[
+8
+]
+:
+if 
+g
+g
+ is univalent in a disk 
+B
+⁡
+(
+0
+,
+R
+)
+B(0,R)
+ and 
+r
+<
+R
+r<R
+,
+then
+
+
+
+
+
+
+
+
+B
+⁡
+(
+g
+⁡
+(
+0
+)
+,
+α
+​
+(
+r
+/
+R
+)
+−
+1
+​
+r
+​
+|
+g
+′
+​
+(
+0
+)
+|
+)
+⊂
+g
+⁡
+(
+B
+⁡
+(
+0
+,
+R
+)
+)
+⊂
+B
+⁡
+(
+g
+⁡
+(
+0
+)
+,
+α
+⁡
+(
+r
+/
+R
+)
+​
+r
+​
+|
+g
+′
+​
+(
+0
+)
+|
+)
+B(g(0),\alpha(r/R)^{-1}r|g^{\prime}(0)|)\subset g(B(0,R))\subset B(g(0),\alpha(r/R)r|g^{\prime}(0)|)
+
+
+
+
+(25)
+
+
+
+
+where 
+α
+⁡
+(
+x
+)
+=
+(
+1
+−
+x
+)
+−
+2
+\alpha(x)=(1-x)^{-2}
+.
+
+
+
+
+
+
+Now (1) is an immediate consequence
+of the definition 
+5.1
+
+and the latter bound (with 
+r
+=
+R
+/
+2
+r=R/2
+).
+
+
+
+
+
+
+(2) Let us prove the second part of the Theorem.
+It is enough to show that there exist 
+M
+,
+N
+M,N
+, such that
+if 
+p
+>
+M
+​
+4
+n
+p>M4^{n}
+, then 
+d
+​
+i
+​
+a
+​
+m
+​
+L
+​
+(
+W
+,
+t
+)
+≤
+N
+​
+4
+n
+/
+p
+diamL(W,t)\leq N4^{n}/p
+ for all 
+n
+,
+t
+n,t
+.
+Fix 
+n
+n
+ and 
+t
+=
+p
+/
+q
+t=p/q
+.
+In the course of the proof 
+A
+i
+A_{i}
+ will denote different constants
+from a finite collection of numbers.
+For 
+r
+n
+=
+2
+​
+n
+​
+log
+⁡
+2
+/
+q
+r_{n}=2n\log 2/q
+ and 
+C
+n
+=
+n
+−
+1
+​
+4
+n
+​
+B
+0
+C_{n}=n^{-1}4^{n}B_{0}
+ one can write:
+
+
+
+
+
+
+
+
+r
+n
+​
+(
+C
+n
++
+2
+)
+|
+sin
+⁡
+(
+π
+​
+p
+/
+q
+)
+|
+≤
+A
+1
+​
+4
+n
+p
+\frac{r_{n}(C_{n}+2)}{|\sin(\pi p/q)|}\leq A_{1}\frac{4^{n}}{p}
+
+
+
+
+
+
+Hence, if 
+A
+1
+​
+4
+n
+/
+p
+<
+1
+/
+4
+A_{1}4^{n}/p<1/4
+, then by ( 
+23
+)
+the disk 
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+p
+/
+q
+,
+2
+​
+r
+n
+)
+B(2\pi ip/q,2r_{n})
+ is contained in 
+Ω
+n
+log
+\Omega_{n}^{\log}
+.
+Hence, so is the disk
+
+Y
+:=
+{
+|
+L
+−
+(
+i
+θ
++
+n
+log
+2
+/
+q
+)
+|
+<
+n
+log
+2
+/
+q
+}
+Y:=\{|L-(i\theta+n\log 2/q)|<n\log 2/q\}
+ which is contained in
+
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+p
+/
+q
+,
+2
+​
+r
+n
+)
+B(2\pi ip/q,2r_{n})
+.
+By Theorem 
+4
+, 
+ψ
+\psi
+ extends to
+a holomorphic function in 
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+p
+/
+q
+,
+2
+​
+r
+n
+)
+B(2\pi ip/q,2r_{n})
+.
+For every 
+c
+c
+ in the limb 
+L
+⁡
+(
+W
+,
+t
+)
+L(W,t)
+ there
+is 
+L
+∈
+Y
+L\in Y
+ such that 
+c
+=
+ψ
+⁡
+(
+L
+)
+c=\psi(L)
+.
+Therefore, the distance between the
+root of the limb and 
+c
+c
+
+is bounded from above by the integral
+
+J
+:=
+∫
+ı
+​
+θ
+L
+|
+ψ
+′
+​
+(
+w
+)
+|
+​
+|
+𝑑
+w
+|
+J:=\int_{\char 16\relax\theta}^{L}|\psi^{\prime}(w)||dw|
+
+for some 
+L
+L
+ with 
+|
+L
+|
+=
+r
+n
+|L|=r_{n}
+. On the other hand, by
+Theorem 
+3
+,
+
+
+
+
+
+
+
+
+|
+ψ
+′
+(
+w
+)
+|
+≤
+|
+2
+​
+c
+​
+n
+−
+1
+|
++
+π
+−
+1
+​
+𝐚𝐫𝐞𝐚
+​
+(
+{
+z
+:
+G
+c
+​
+(
+z
+)
+<
+a
+​
+2
+−
+n
+}
+)
+​
+C
+n
+|
+exp
+⁡
+(
+w
+)
+−
+1
+|
+−
+C
+n
+​
+R
+​
+e
+​
+(
+w
+)
+|\psi^{\prime}(w)|\leq\frac{|2cn^{-1}|+\pi^{-1}{{\bf area}}(\{z:G_{c}(z)<a2^{-n}\})C_{n}}{|\exp(w)-1|-C_{n}Re(w)}
+
+
+
+
+
+
+Here area
+
+𝐚𝐫𝐞𝐚
+⁡
+(
+{
+z
+:
+G
+c
+​
+(
+z
+)
+<
+a
+​
+2
+−
+n
+}
+)
+{{\bf area}}(\{z:G_{c}(z)<a2^{-n}\})
+
+is smaller than 
+π
+⁡
+(
+1
++
+o
+⁡
+(
+1
+)
+)
+\pi(1+o(1))
+ as 
+n
+→
+∞
+n\to\infty
+ by
+Comment 
+1
+ (b).
+Using ( 
+23
+) we can write
+
+
+
+
+
+
+
+
+J
+≤
+(
+1
++
+o
+⁡
+(
+1
+)
+)
+​
+C
+n
+​
+r
+n
+​
+∫
+0
+1
+d
+​
+τ
+2
+​
+|
+sin
+⁡
+(
+θ
+/
+2
+)
+|
+−
+r
+n
+​
+(
+C
+n
++
+2
+)
+​
+τ
+J\leq(1+o(1))C_{n}r_{n}\int_{0}^{1}\frac{d\tau}{2|\sin(\theta/2)|-r_{n}(C_{n}+2)\tau}
+
+
+
+
+
+
+and hence
+
+
+
+
+
+
+
+
+J
+≤
+(
+1
++
+o
+⁡
+(
+1
+)
+)
+​
+C
+n
+​
+log
+⁡
+2
+​
+|
+sin
+⁡
+(
+θ
+/
+2
+)
+|
+2
+​
+|
+sin
+⁡
+(
+θ
+/
+2
+)
+|
+−
+r
+n
+​
+(
+C
+n
++
+2
+)
+.
+J\leq(1+o(1))C_{n}\log\frac{2|\sin(\theta/2)|}{2|\sin(\theta/2)|-r_{n}(C_{n}+2)}.
+
+
+
+
+
+
+Since 
+r
+n
+​
+(
+C
+n
++
+2
+)
+/
+|
+sin
+⁡
+(
+θ
+/
+2
+)
+|
+<
+1
+/
+4
+r_{n}(C_{n}+2)/|\sin(\theta/2)|<1/4
+ and
+
+log
+⁡
+(
+1
+−
+x
+)
+−
+1
+≤
+2
+​
+x
+\log(1-x)^{-1}\leq 2x
+ if 
+0
+<
+x
+<
+1
+/
+4
+0<x<1/4
+, we can proceed:
+
+
+
+
+
+
+
+
+J
+≤
+(
+1
++
+o
+⁡
+(
+1
+)
+)
+​
+C
+n
+​
+r
+n
+|
+sin
+⁡
+(
+θ
+/
+2
+)
+|
+≤
+A
+2
+​
+4
+n
+p
+J\leq(1+o(1))C_{n}\frac{r_{n}}{|\sin(\theta/2)|}\leq A_{2}\frac{4^{n}}{p}
+
+
+
+
+
+
+for all 
+n
+n
+.
+Thus it is enough to put
+
+M
+=
+4
+​
+A
+1
+M=4A_{1}
+ and 
+N
+=
+A
+2
+N=A_{2}
+.
+
+
+□
+\square
+
+
+We have the following corollary.
+
+
+
+
+
+
+Corollary 5.1
+
+
+
+
+For any sequence
+
+
+
+
+
+
+
+
+t
+0
+,
+t
+1
+,
+…
+,
+t
+m
+,
+…
+t_{0},t_{1},...,t_{m},...
+
+
+
+
+
+
+of rational numbers 
+t
+m
+=
+p
+m
+/
+q
+m
+∈
+[
+−
+1
+/
+2
+,
+1
+/
+2
+]
+t_{m}=p_{m}/q_{m}\in[-1/2,1/2]
+ the following holds.
+Let 
+W
+W
+ by a 
+n
+n
+-hyperbolic component.
+Let 
+W
+0
+=
+W
+W^{0}=W
+, 
+W
+m
+=
+W
+m
+−
+1
+​
+(
+t
+m
+−
+1
+)
+W^{m}=W^{m-1}(t_{m-1})
+, 
+m
+=
+1
+,
+2
+,
+…
+m=1,2,...
+
+(i.e. the hyperbolic component 
+W
+m
+W^{m}
+ touches the hyperbolic
+component 
+W
+m
+−
+1
+W^{m-1}
+ at a point with the internal argument
+
+t
+m
+−
+1
+t_{m-1}
+), so that 
+W
+m
+W^{m}
+ is 
+n
+m
+n_{m}
+-hyperbolic component
+where the periods 
+n
+0
+=
+n
+n_{0}=n
+, 
+n
+m
+=
+n
+​
+q
+0
+​
+…
+​
+q
+m
+−
+1
+n_{m}=nq_{0}...q_{m-1}
+.
+Assume that
+
+
+
+
+
+
+
+
+lim
+m
+→
+∞
+p
+m
+4
+n
+m
+=
+∞
+.
+\lim_{m\to\infty}\frac{p_{m}}{4^{n_{m}}}=\infty.
+
+
+
+
+(26)
+
+
+
+
+Then the limbs 
+L
+⁡
+(
+W
+m
+,
+t
+m
+)
+L(W^{m},t_{m})
+ shrink
+to a unique point 
+c
+∗
+c_{*}
+.
+The Mandelbrot set is locally connected at 
+c
+∗
+c_{*}
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+By the previous result, 
+d
+​
+i
+​
+a
+​
+m
+​
+L
+​
+(
+W
+m
+,
+t
+m
+)
+→
+0
+diamL(W^{m},t_{m})\to 0
+.
+Hence, 
+L
+⁡
+(
+W
+m
+,
+t
+m
+)
+L(W^{m},t_{m})
+ shrink to a point 
+c
+∗
+c_{*}
+.
+The local connectivity follows because these limbs
+form a shrinking sequence of connected neighborhoods of 
+c
+∗
+c_{*}
+.
+
+
+□
+\square
+
+
+
+
+
+
+
+
+
+
+6 
+Selecting internal arguments
+
+
+
+
+6.1 
+Bifurcations
+
+
+
+
+Throughout this subsection, we consider the following situation.
+Let 
+W
+W
+ be a 
+n
+n
+-hyperbolic component,
+and let 
+c
+0
+∈
+∂
+W
+c_{0}\in\partial W
+ have an internal argument
+
+t
+0
+=
+p
+/
+q
+≠
+0
+t_{0}=p/q\not=0
+.
+
+
+
+
+
+
+Let 
+O
+⁡
+(
+c
+)
+=
+{
+b
+j
+​
+(
+c
+)
+}
+j
+=
+1
+n
+O(c)=\{b_{j}(c)\}_{j=1}^{n}
+ be the periodic orbit
+of 
+f
+c
+f_{c}
+ which is attracting when 
+c
+∈
+W
+c\in W
+.
+Then all 
+b
+j
+​
+(
+c
+)
+b_{j}(c)
+ as well as the mulptiplier 
+ρ
+⁡
+(
+c
+)
+\rho(c)
+
+are holomorphic in 
+W
+W
+ and
+extend to holomorphic functions in 
+c
+c
+ near 
+c
+0
+c_{0}
+
+(in fact, in the whole wake of 
+W
+W
+).
+As we know the multiplier 
+ρ
+⁡
+(
+c
+)
+\rho(c)
+ is injective
+near 
+c
+0
+c_{0}
+. Denote the inverse function
+by 
+ψ
+⁡
+(
+ρ
+)
+\psi(\rho)
+, 
+ψ
+⁡
+(
+exp
+⁡
+(
+2
+​
+π
+​
+t
+0
+)
+)
+=
+c
+0
+\psi(\exp(2\pi t_{0}))=c_{0}
+.
+
+ψ
+\psi
+ is well defined in 
+Ω
+~
+n
+\tilde{\Omega}_{n}
+, that
+includes the unit disk and a neighborhood of the point
+
+ρ
+0
+=
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+0
+)
+\rho_{0}=\exp(2\pi it_{0})
+.
+
+
+
+
+
+
+Consider now the wake of the 
+n
+​
+q
+nq
+-hyperbolic component 
+W
+⁡
+(
+t
+0
+)
+W(t_{0})
+
+(by definition, it tangents 
+W
+W
+ at the point 
+c
+0
+c_{0}
+).
+By Douady-Hubbard theory 
+[
+4
+]
+, the root 
+c
+0
+c_{0}
+
+of 
+W
+⁡
+(
+t
+0
+)
+W(t_{0})
+ is the landing point of precisely two
+external rays of 
+M
+M
+. Denote their arguments by 
+τ
+⁡
+(
+c
+0
+)
+\tau(c_{0})
+, 
+τ
+~
+​
+(
+c
+0
+)
+\tilde{\tau}(c_{0})
+.
+For every 
+c
+c
+ in the wake of 
+W
+⁡
+(
+t
+0
+)
+W(t_{0})
+, we have the
+following picture in the dynamical plane
+of 
+f
+c
+f_{c}
+: two external rays of 
+f
+c
+f_{c}
+ with the arguments
+
+τ
+⁡
+(
+c
+0
+)
+\tau(c_{0})
+ and 
+τ
+~
+​
+(
+c
+0
+)
+\tilde{\tau}(c_{0})
+ land at one point
+(denote it 
+b
+n
+​
+(
+c
+)
+b_{n}(c)
+), which
+is a point of the repelling periodic orbit 
+O
+⁡
+(
+c
+)
+O(c)
+.
+It implies also that
+
+c
+c
+ lies in a component of
+the plane minus these two external rays which does not contain the origin.
+Indeed, by the formula for
+the uniformization map of the exterior
+of 
+M
+M
+ 
+[
+3
+]
+,
+this is true for those 
+c
+c
+ in the wake of 
+W
+⁡
+(
+t
+0
+)
+W(t_{0})
+ which are outside
+of the Mandelbrot set. Hence, it must be true throughout
+the wake because 
+c
+c
+ cannot cross the external rays
+as well as their landing point 
+b
+n
+​
+(
+c
+)
+b_{n}(c)
+.
+
+
+
+
+
+
+We will make use also of a well known formula, see e.g. 
+[
+15
+]
+:
+
+
+
+
+
+
+
+
+|
+τ
+⁡
+(
+c
+0
+)
+−
+τ
+~
+​
+(
+c
+0
+)
+|
+=
+(
+β
+−
+α
+)
+​
+(
+2
+n
+−
+1
+)
+2
+n
+​
+q
+−
+1
+|\tau(c_{0})-\tilde{\tau}(c_{0})|=\frac{(\beta-\alpha)(2^{n}-1)}{2^{nq}-1}
+
+
+
+
+(27)
+
+
+
+
+where 
+β
+,
+α
+∈
+{
+0
+,
+1
+,
+2
+,
+…
+,
+2
+n
+−
+1
+}
+\beta,\alpha\in\{0,1,2,...,2^{n}-1\}
+ are two “digits”
+determined by 
+W
+W
+.
+
+
+
+
+
+
+Next statement is combinatorial (cf. 
+[
+2
+]
+).
+
+
+
+
+
+
+Lemma 6.1
+
+
+
+
+Let 
+c
+c
+ be a point of a limb 
+L
+⁡
+(
+W
+,
+t
+′
+)
+L(W,t^{\prime})
+ with some
+
+t
+′
+=
+p
+′
+/
+q
+′
+t^{\prime}=p^{\prime}/q^{\prime}
+ and 
+q
+′
+>
+2
+q^{\prime}>2
+. Assume that 
+f
+c
+f_{c}
+ has a periodic point
+of period 
+n
+​
+Q
+nQ
+ with the multiplier 
+1
+1
+. Then
+
+
+
+
+
+
+
+
+Q
+≥
+q
+′
+−
+1
+Q\geq q^{\prime}-1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Consider the dynamical plane of 
+f
+c
+f_{c}
+.
+The critical value 
+c
+c
+ belongs to a petal of 
+a
+a
+.
+Since 
+c
+c
+ lies in the sector bounded by the two external rays with arguments
+
+τ
+⁡
+(
+c
+′
+)
+\tau(c^{\prime})
+, 
+τ
+~
+​
+(
+c
+′
+)
+\tilde{\tau}(c^{\prime})
+ where 
+c
+′
+c^{\prime}
+ is the root of 
+L
+⁡
+(
+W
+,
+t
+′
+)
+L(W,t^{\prime})
+,
+then 
+a
+a
+ is in the same sector, too.
+On the other hand, 
+a
+a
+ is a landing point of two external rays
+fixed by 
+f
+n
+n
+​
+Q
+f_{n}^{nQ}
+. Therefore, there must be
+
+|
+τ
+⁡
+(
+c
+′
+)
+−
+τ
+~
+​
+(
+c
+′
+)
+|
+>
+(
+2
+n
+​
+Q
+−
+1
+)
+−
+1
+|\tau(c^{\prime})-\tilde{\tau}(c^{\prime})|>(2^{nQ}-1)^{-1}
+.
+If we apply now the formula (
+27
+), it gives
+
+n
+​
+Q
+≥
+n
+​
+q
+′
+−
+2
+​
+n
++
+1
+nQ\geq nq^{\prime}-2n+1
+, that is, 
+Q
+≥
+q
+′
+−
+1
+Q\geq q^{\prime}-1
+.
+
+
+□
+\square
+
+
+
+
+
+
+Next Lemma describes the bifurcation near the parameter 
+c
+0
+c_{0}
+,
+cf. 
+[
+2
+]
+, 
+[
+9
+]
+.
+
+
+
+
+
+
+Lemma 6.2
+
+
+
+
+There exist a small disk 
+U
+U
+ around the origin,
+a neighborhood 
+V
+V
+ of the cycle 
+O
+⁡
+(
+c
+0
+)
+O(c_{0})
+, and 
+n
+n
+ functions
+
+F
+k
+​
+(
+s
+)
+F_{k}(s)
+, 
+k
+=
+1
+,
+…
+,
+n
+k=1,...,n
+, which are holomorphic
+in 
+U
+U
+, such that
+
+F
+k
+​
+(
+0
+)
+=
+0
+F_{k}(0)=0
+, 
+F
+k
+′
+​
+(
+0
+)
+≠
+0
+F_{k}^{\prime}(0)\not=0
+ and,
+for every 
+s
+∈
+U
+s\in U
+ and every 
+ρ
+=
+ρ
+0
++
+s
+q
+\rho=\rho_{0}+s^{q}
+, the points
+
+
+
+
+
+
+
+
+b
+k
+​
+(
+c
+0
+)
++
+F
+k
+​
+(
+s
+​
+exp
+⁡
+(
+2
+​
+π
+​
+j
+/
+q
+)
+)
+,
+k
+=
+1
+,
+…
+,
+n
+,
+j
+=
+0
+,
+…
+,
+q
+−
+1
+b_{k}(c_{0})+F_{k}(s\exp(2\pi j/q)),k=1,...,n,j=0,...,q-1
+
+
+
+
+
+
+are the only fixed points of 
+f
+c
+n
+​
+q
+f_{c}^{nq}
+ in the
+neighborhood 
+V
+V
+ different from 
+O
+⁡
+(
+c
+)
+O(c)
+, where
+
+c
+=
+ψ
+⁡
+(
+ρ
+0
++
+s
+q
+)
+c=\psi(\rho_{0}+s^{q})
+ and 
+ρ
+\rho
+ is the multiplier of 
+O
+⁡
+(
+c
+)
+O(c)
+.
+They form a periodic orbit of 
+f
+c
+f_{c}
+ of period 
+n
+​
+q
+nq
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Introduce
+
+
+
+
+
+
+
+
+p
+⁡
+(
+c
+,
+z
+)
+=
+f
+c
+n
+​
+q
+​
+(
+z
+)
+−
+z
+f
+c
+n
+​
+(
+z
+)
+−
+z
+.
+p(c,z)=\frac{f_{c}^{nq}(z)-z}{f_{c}^{n}(z)-z}.
+
+
+
+
+
+
+It is a polynomial in 
+z
+z
+ and 
+c
+c
+.
+As we also know, the function 
+c
+=
+ψ
+⁡
+(
+ρ
+)
+c=\psi(\rho)
+
+satisfies another polynomial equation 
+R
+⁡
+(
+c
+,
+ρ
+)
+=
+0
+R(c,\rho)=0
+,
+see the proof of Theorem 
+4
+.
+Hence, periodic points of period 
+n
+n
+ form
+an algebraic function in 
+ρ
+\rho
+:
+they satisfy a polynomial equation
+of the form
+
+
+
+
+
+
+
+
+p
+~
+​
+(
+ρ
+,
+z
+)
+=
+0
+.
+\tilde{p}(\rho,z)=0.
+
+
+
+
+(28)
+
+
+
+
+For every 
+k
+k
+, the point 
+(
+ρ
+0
+,
+b
+k
+​
+(
+c
+0
+)
+)
+(\rho_{0},b_{k}(c_{0}))
+
+with 
+ρ
+0
+=
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+0
+)
+\rho_{0}=\exp(2\pi it_{0})
+ is a singular point
+of 
+p
+~
+\tilde{p}
+. Hence, there exist a local
+uniformizing parameter 
+s
+s
+ and co-prime 
+i
+,
+j
+i,j
+,
+such that every solution of ( 
+28
+)
+in a small enough neighborhood of the singular point
+has a form
+
+
+
+
+
+
+
+
+ρ
+−
+ρ
+0
+=
+s
+i
+,
+z
+−
+b
+k
+​
+(
+c
+0
+)
+=
+F
+k
+​
+(
+s
+)
+\rho-\rho_{0}=s^{i},z-b_{k}(c_{0})=F_{k}(s)
+
+
+
+
+
+
+where
+
+
+
+
+
+
+
+
+F
+k
+​
+(
+t
+)
+=
+r
+k
+​
+s
+j
++
+O
+⁡
+(
+s
+j
++
+1
+)
+F_{k}(t)=r_{k}s^{j}+O(s^{j+1})
+
+
+
+
+
+
+is a holomorphic function near 
+0
+0
+, 
+r
+k
+≠
+0
+r_{k}\not=0
+.
+Let us show that necessarily 
+i
+=
+q
+,
+j
+=
+1
+i=q,j=1
+.
+
+
+
+
+
+
+Introduce a new (local) variable 
+w
+=
+L
+⁡
+(
+z
+)
+=
+z
+−
+b
+k
+​
+(
+c
+)
+w=L(z)=z-b_{k}(c)
+ and consider
+conjugate map
+
+
+
+
+
+
+
+
+g
+⁡
+(
+ρ
+,
+w
+)
+=
+L
+∘
+f
+c
+n
+∘
+L
+−
+1
+​
+(
+w
+)
+g(\rho,w)=L\circ f_{c}^{n}\circ L^{-1}(w)
+
+
+
+
+
+
+where 
+c
+=
+ψ
+⁡
+(
+ρ
+)
+c=\psi(\rho)
+. Then for all 
+ρ
+\rho
+ near
+
+ρ
+0
+\rho_{0}
+ and 
+w
+w
+ near 
+0
+0
+,
+
+
+
+
+
+
+
+
+g
+⁡
+(
+ρ
+,
+0
+)
+=
+0
+,
+∂
+g
+∂
+w
+​
+(
+ρ
+,
+0
+)
+=
+ρ
+.
+g(\rho,0)=0,\ \frac{\partial g}{\partial w}(\rho,0)=\rho.
+
+
+
+
+(29)
+
+
+
+
+Now consider 
+g
+q
+g^{q}
+. Then
+
+
+
+
+
+
+
+
+g
+q
+​
+(
+ρ
+0
+,
+w
+)
+=
+w
++
+A
+​
+w
+q
++
+1
++
+O
+⁡
+(
+w
+q
++
+2
+)
+g^{q}(\rho_{0},w)=w+Aw^{q+1}+O(w^{q+2})
+
+
+
+
+
+
+where 
+A
+≠
+0
+A\not=0
+.
+Taking this into account we obtain using ( 
+29
+) that
+
+
+
+
+
+
+
+
+g
+q
+​
+(
+ρ
+,
+w
+)
+−
+w
+=
+(
+ρ
+q
+−
+1
+)
+​
+w
++
+O
+⁡
+(
+(
+ρ
+−
+ρ
+0
+)
+​
+w
+2
+)
++
+A
+​
+w
+q
++
+1
++
+O
+⁡
+(
+w
+q
++
+2
+)
+A
+≠
+0
+.
+g^{q}(\rho,w)-w=(\rho^{q}-1)w+O((\rho-\rho_{0})w^{2})+Aw^{q+1}+O(w^{q+2})\ \ A\not=0.
+
+
+
+
+(30)
+
+
+
+
+On the other hand,
+
+b
+k
+​
+(
+c
+)
+−
+b
+k
+​
+(
+c
+0
+)
+=
+O
+⁡
+(
+ρ
+−
+ρ
+0
+)
+=
+O
+⁡
+(
+s
+i
+)
+b_{k}(c)-b_{k}(c_{0})=O(\rho-\rho_{0})=O(s^{i})
+ so that a pair of functions
+
+
+
+
+
+
+
+
+(
+ρ
+−
+ρ
+0
+=
+s
+i
+,
+w
+=
+r
+k
+s
+j
++
+O
+(
+s
+j
++
+1
+)
++
+O
+(
+s
+i
+)
+)
+(\rho-\rho_{0}=s^{i},w=r_{k}s^{j}+O(s^{j+1})+O(s^{i}))
+
+
+
+
+(31)
+
+
+
+
+is a solution of the equation
+
+(
+g
+q
+​
+(
+ρ
+,
+w
+)
+−
+w
+)
+/
+w
+=
+0
+(g^{q}(\rho,w)-w)/w=0
+.
+Substituting this pair of functions of 
+s
+s
+
+into ( 
+30
+) we arriv at the conclusion that 
+i
+=
+j
+​
+q
+i=jq
+.
+
+
+
+
+
+
+Thus locally (near (
+ρ
+0
+\rho_{0}
+, 
+b
+k
+​
+(
+c
+0
+)
+b_{k}(c_{0})
+))
+the algebraic function 
+(
+ρ
+,
+z
+)
+(\rho,z)
+ has the form
+
+
+
+
+
+
+
+
+ρ
+−
+ρ
+0
+=
+s
+q
+,
+z
+−
+b
+k
+​
+(
+c
+0
+)
+=
+F
+k
+​
+(
+s
+)
+=
+F
+k
+′
+​
+(
+0
+)
+​
+s
++
+O
+⁡
+(
+s
+2
+)
+,
+F
+k
+′
+​
+(
+0
+)
+≠
+0
+\rho-\rho_{0}=s^{q},z-b_{k}(c_{0})=F_{k}(s)=F_{k}^{\prime}(0)s+O(s^{2}),\ F_{k}^{\prime}(0)\not=0
+
+
+
+
+
+
+
+
+
+
+Now, 
+n
+​
+q
+nq
+ points 
+b
+k
+​
+(
+c
+0
+)
++
+F
+k
+​
+(
+s
+​
+exp
+⁡
+(
+2
+​
+π
+​
+j
+/
+q
+)
+)
+,
+k
+=
+1
+,
+…
+,
+n
+,
+j
+=
+0
+,
+…
+,
+q
+−
+1
+b_{k}(c_{0})+F_{k}(s\exp(2\pi j/q)),k=1,...,n,j=0,...,q-1
+
+are fixed by 
+f
+c
+n
+​
+q
+f_{c}^{nq}
+ and are close to the 
+n
+n
+-cycle
+of 
+f
+c
+0
+f_{c_{0}}
+ with a multiplier a primitive 
+q
+q
+-root of 
+1
+1
+.
+Therefore, they form a single 
+n
+​
+q
+nq
+-periodic orbit.
+
+
+□
+\square
+
+
+
+
+
+
+The following two Lemmas allow us to connect
+the multiplier 
+ρ
+\rho
+ with the multiplier
+of a periodic orbit after the bifurcation.
+In the first one
+we use an idea of 
+[
+2
+]
+ although our proof is more involved than
+in 
+[
+2
+]
+.
+The reason is that the limb 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+ may contain
+more than one hyperbolic components of period
+
+n
+​
+q
+nq
+ or less (which is impossible in case 
+n
+=
+1
+n=1
+ considered in 
+[
+2
+]
+).
+
+
+
+
+
+
+Lemma 6.3
+
+
+
+
+There exists 
+n
+0
+n_{0}
+ as follows. For every
+
+n
+>
+n
+0
+n>n_{0}
+ and 
+q
+>
+n
+0
+q>n_{0}
+, if 
+t
+0
+=
+p
+/
+q
+t_{0}=p/q
+ is 
+n
+n
+-deep,
+then each function 
+F
+k
+F_{k}
+
+extends to a holomorphic function
+in the disk 
+{
+|
+s
+|
+<
+9
+/
+10
+}
+\{|s|<9/10\}
+.
+Moreover, the domain 
+ψ
+⁡
+(
+B
+⁡
+(
+ρ
+0
+,
+(
+9
+/
+10
+)
+q
+)
+)
+\psi(B(\rho_{0},(9/10)^{q}))
+
+is disjoint with any limb 
+L
+⁡
+(
+W
+,
+p
+′
+/
+q
+′
+)
+L(W,p^{\prime}/q^{\prime})
+ which is
+different from 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+ and such that 
+q
+′
+≤
+q
++
+1
+q^{\prime}\leq q+1
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+We prove by several steps that the function 
+F
+k
+​
+(
+s
+)
+F_{k}(s)
+ extends
+to a analytic function in the disk
+
+B
+⁡
+(
+0
+,
+r
+1
+/
+q
+)
+B(0,r^{1/q})
+ where 
+r
+=
+1
+/
+(
+n
+​
+q
+2
+​
+(
+q
++
+1
+)
+)
+r=1/(nq^{2}(q+1))
+.
+It will be enough because 
+(
+9
+/
+10
+)
+q
+<
+r
+(9/10)^{q}<r
+ for big 
+q
+>
+n
+q>n
+
+
+
+
+
+
+Denote 
+B
+=
+B
+⁡
+(
+ρ
+0
+,
+r
+)
+B=B(\rho_{0},r)
+ and 
+B
+~
+=
+ψ
+⁡
+(
+B
+)
+\tilde{B}=\psi(B)
+.
+
+
+
+
+
+
+1. 
+B
+~
+\tilde{B}
+ is disjoint with all the limbs 
+L
+⁡
+(
+W
+,
+t
+′
+)
+L(W,t^{\prime})
+
+of 
+W
+W
+ different from 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+, such that 
+t
+′
+=
+p
+′
+/
+q
+′
+t^{\prime}=p^{\prime}/q^{\prime}
+ and 
+q
+′
+≤
+q
++
+1
+q^{\prime}\leq q+1
+.
+Indeed, let us project the disk 
+B
+B
+ by 
+log
+\log
+.
+Since 
+r
+r
+ is very small, the projection is
+(asymptotically) a disk 
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+0
+,
+r
+)
+B(2\pi it_{0},r)
+.
+Doing a simple calculation similar to 
+[
+2
+]
+ we see that for all 
+n
+,
+q
+n,q
+,
+the latter disk is disjoint
+with all
+Yoccoz’s circle that touches the vertical line at a point
+
+2
+​
+π
+​
+i
+​
+p
+′
+/
+q
+′
+2\pi ip^{\prime}/q^{\prime}
+ with some 
+q
+′
+≤
+q
++
+1
+q^{\prime}\leq q+1
+.
+The claim follows.
+
+
+
+
+
+
+2. Assume the contrary: there exists a path 
+γ
+\gamma
+ in
+
+B
+⁡
+(
+0
+,
+r
+1
+/
+q
+)
+B(0,r^{1/q})
+ that connect 
+0
+0
+ ans some 
+s
+1
+s_{1}
+,
+such that 
+F
+k
+F_{k}
+ cannot be extended analytically through 
+s
+1
+s_{1}
+.
+Since 
+(
+ρ
+⁡
+(
+s
+)
+,
+a
+⁡
+(
+s
+)
+)
+(\rho(s),a(s))
+ where 
+ρ
+⁡
+(
+s
+)
+−
+ρ
+0
+=
+s
+q
+,
+z
+⁡
+(
+s
+)
+−
+b
+k
+​
+(
+c
+0
+)
+=
+F
+k
+​
+(
+s
+)
+\rho(s)-\rho_{0}=s^{q},z(s)-b_{k}(c_{0})=F_{k}(s)
+
+satisfy a polynomial equation, the function 
+F
+k
+F_{k}
+ has
+an analytic continuation along every curve unless it meets a singular point.
+Therefore,
+the point 
+(
+ρ
+1
+,
+a
+)
+(\rho_{1},a)
+, such that 
+ρ
+1
+:=
+ρ
+⁡
+(
+s
+1
+)
+\rho_{1}:=\rho(s_{1})
+ and
+
+a
+:=
+b
+k
+​
+(
+c
+0
+)
++
+F
+k
+​
+(
+s
+1
+)
+a:=b_{k}(c_{0})+F_{k}(s_{1})
+ is so that 
+a
+a
+ is a fixed
+point of 
+f
+c
+1
+n
+​
+q
+f^{nq}_{c_{1}}
+ (
+c
+1
+=
+ψ
+⁡
+(
+ρ
+⁡
+(
+s
+1
+)
+)
+c_{1}=\psi(\rho(s_{1}))
+)
+with the multiplier 
+1
+1
+.
+
+
+
+
+
+
+Let us see where 
+c
+1
+∈
+B
+c_{1}\in B
+ can be situated.
+By Lemma 
+6.1
+, 
+c
+1
+c_{1}
+ belongs either to 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+
+or to some 
+L
+⁡
+(
+W
+,
+p
+′
+/
+q
+′
+)
+L(W,p^{\prime}/q^{\prime})
+ other than 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+ and such that
+
+q
+′
+≤
+q
++
+1
+q^{\prime}\leq q+1
+. The latter possibility is excluded by Step 1.
+Thus 
+c
+1
+∈
+L
+⁡
+(
+W
+,
+t
+0
+)
+c_{1}\in L(W,t_{0})
+.
+
+
+
+
+
+
+3. Consider the image 
+Γ
+\Gamma
+ of the path 
+γ
+\gamma
+
+by the map 
+ψ
+⁡
+(
+s
+q
+)
+\psi(s^{q})
+. It connects the root 
+c
+0
+=
+c
+⁡
+(
+W
+,
+t
+0
+)
+c_{0}=c(W,t_{0})
+
+of 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+ to 
+c
+1
+c_{1}
+.
+The curve 
+Γ
+\Gamma
+ cannot belong completely to the wake
+
+W
+∗
+⁣
+∗
+:=
+W
+​
+(
+t
+0
+)
+∗
+W^{**}:=W(t_{0})^{*}
+ (which contains the limb 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+).
+The reason is that, as we know, the point
+
+a
+⁡
+(
+s
+)
+a(s)
+ extends analytically to this wake.
+Assume for a moment that there is another curve 
+Γ
+1
+\Gamma_{1}
+
+that connect 
+c
+1
+c_{1}
+ and 
+c
+0
+c_{0}
+ inside the wake 
+W
+∗
+⁣
+∗
+W^{**}
+ and such that
+it lies in 
+B
+~
+\tilde{B}
+. Let us deform (kepping the end points fixed)
+the curve 
+Γ
+1
+\Gamma_{1}
+ to 
+Γ
+\Gamma
+ inside 
+B
+~
+\tilde{B}
+. If along the way
+we will not meet another singular point, then it contradics to the
+fact that the
+point 
+c
+1
+c_{1}
+ is singular for 
+a
+⁡
+(
+s
+)
+a(s)
+.
+Hence, we must meet another singulat point.
+It also must belong to the limb 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+.
+Then we can replave 
+Γ
+1
+\Gamma_{1}
+ by another curve that
+connects 
+c
+0
+c_{0}
+ and 
+c
+1
+c_{1}
+ inside 
+W
+∗
+⁣
+∗
+W^{**}
+ and inside 
+B
+B
+,
+such that 
+Γ
+1
+\Gamma_{1}
+ can be deformed to 
+Γ
+\Gamma
+ inside
+
+B
+B
+ without meeting singular points, a contradiction.
+
+
+
+
+
+
+We conclude that there exists a curve 
+Γ
+1
+\Gamma_{1}
+ connecting
+
+c
+0
+c_{0}
+ and 
+c
+1
+c_{1}
+ inside the wake 
+W
+∗
+⁣
+∗
+W^{**}
+, such that it leaves
+
+B
+~
+\tilde{B}
+ (and then comes back to 
+c
+1
+c_{1}
+), such that when we deform
+
+Γ
+1
+\Gamma_{1}
+ to 
+Γ
+\Gamma
+ we meet a singular point 
+c
+2
+c_{2}
+, which
+belongs to another limb 
+L
+⁡
+(
+W
+,
+p
+2
+/
+q
+2
+)
+L(W,p_{2}/q_{2})
+ with 
+q
+2
+≤
+q
++
+1
+q_{2}\leq q+1
+.
+Then the continuum 
+L
+⁡
+(
+W
+,
+p
+2
+/
+q
+2
+)
+L(W,p_{2}/q_{2})
+ contains the points
+
+c
+2
+c_{2}
+ and its root and disjoint with 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+, therefore,
+
+L
+⁡
+(
+W
+,
+p
+2
+/
+q
+2
+)
+L(W,p_{2}/q_{2})
+ must cross 
+B
+~
+\tilde{B}
+, a contradiction to the fact
+that 
+B
+~
+\tilde{B}
+ is disjoint with all such limbs.
+
+
+□
+\square
+
+
+
+
+
+
+Definition 6.1
+
+
+
+
+The latter Lemma shows that for every 
+ρ
+\rho
+ such that
+
+ρ
+−
+ρ
+0
+=
+s
+q
+\rho-\rho_{0}=s^{q}
+ with 
+|
+s
+|
+<
+9
+/
+10
+|s|<9/10
+, the
+points
+
+b
+k
+​
+(
+c
+0
+)
++
+F
+k
+​
+(
+s
+​
+exp
+⁡
+(
+2
+​
+π
+​
+j
+/
+q
+)
+)
+,
+k
+=
+1
+,
+…
+,
+n
+,
+j
+=
+0
+,
+…
+,
+q
+−
+1
+b_{k}(c_{0})+F_{k}(s\exp(2\pi j/q)),k=1,...,n,j=0,...,q-1
+
+form a 
+n
+​
+q
+nq
+-cycle of 
+f
+c
+f_{c}
+ where 
+c
+=
+ψ
+⁡
+(
+ρ
+0
++
+s
+q
+)
+c=\psi(\rho_{0}+s^{q})
+.
+We denote this periodic orbit by 
+O
+q
+​
+(
+c
+)
+O^{q}(c)
+.
+As 
+c
+=
+c
+0
+c=c_{0}
+, it coincides with the 
+n
+n
+-cycle 
+O
+⁡
+(
+c
+0
+)
+O(c_{0})
+.
+
+
+
+
+
+
+
+
+Definition 6.2
+
+
+
+
+If 
+A
+,
+B
+A,B
+ are two sets in the plane, we say
+that 
+A
+A
+ is 
+δ
+\delta
+-close to 
+B
+B
+
+and denote it by 
+d
+⁡
+(
+A
+,
+B
+)
+<
+δ
+d(A,B)<\delta
+ iff for every point 
+a
+∈
+A
+a\in A
+ there exists
+a point 
+b
+∈
+B
+b\in B
+, such that 
+|
+a
+−
+b
+|
+<
+δ
+|a-b|<\delta
+.
+
+
+
+
+
+
+
+
+Comment 9
+
+
+
+
+The function 
+d
+d
+ is not symmetric.
+On the other hand, it is easy to check the triangle inequality:
+if 
+d
+⁡
+(
+A
+,
+B
+)
+<
+δ
+1
+d(A,B)<\delta_{1}
+ and 
+d
+⁡
+(
+C
+,
+A
+)
+<
+δ
+2
+d(C,A)<\delta_{2}
+,
+then 
+d
+⁡
+(
+C
+,
+B
+)
+<
+δ
+1
++
+δ
+2
+d(C,B)<\delta_{1}+\delta_{2}
+.
+
+
+
+
+
+
+
+
+For 
+t
+0
+=
+p
+/
+q
+t_{0}=p/q
+, denote
+
+
+
+
+
+
+
+
+B
+t
+0
+=
+B
+⁡
+(
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+0
+)
+,
+(
+9
+10
+)
+q
+)
+.
+B_{t_{0}}=B(\exp(2\pi it_{0}),(\frac{9}{10})^{q}).
+
+
+
+
+(32)
+
+
+
+
+
+
+
+
+By ( 
+15
+), one can assume that 
+|
+c
+|
+<
+3
+|c|<3
+.
+If 
+z
+z
+ is a periodic point of 
+f
+c
+f_{c}
+ we then have that 
+|
+z
+|
+≤
+6
+|z|\leq 6
+.
+Now the Schwarz Lemma gives us:
+
+
+
+
+
+
+Corollary 6.1
+
+
+
+
+For every 
+ρ
+∈
+B
+t
+0
+\rho\in B_{t_{0}}
+, where 
+t
+0
+t_{0}
+ is 
+n
+n
+-deep,
+and for every 
+s
+s
+ such that 
+ρ
+−
+ρ
+0
+=
+s
+q
+\rho-\rho_{0}=s^{q}
+ and 
+|
+s
+|
+<
+9
+/
+10
+|s|<9/10
+,
+we have, for 
+c
+=
+ψ
+⁡
+(
+ρ
+)
+c=\psi(\rho)
+,
+we have:
+
+
+
+
+
+
+
+
+d
+⁡
+(
+O
+q
+​
+(
+c
+)
+,
+O
+⁡
+(
+c
+0
+)
+)
+<
+7
+​
+|
+s
+|
+d(O^{q}(c),O(c_{0}))<7|s|
+
+
+
+
+
+
+
+
+
+
+
+
+d
+⁡
+(
+O
+⁡
+(
+c
+)
+,
+O
+⁡
+(
+c
+0
+)
+)
+<
+6
+​
+(
+10
+​
+|
+s
+|
+9
+)
+q
+d(O(c),O(c_{0}))<6(\frac{10|s|}{9})^{q}
+
+
+
+
+
+
+
+
+
+
+
+
+Denote by 
+λ
+⁡
+(
+ρ
+)
+\lambda(\rho)
+
+the multiplier of the periodic orbit 
+O
+q
+​
+(
+c
+)
+O^{q}(c)
+ for 
+c
+=
+ψ
+⁡
+(
+ρ
+)
+c=\psi(\rho)
+.
+In other words,
+
+λ
+=
+ρ
+W
+⁡
+(
+t
+0
+)
+∘
+ρ
+−
+1
+\lambda=\rho_{W(t_{0})}\circ\rho^{-1}
+ whenever it is well defined.
+
+
+
+
+
+
+It follows from, for instance, Lemma 
+6.2
+ that 
+λ
+\lambda
+ is defined
+and holomorphic near
+
+ρ
+=
+ρ
+0
+\rho=\rho_{0}
+. Moreover, by 
+[
+9
+]
+,
+
+
+
+
+
+
+
+
+d
+​
+λ
+d
+​
+ρ
+​
+(
+ρ
+0
+)
+=
+−
+q
+2
+ρ
+0
+.
+\frac{d\lambda}{d\rho}(\rho_{0})=-\frac{q^{2}}{\rho_{0}}.
+
+
+
+
+
+
+This formula can be also derived directly from
+( 
+30
+) with help of ( 
+31
+) where 
+i
+=
+q
+,
+j
+=
+1
+i=q,j=1
+.
+
+
+
+
+
+
+As it follows directly from Lemma 
+6.3
+,
+for 
+n
+n
+, 
+q
+q
+ biger than 
+n
+0
+n_{0}
+, the function
+
+λ
+\lambda
+ is holomorphic in 
+B
+t
+0
+B_{t_{0}}
+. But it is not necessarily
+univalent there. On the other hand, to choose next internal argument,
+we need that the image by 
+λ
+\lambda
+ is not small.
+This is proved in the next statement.
+
+
+
+
+
+
+Lemma 6.4
+
+
+
+
+For every real 
+T
+∈
+(
+−
+1
+/
+2
+,
+1
+/
+2
+]
+T\in(-1/2,1/2]
+, the equation
+
+λ
+⁡
+(
+ρ
+)
+=
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+T
+)
+\lambda(\rho)=\exp(2\pi iT)
+
+has at most one solution 
+ρ
+\rho
+ in
+
+B
+t
+0
+B_{t_{0}}
+, and for such a solution the
+corresponding 
+c
+=
+ψ
+⁡
+(
+ρ
+)
+c=\psi(\rho)
+ lies
+on the boundary of the 
+n
+​
+q
+nq
+-hyperbolic component 
+W
+⁡
+(
+t
+0
+)
+W(t_{0})
+,
+which tangents 
+W
+W
+ at the point 
+c
+0
+=
+ψ
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+0
+)
+c_{0}=\psi(2\pi it_{0})
+.
+The following covering property
+holds:
+for every 
+r
+≤
+(
+9
+/
+10
+)
+q
+r\leq(9/10)^{q}
+, the image of the disk
+
+B
+⁡
+(
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+0
+)
+,
+r
+)
+B(\exp(2\pi it_{0}),r)
+ under the map 
+λ
+\lambda
+
+covers the disk 
+B
+⁡
+(
+1
+,
+q
+2
+​
+r
+/
+16
+)
+B(1,q^{2}r/16)
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Let 
+λ
+⁡
+(
+ρ
+1
+)
+=
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+T
+1
+)
+\lambda(\rho_{1})=\exp(2\pi iT_{1})
+ for some real 
+T
+1
+T_{1}
+.
+Lemma 
+6.3
+ tells us that
+
+ψ
+⁡
+(
+B
+t
+0
+)
+\psi(B_{t_{0}})
+ is disjoint with any 
+p
+′
+/
+q
+′
+p^{\prime}/q^{\prime}
+-limb of 
+W
+W
+
+other than 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+, where
+
+q
+′
+≤
+q
++
+1
+q^{\prime}\leq q+1
+.
+On the other hand, 
+f
+c
+1
+f_{c_{1}}
+ has 
+n
+​
+q
+nq
+-periodic orbit 
+O
+q
+​
+(
+c
+1
+)
+O^{q}(c_{1})
+
+with the multiplier 
+ρ
+1
+=
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+T
+1
+)
+\rho_{1}=\exp(2\pi iT_{1})
+.
+Therefore, 
+c
+1
+∈
+L
+⁡
+(
+W
+,
+t
+)
+c_{1}\in L(W,t)
+ and moreover lies in the boundary
+of an 
+n
+​
+q
+nq
+-hyperbolic component.
+This hyperbolic component belongs to some limb
+
+L
+⁡
+(
+W
+,
+t
+′
+)
+L(W,t^{\prime})
+, 
+t
+′
+=
+p
+′
+/
+q
+′
+t^{\prime}=p^{\prime}/q^{\prime}
+, and 
+q
+′
+≥
+q
++
+1
+q^{\prime}\geq q+1
+.
+If 
+t
+′
+≠
+t
+0
+t^{\prime}\not=t_{0}
+, then 
+L
+⁡
+(
+W
+,
+t
+′
+)
+L(W,t^{\prime})
+ contains a parameter
+
+c
+~
+\tilde{c}
+ on the boundary of this component, such that
+
+f
+c
+~
+f_{\tilde{c}}
+ has a 
+n
+​
+q
+nq
+-periodic orbit with the multiplier 
+1
+1
+.
+By Lemma 
+6.1
+, 
+q
+≥
+q
+′
+−
+1
+q\geq q^{\prime}-1
+, i.e. 
+q
+≥
+q
+′
+−
+1
+q\geq q^{\prime}-1
+, a contradiction
+with the previous inequality 
+q
+′
+≥
+q
++
+1
+q^{\prime}\geq q+1
+.
+Thus 
+c
+1
+c_{1}
+ is in the limb 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+.
+Hence, it lies in the boundary of some 
+n
+​
+q
+nq
+-hyperbolic
+component belonging this time to 
+L
+⁡
+(
+W
+,
+t
+0
+)
+L(W,t_{0})
+.
+On the other hand, the multiplier of the periodic orbit
+
+O
+q
+​
+(
+c
+)
+O^{q}(c)
+ is bigger on modulus than 1 off the closure
+of the component 
+W
+⁡
+(
+t
+0
+)
+W(t_{0})
+.
+Thus the hyperbolic component containing 
+c
+1
+c_{1}
+ in its boundary is just
+
+W
+⁡
+(
+t
+0
+)
+W(t_{0})
+.
+Since the corresponding multiplier is
+injective on the boundary, it means that 
+ρ
+1
+\rho_{1}
+ is the
+only solution of the equation 
+λ
+⁡
+(
+ρ
+)
+=
+exp
+⁡
+(
+2
+​
+π
+​
+i
+​
+T
+1
+)
+\lambda(\rho)=\exp(2\pi iT_{1})
+.
+
+
+
+
+
+
+To prove the covering property, given 
+r
+≤
+(
+9
+/
+10
+)
+q
+r\leq(9/10)^{q}
+,
+consider a function
+
+OPEN
+m
+⁡
+(
+w
+)
+=
+(
+q
+2
+​
+r
+)
+−
+1
+​
+(
+λ
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+0
+)
++
+r
+​
+w
+)
+−
+1
+)
+m(w)=(q^{2}r)^{-1}(\lambda(2\pi it_{0})+rw)-1)
+.
+It is holomorphic in the unit disk, 
+m
+⁡
+(
+0
+)
+=
+0
+m(0)=0
+,
+
+|
+m
+′
+​
+(
+0
+)
+|
+=
+1
+|m^{\prime}(0)|=1
+ and, by the proved part of the statement,
+
+m
+⁡
+(
+w
+)
+=
+0
+m(w)=0
+ if and only if 
+w
+=
+0
+w=0
+.
+Therefore, by a classical result (Caratheodory-Fekete, see e.g. 
+[
+8
+]
+),
+the disk 
+B
+⁡
+(
+0
+,
+1
+/
+16
+)
+B(0,1/16)
+ is covered by the image
+of the unit disk under the map 
+m
+m
+.
+This is equivalent to the covering property.
+
+
+□
+\square
+
+
+
+
+
+
+
+
+6.2 
+Non locally connected Julia sets
+
+
+
+
+Our aim is to prove Theorem 
+2
+ stated in the
+Introduction. We’ll do it in few steps. The main one consists in proving
+the following result.
+
+
+
+
+
+
+Theorem 6
+
+
+
+
+There exists 
+N
+N
+, such that,
+for every 
+n
+>
+N
+n>N
+ the following holds.
+Let 
+t
+0
+t_{0}
+, 
+t
+1
+t_{1}
+,…,
+t
+m
+t_{m}
+,… be any sequence
+of rational numbers 
+t
+m
+=
+p
+m
+/
+q
+m
+∈
+(
+−
+1
+/
+2
+,
+1
+/
+2
+)
+t_{m}=p_{m}/q_{m}\in(-1/2,1/2)
+ satisfying
+the following property:
+
+
+
+
+
+
+(a) if one denotes
+
+n
+0
+=
+n
+n_{0}=n
+, 
+n
+m
+=
+n
+​
+q
+0
+​
+q
+1
+​
+…
+​
+q
+m
+−
+1
+n_{m}=nq_{0}q_{1}...q_{m-1}
+ for 
+m
+>
+0
+m>0
+, then
+
+t
+m
+t_{m}
+ is 
+n
+m
+n_{m}
+-deep, 
+m
+=
+0
+,
+1
+,
+2
+,
+…
+m=0,1,2,...
+,
+see Definition 
+5.1
+.
+Moreover, 
+|
+t
+m
+|
+1
+/
+q
+m
+−
+1
+<
+9
+/
+10
+|t_{m}|^{1/q_{m-1}}<9/10
+, 
+m
+=
+1
+,
+2
+,
+…
+m=1,2,...
+;
+
+
+
+
+
+
+Then, for every
+
+n
+n
+-hyperbolic components 
+W
+W
+:
+
+
+
+
+
+
+(1) denote 
+W
+0
+=
+W
+W^{0}=W
+, 
+W
+m
+=
+W
+m
+−
+1
+​
+(
+t
+m
+−
+1
+)
+W^{m}=W^{m-1}(t_{m-1})
+, 
+m
+=
+1
+,
+2
+,
+…
+m=1,2,...
+
+(i.e. the hyperbolic component 
+W
+m
+W^{m}
+ touches the hyperbolic
+component 
+W
+m
+−
+1
+W^{m-1}
+ at a point with the internal argument
+
+t
+m
+−
+1
+t_{m-1}
+). Then (a) implies that
+the limbs 
+L
+⁡
+(
+W
+m
+−
+1
+,
+t
+m
+−
+1
+)
+L(W^{m-1},t_{m-1})
+ form a nested
+sequence of compact sets with the intersection a unique
+point 
+c
+∗
+c_{*}
+.
+
+
+
+
+
+
+If in addition to (a) we have also:
+
+
+
+
+
+
+(b)
+
+
+
+
+
+
+
+
+∑
+m
+=
+1
+∞
+|
+t
+m
+|
+1
+/
+q
+m
+−
+1
+<
+4
+−
+n
+/
+16
+,
+\sum_{m=1}^{\infty}|t_{m}|^{1/q_{m-1}}<4^{-n}/16,
+
+
+
+
+
+
+then:
+
+
+
+
+
+
+(2) the map 
+f
+c
+∗
+f_{c^{*}}
+ is infinitely renormalizable
+with non locally connected Julia set.
+
+
+
+
+
+
+
+
+We begin the proof with some notations.
+
+
+
+
+
+
+
+
+
+
+
+
+Δ
+=
+4
+−
+n
+/
+16
+,
+ϵ
+m
+=
+|
+t
+m
++
+1
+|
+1
+/
+q
+m
+,
+m
+=
+0
+,
+1
+,
+…
+,
+n
+0
+=
+n
+,
+n
+m
+=
+n
+q
+0
+…
+q
+m
+−
+1
+,
+m
+=
+1
+,
+2
+,
+…
+\Delta=4^{-n}/16,\ \ \ \epsilon_{m}=|t_{m+1}|^{1/q_{m}},m=0,1,...,\ \ \ n_{0}=n,\ n_{m}=nq_{0}...q_{m-1},m=1,2,...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ψ
+m
+(
+w
+)
+=
+ψ
+W
+m
+(
+exp
+(
+w
+)
+)
+,
+m
+=
+0
+,
+1
+,
+…
+\psi_{m}(w)=\psi_{W^{m}}(\exp(w)),\ m=0,1,...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+c
+m
+=
+ψ
+m
+(
+2
+π
+i
+t
+m
+)
+,
+m
+=
+0
+,
+1
+,
+…
+.
+c_{m}=\psi_{m}(2\pi it_{m}),m=0,1,....
+
+
+
+
+
+
+c
+m
+c_{m}
+ is the point in the boundary of 
+W
+m
+W^{m}
+ with
+the internal argument 
+t
+m
+t_{m}
+.
+
+
+
+
+
+
+Since 
+t
+m
+t_{m}
+ is 
+n
+m
+n_{m}
+-deep, the function 
+ψ
+m
+\psi_{m}
+
+extends in a univalent fashion to
+
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+m
+,
+d
+m
+)
+B(2\pi it_{m},d_{m})
+.
+Remind that 
+n
+m
+/
+q
+m
+4
+<
+d
+m
+<
+4
+​
+n
+m
+​
+log
+⁡
+2
+/
+q
+m
+n_{m}/q_{m}^{4}<d_{m}<4n_{m}\log 2/q_{m}
+ and
+
+
+
+
+
+
+
+
+B
+⁡
+(
+c
+m
+)
+=
+ψ
+m
+​
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+m
+,
+d
+m
+/
+2
+)
+)
+.
+B(c_{m})=\psi_{m}(B(2\pi it_{m},d_{m}/2)).
+
+
+
+
+
+
+By Theorem 
+5
+, each 
+B
+⁡
+(
+c
+m
+)
+B(c_{m})
+ is “roughly”
+a round disk around the point 
+c
+m
+c_{m}
+:
+
+
+
+
+
+
+
+
+B
+⁡
+(
+c
+m
+,
+r
+m
+/
+4
+)
+⊂
+B
+m
+⊂
+B
+⁡
+(
+c
+m
+,
+4
+​
+r
+m
+)
+B(c_{m},r_{m}/4)\subset B_{m}\subset B(c_{m},4r_{m})
+
+
+
+
+
+
+where 
+r
+m
+=
+|
+ψ
+m
+′
+​
+(
+2
+​
+π
+​
+i
+​
+t
+m
+)
+|
+​
+d
+m
+/
+2
+r_{m}=|\psi_{m}^{\prime}(2\pi it_{m})|d_{m}/2
+.
+
+
+
+
+
+
+
+
+
+
+
+
+B
+m
+=
+ψ
+m
+​
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+m
+,
+(
+9
+/
+10
+)
+q
+m
+)
+)
+,
+D
+m
+=
+ψ
+m
+​
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+m
+,
+|
+t
+m
++
+1
+|
+)
+)
+,
+D
+m
+′
+=
+ψ
+m
+​
+(
+B
+⁡
+(
+2
+​
+π
+​
+i
+​
+t
+m
+,
+100
+​
+|
+t
+m
++
+1
+|
+)
+)
+B_{m}=\psi_{m}(B(2\pi it_{m},(9/10)^{q_{m}})),\ \ D_{m}=\psi_{m}(B(2\pi it_{m},|t_{m+1}|)),\ \ D_{m}^{\prime}=\psi_{m}(B(2\pi it_{m},100|t_{m+1}|))
+
+
+
+
+
+
+
+
+
+
+Note that if 
+r
+/
+d
+m
+<
+1
+/
+2
+r/d_{m}<1/2
+, then
+
+ψ
+m
+​
+(
+B
+⁡
+(
+(
+2
+​
+π
+​
+i
+​
+t
+m
+,
+r
+)
+)
+CLOSE
+\psi_{m}(B((2\pi it_{m},r))
+ is “almost” a disk:
+
+
+
+
+
+
+
+
+B
+⁡
+(
+c
+m
+,
+4
+−
+1
+​
+r
+/
+r
+m
+)
+⊂
+ψ
+m
+​
+(
+B
+⁡
+(
+(
+2
+​
+π
+​
+i
+​
+t
+m
+,
+r
+)
+)
+⊂
+B
+⁡
+(
+c
+m
+,
+4
+​
+r
+/
+r
+m
+)
+CLOSE
+B(c_{m},4^{-1}r/r_{m})\subset\psi_{m}(B((2\pi it_{m},r))\subset B(c_{m},4r/r_{m})
+
+
+
+
+
+
+Note also that by the condition (a)
+all 
+q
+m
+q_{m}
+ are big provided 
+n
+n
+ is big.
+
+
+
+
+
+
+It implies 
+100
+​
+|
+t
+m
++
+1
+|
+/
+(
+9
+/
+10
+)
+q
+m
+100|t_{m+1}|/(9/10)^{q_{m}}
+
+and 
+(
+9
+/
+10
+)
+q
+m
+/
+d
+m
+(9/10)^{q_{m}}/d_{m}
+ are small
+(for 
+n
+n
+ big enough),
+
+B
+~
+m
+\tilde{B}_{m}
+, 
+D
+m
+D_{m}
+ and 
+D
+m
+′
+D_{m}^{\prime}
+ are “almost” disks
+(around 
+c
+m
+c_{m}
+), and for 
+m
+=
+0
+,
+1
+,
+…
+m=0,1,...
+,
+
+
+
+
+
+
+
+
+D
+m
+⊂
+D
+m
+′
+⊂
+B
+m
+⊂
+B
+⁡
+(
+c
+m
+)
+,
+D_{m}\subset D_{m}^{\prime}\subset B_{m}\subset B(c_{m}),
+
+
+
+
+
+
+and, moreover, the diameter of each previous set is much smaller
+than the diameter of the next one.
+
+
+
+
+
+
+Lemma 6.5
+
+
+
+
+There is 
+N
+N
+, such that, for each 
+n
+>
+N
+n>N
+ the following holds.
+
+
+
+
+
+
+(i) <math id="S6.Thmlem5.p2.m1" class="l

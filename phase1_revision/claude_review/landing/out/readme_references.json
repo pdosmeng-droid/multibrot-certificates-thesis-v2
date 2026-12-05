@@ -1,0 +1,4 @@
+{
+  "ok": true,
+  "body": "## 参考文献\n\n- [Levin 2002] G. Levin，*Fundamenta Mathematicae* **171** (2002)。\n- [Levin 2007] G. Levin，[arXiv:math/0702011](https://arxiv.org/abs/math/0702011) (2007)。\n- [Lau–Schleicher] E. Lau、D. Schleicher，[arXiv:math/9411238](https://arxiv.org/abs/math/9411238) (1994)。\n- [Douady–Hubbard，二次族的外坐标与射线] A. Douady、J. H. Hubbard，*Étude dynamique des polynômes complexes*, parties I–II，Publications Mathématiques d’Orsay 84-02、85-04 (1984–1985)。\n- [Douady–Hubbard，直化定理] A. Douady、J. H. Hubbard，*On the dynamics of polynomial-like mappings*，Ann. Sci. École Norm. Sup. (4) **18** (1985), 287–343。\n\n在正文使用经典结果处注明所用命题及其适用对象；文献给出的射线或直化结果与本文算例的具体标签核验分别引证。"
+}

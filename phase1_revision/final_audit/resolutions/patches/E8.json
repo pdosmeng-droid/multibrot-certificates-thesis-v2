@@ -1,0 +1,29 @@
+{
+  "id": "E8",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "| §6 | `phase1_revision/experiment_report.md` | 给出周期 3 至 6 的实验方案、标签、判据与记录字段，不含端到端实测数据。 |",
+      "replacement": "| §6 | `phase1_revision/experiment_report.md` | 给出周期 3 至 6 的实验方案、标签、判据与记录字段，不含端到端实测数据；另含 $q=3$ 全盘 Rouché 身份证书（纸面论证）、中心计数核对与外射线角标签推导。 |",
+      "note": "在 README.md 第三节随文文件索引的 experiment_report.md 行用途列补充 q=3 全盘 Rouché 身份证书（纸面论证）、中心计数核对与外射线角标签推导说明。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "（另含已证的 $q=3$ 全盘 Rouché 证书纸面论证、中心计数核对与射线角标签推导）",
+      "note": "原文片段在第五.2节 §5 行处截断，未提供 §6 行原文，无法截取逐字 anchor；需人工在 README.md 第五.2 节 Phase 1 表 §6 行对 experiment_report.md 的描述中补入此句。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "（另含已证的 $q=3$ 全盘 Rouché 证书纸面论证、中心计数核对与射线角标签推导）",
+      "note": "原文片段未包含 README.md 第六节第 4 条，无法截取逐字 anchor；需人工在第六节第 4 条对 experiment_report.md 的描述中补入此句。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "also contains the proved paper-based $q=3$ full-disk Rouché identity certificate, center counts, and external-ray angle label derivations.",
+      "note": "当前未提供 README.en.md 的文件片段，无法截取逐字 anchor；需人工在 README.en.md 对应三处（Section III 表格 experiment_report.md 行、Section V.2 §6 行、Section VI 第 4 条）补入对应英文表述，并在全部修改后重新渲染 README.zh.pdf 与 README.en.pdf。"
+    }
+  ]
+}

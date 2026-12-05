@@ -1,0 +1,8 @@
+```improve
+{
+  "id": "imp_8_f3",
+  "stance": "IMPROVE",
+  "reason": "本轮未运行 Lean，前轮七文件的记录也不包含 `finiteGapGuard`，因此不能报告该声明编译通过或给出其公理依赖清单。采用意见的第二种处理：正文保留数学证明，Lean 源码移至附录并标为草案。“未编译”不等于“编译失败”。",
+  "improved_text": "【§7 正文 `original_first`：用下句替换从“以下是该判据的独立 Lean 源码”至 `end MultibrotGeminiPorosity` 的整段】\n上述充要条件已由逐项下界及达到该下界的修正给出纸面证明。其 Lean 草案见附录《有限间隙判据的 Lean 草案》，不计入本节已核验的形式化结果。\n\n【同字段：用下句替换从“上段 Lean 只处理有限实数修正”至“不能直接套用于无穷泰勒尾项”的文字；保留分号后的两种接入方式】\n正文所证的间隙判据只涉及有限个实数修正，不含全纯性、极限或本文端点的实例，不能直接套用于无穷泰勒尾项\n\n【附录：有限间隙判据的 Lean 草案】\n状态：未落盘，未编译。下列草案以 `Finset ℕ` 表示有限指标集。末行是针对该声明的公理审计命令，不是审计结果；本轮没有编译记录，也没有 `#print axioms` 的实际输出。\n\n```lean\nimport Mathlib\n\nnamespace MultibrotGeminiPorosity\nopen scoped BigOperators\n\ntheorem finiteGapGuard (s : Finset ℕ) (w : ℕ → ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ w i) (g : ℝ) :\n    (∀ d : ℕ → ℝ, (∀ i ∈ s, |d i| ≤ w i) →\n      0 < g + ∑ i ∈ s, d i) ↔ (∑ i ∈ s, w i) < g := by\n  constructor\n  · intro h\n    have hp := h (fun i => -(w i)) (by\n      intro i hi\n      simp [abs_of_nonneg (hw i hi)])\n    rw [Finset.sum_neg_distrib] at hp\n    linarith\n  · intro hg d hd\n    have hs : (∑ i ∈ s, -(w i)) ≤ ∑ i ∈ s, d i :=\n      Finset.sum_le_sum fun i hi => (abs_le.mp (hd i hi)).1\n    rw [Finset.sum_neg_distrib] at hs\n    linarith\n\nend MultibrotGeminiPorosity\n\n#print axioms MultibrotGeminiPorosity.finiteGapGuard\n```\n\n【`boundary` 末句】附录草案 `FiniteGapGuard.lean` 未落盘、未编译，不在前轮七文件的编译记录内；该声明的公理依赖尚未核验。原文件未修改。\n\n【`artifacts` 条目】`FiniteGapGuard.lean`（附录草案的拟用文件名，非已生成或已编译的文件）。\n\n【`next_steps` 第一项】取得发布 commit、工具链和依赖锁，在隔离副本复跑七文件。另将附录代码连同末行审计命令保存为 `FiniteGapGuard.lean`，在项目环境运行 `lake env lean FiniteGapGuard.lean`，记录工具链版本、退出状态和原始输出。只有编译成功、取得该声明的有效 `#print axioms` 输出且其依赖符合许可集时，才将它列入已核验声明；缺失输出不作空清单处理。"
+}
+```

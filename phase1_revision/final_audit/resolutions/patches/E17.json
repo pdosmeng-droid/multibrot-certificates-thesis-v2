@@ -1,0 +1,17 @@
+{
+  "id": "E17",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "无法在当前片段中安全完成：(1) [Levin 2002]、[Levin 2007]、[Lau–Schleicher] 的标题与页码须从 phase0_revision/sources/ 本地 PDF 提取，当前上下文未提供这些 PDF，按修订原则不得凭记忆填补；(2) 需将「## 参考文献」移至文末「## 六、关键诚实边界与未运行项声明」之后并对照第六节第 6 条边界声明，但当前 README.md 片段在第五节处截断，未包含第六节及文末，无法提供插入位置的逐字 anchor（若仅删除文首参考文献会导致内容丢失）。请人工或由脚本读取 phase0_revision/sources/ PDF 补全书目与经典文献条目（ALS、PLY、Leau–Fatou、Milnor、Basu–Pollack–Roy）后，将参考文献整节移至文末并重新渲染 README.zh.pdf。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "无法在当前片段中安全完成：(1) [Levin 2002]、[Levin 2007]、[Lau–Schleicher] 的标题与页码须从 phase0_revision/sources/ 本地 PDF 提取，当前上下文未提供这些 PDF，按修订原则不得凭记忆填补；(2) 需将「## References」移至文末「## VI.」之后并对照 Section VI 第 6 条边界声明，但当前 README.en.md 片段在「## III. Index of Accompanying Files」处截断，未包含 Section VI 及文末，无法提供插入位置的逐字 anchor（若仅删除文首参考文献会导致内容丢失）。请人工或由脚本读取 phase0_revision/sources/ PDF 补全书目与经典文献条目（ALS、PLY、Leau–Fatou、Milnor、Basu–Pollack–Roy）后，将 References 整节移至文末并重新渲染 README.en.pdf。"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "D6",
+  "ops": [
+    {
+      "file": "multibrot_r1_h2_limb_tube.lean",
+      "anchor": "  first | exact measure_limsup_atTop_eq_zero hs | exact?",
+      "replacement": "  exact measure_limsup_atTop_eq_zero hs",
+      "note": "删除 unreachable/unused 的 exact? 兜底分支，仅保留生效的 exact measure_limsup_atTop_eq_zero hs。"
+    },
+    {
+      "file": "tower_weight.lean",
+      "anchor": "  first | exact ENNReal.tsum_le_tsum (fun n => B n v r) | gcongr with n <;> exact B n v r",
+      "replacement": "  exact ENNReal.tsum_le_tsum (fun n => B n v r)",
+      "note": "移除 first 兜底分支，仅保留在锁定环境下生效的 exact ENNReal.tsum_le_tsum (fun n => B n v r)。"
+    },
+    {
+      "file": "multibrot_r1_neutral_window.lean",
+      "anchor": "#print axioms MultibrotR1Neutral.rootWindow\n\n#print axioms MultibrotR1Neutral.rootWindow",
+      "replacement": "#print axioms MultibrotR1Neutral.rootWindow",
+      "note": "删除重复的 #print axioms MultibrotR1Neutral.rootWindow 行，仅保留单次公理审计输出。"
+    },
+    {
+      "file": "multibrot_gemini_porosity.lean",
+      "anchor": "Independent scratch (not OMA.solution).",
+      "replacement": "Workstream A 独立局部引理（仅作方法归档，非 OMA 主问题完整证明）。",
+      "note": "清理内部流程残留注释，替换为规范的对外说明。"
+    },
+    {
+      "file": "area_decrease_scratch.lean",
+      "anchor": "",
+      "replacement": "",
+      "note": "文件重命名为 area_decrease_lemma.lean（或移入 archive/workstream_a/）、同步更新 README.md / README.en.md（未提供片段）及重编译渲染 PDF 与 Lean 4.33.1 环境复现校验无法通过单文件文本替换完成，需人工处理。"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "area_decrease_scratch.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 156.3,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [
+      "_fa_area_decrease_scratch.lean:20:17: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "_fa_area_decrease_scratch.lean:20:17: warning: Unused tactic linter: `exact ih` does nothing"
+    ],
+    "output_chars": 333
+  },
+  "center_chain.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 168.9,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [],
+    "output_chars": 0
+  },
+  "center_jet.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 20.3,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [],
+    "output_chars": 0
+  },
+  "escape_layers.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 6.1,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [],
+    "output_chars": 0
+  },
+  "failure_area_product.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 7.4,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [],
+    "output_chars": 0
+  },
+  "multibrot_gemini_porosity.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 6.2,
+    "axiom_lines": [
+      "'MultibrotGeminiPorosity.null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MultibrotGeminiPorosity.frontier_null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MultibrotGeminiPorosity.null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MultibrotGeminiPorosity.frontier_null_of_porous' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "axioms_clean": true,
+    "diagnostics": [],
+    "output_chars": 418
+  },
+  "multibrot_r1_h1.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 5.9,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [
+      "_fa_multibrot_r1_h1.lean:18:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead",
+      "_fa_multibrot_r1_h1.lean:22:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "_fa_multibrot_r1_h1.lean:26:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead"
+    ],
+    "output_chars": 409
+  },
+  "multibrot_r1_h2_limb_tube.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 5.4,
+    "axiom_lines": [
+      "'MultibrotR1H2LimbTube.groupedLimsup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MultibrotR1H2LimbTube.groupedLimsup' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "axioms_clean": true,
+    "diagnostics": [
+      "_fa_multibrot_r1_h2_limb_tube.lean:30:50: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "_fa_multibrot_r1_h2_limb_tube.lean:30:50: warning: Unused tactic linter: `exact?` does nothing"
+    ],
+    "output_chars": 533
+  },
+  "multibrot_r1_h2_reduction.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 5.6,
+    "axiom_lines": [
+      "'MultibrotR1H2.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MultibrotR1H2.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "axioms_clean": true,
+    "diagnostics": [],
+    "output_chars": 160
+  },
+  "multibrot_r1_neutral_window.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 5.9,
+    "axiom_lines": [
+      "'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MultibrotR1Neutral.rootWindow' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "axioms_clean": true,
+    "diagnostics": [],
+    "output_chars": 273
+  },
+  "orbit_tube.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 14.7,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [],
+    "output_chars": 0
+  },
+  "return_box.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 58.4,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [
+      "_fa_return_box.lean:6:5: warning: Variable name `hA` is not explicitly referenced.",
+      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+      "_fa_return_box.lean:37:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "_fa_return_box.lean:37:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+    ],
+    "output_chars": 681
+  },
+  "short_return_cover.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 48.6,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [
+      "_fa_short_return_cover.lean:44:10: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "_fa_short_return_cover.lean:46:52: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "_fa_short_return_cover.lean:46:61: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "_fa_short_return_cover.lean:46:67: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "_fa_short_return_cover.lean:49:12: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`"
+    ],
+    "output_chars": 2748
+  },
+  "tower_weight.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 259.3,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [
+      "_fa_tower_weight.lean:55:58: warning: this tactic is never executed",
+      "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+      "_fa_tower_weight.lean:55:58: warning: Unused tactic linter: `gcongr with n <;> exact B n v r` does nothing"
+    ],
+    "output_chars": 338
+  },
+  "weight_check.lean": {
+    "exit_code": 0,
+    "elapsed_sec": 89.7,
+    "axiom_lines": [],
+    "axioms_clean": false,
+    "diagnostics": [],
+    "output_chars": 0
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "A1",
+  "ops": [
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "\\omega_k",
+      "note": "本题未提供可用文件路径或当前文件原文。以下各项均留空 file 与 anchor，供 runner 跳过并提示人工定位。§4 weighted_estimate 中仅替换加权因子定义左端及各调用处的符号，保留定义式右端。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "",
+      "note": "§4 weighted_estimate 中删除未定义的「轨道因子 T_m」称谓，删除范围须据原句确定。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "对每个整数 \\(q\\ge1\\)，均有无条件上界 \\(C_q^\\ast\\le 4^{q+1}\\)，证明见本节 `smaller_exponent`。",
+      "note": "§4 weighted_estimate 中整句替换原有无条件上界的说明。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "由逃逸半径函数 \\(R\\) 的定义，\\(g_t(R(t))=R(t)\\)。",
+      "note": "§4 smaller_exponent 中整句替换引入不动点 β_t 的句子。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "R(t)",
+      "note": "§4 smaller_exponent 后文逐处替换指代该不动点的 β_t。父端点沿用原有记号。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "令 \\(c_{\\rm mid}=(\\alpha+\\gamma)/2\\)",
+      "note": "§4 lower_bound 的两根中点定义。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "令 \\(c_{\\rm mid}=(\\alpha+\\gamma)/2\\)",
+      "note": "§4 low_period_check 的两根中点定义。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "c_{\\rm mid}",
+      "note": "§4 lower_bound 和 low_period_check 中，在多项式取值和距离估计里逐处替换指代两根中点的 m。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "d",
+      "note": "§4 中逐处替换表示一般精确周期的 m，连同相应整除条件、求和指标和幂次同步改名。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "p",
+      "note": "§4 中逐处替换表示指定父中心精确周期的 m，连同引用该周期的公式同步改名。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "m_{\\rm mult}",
+      "note": "§4 中逐处替换表示根的重数的 m，连同使用该重数的幂次同步改名。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "R_{\\rm red}",
+      "note": "§4 local_bounds 中替换约化端点方程左端的函数名及其调用。保留定义式右端，方程写作 R_{\\rm red}(c)=0。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "a_{\\rm lead}",
+      "note": "§4 局部展开中替换首项系数 A 的定义及调用。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "K_{\\rm lb}",
+      "note": "§4 的 r_q 下界中替换常数 A 的定义及调用。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "定理 A",
+      "note": "§5 中用于需要统一写法的定理引用。递推量保留完整下标 A_n。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "在候选闭盘 \\(I=\\overline D(z_I,r_I)\\) 上，写 \\(F_q(z_I+\\xi)=\\sum_{m=0}^{N_q}a_m\\xi^m\\)。本段的 \\(C_m\\) 均为此次展开的系数上界，满足 \\(C_m\\ge |a_m|\\)。取 \\(\\ell_1\\le |a_1|\\)，令 \\(\\kappa_{\\rm iso}=\\ell_1-\\sum_{m=2}^{N_q}mC_m r_I^{m-1}\\)。若 \\(\\kappa_{\\rm iso}>0\\)，则对任意 \\(|\\xi|,|\\zeta|\\le r_I\\)，由 \\(|\\xi^m-\\zeta^m|\\le m r_I^{m-1}|\\xi-\\zeta|\\) 得 \\(|F_q(z_I+\\xi)-F_q(z_I+\\zeta)|\\ge\\kappa_{\\rm iso}|\\xi-\\zeta|\\)，故 \\(I\\) 至多含有一个 \\(F_q\\) 的根。",
+      "note": "§5 uniqueness 中整体替换 Taylor 系数约定及唯一性判据，依此前修正文本保留段内系数上界 C_m。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "§4 的 \\(C_q\\)",
+      "note": "§5 叙述中用于跨节引用周期估计常数 C_q 的位置。"
+    },
+    {
+      "file": "",
+      "anchor": "",
+      "replacement": "§4 的 \\(C_q^\\ast\\)",
+      "note": "§5 叙述中用于跨节引用周期估计常数 C_q^\\ast 的位置。"
+    }
+  ]
+}

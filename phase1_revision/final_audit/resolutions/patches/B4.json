@@ -1,0 +1,53 @@
+{
+  "id": "B4",
+  "ops": [
+    {
+      "file": "phase1_revision/formalization_matrix.md",
+      "anchor": "要认定某项前提已履行，还须核对该声明在论文对象和参数上的具体实例化。现有证据既不足以认证这条完整应用路径，也不足以排除其存在。",
+      "replacement": "要认定某项前提已履行，还须核对该声明在论文对象和参数上的具体实例化。现有证据既不足以认证这条完整应用路径，也不足以排除其存在。受审声明索引、逐声明签名与公理原始输出及编译环境锁归档见 `phase0_revision/lean_declaration_index.md`、`phase0_revision/lean_signature_and_axioms.txt` 与 `phase0_revision/lean_environment_lock.md`（上述归档仅提供可复现的工具链与签名依据，不改变“前提尚未针对论文对象完成实例化”的数学边界）。",
+      "note": "在 coverage_audit 末尾补充 Lean 声明索引、签名/公理原始输出及环境锁归档文件链接，同时保留前提尚未针对论文对象完成实例化的数学边界声明。"
+    },
+    {
+      "file": "phase1_revision/formalization_matrix.md",
+      "anchor": "本轮未调用 Lean；所给材料也不足以将该次运行绑定到指定发布 commit 及其依赖锁，故不报告发布版本已获独立复现。",
+      "replacement": "本轮未调用 Lean；对应的提交哈希、`lean-toolchain` 与 `lake-manifest.json` 快照归档见 `phase0_revision/lean_environment_lock.md`，受审声明索引与逐文件编译/签名/公理原始输出见 `phase0_revision/lean_declaration_index.md` 与 `phase0_revision/lean_signature_and_axioms.txt`。",
+      "note": "在 blockers 中链接环境锁、声明索引与签名/公理原始输出归档文件。"
+    },
+    {
+      "file": "phase1_revision/formalization_matrix.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "formalization_matrix 表第 2–6 行的“所属文件及命名空间待核实”需根据仓库中实际 .lean 文件的检索与 `lake env lean --stdin` 实测输出替换为确切文件路径、命名空间与全名；当前上下文未提供 .lean 源文件与实测输出，留空交人工或后续步骤处理。"
+    },
+    {
+      "file": "phase0_revision/lean_declaration_index.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "需新建文件：列出全部受审 .lean 文件及 §7 六个目标声明的完整限定名、文件路径、命名空间与定义行号。当前上下文未提供源码与文件列表，无法自动生成，留空交人工处理。"
+    },
+    {
+      "file": "phase0_revision/lean_environment_lock.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "需新建文件：记录编译与公理审计绑定的 git commit 哈希以及 lean-toolchain 与 lake-manifest.json 完整内容。当前上下文未提供仓库环境文件，留空交人工处理。"
+    },
+    {
+      "file": "phase0_revision/lean_signature_and_axioms.txt",
+      "anchor": "",
+      "replacement": "",
+      "note": "需新建文件：保存 7 份文件的逐文件编译日志及全部受审声明的 #check @、#print、#print axioms 原始输出。当前上下文无法执行 Lean，留空交人工处理。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "当前上下文未提供 README.md 原文片段及可用文件路径，无法给出逐字 anchor；需在“随文文件索引”及“工作线 B 归档”中补充上述三份归档文件链接并重渲染 README.zh.pdf。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "当前上下文未提供 README.en.md 原文片段及可用文件路径，无法给出逐字 anchor；需在“Index of Accompanying Files”及对应归档栏补充上述三份归档文件链接并重渲染 README.en.pdf。"
+    }
+  ]
+}

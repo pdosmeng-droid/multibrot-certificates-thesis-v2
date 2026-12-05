@@ -1,0 +1,35 @@
+{
+  "id": "E16",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "方向评估 + 6 轮攻坚 + 复盘；6 个局部引理经 Lean 4.33.1 + Mathlib 编译通过",
+      "replacement": "方向评估（第 1 轮）+ 第 2–6 轮攻坚 + 复盘；6 份 `.lean` 文件（含若干具名局部引理）经 Lean 4.33.1 + Mathlib 编译通过",
+      "note": "统一工作线 A 轮次表述，避免方向评估与 6 轮重复计数，并将 6 个局部引理改称为 6 份 .lean 文件"
+    },
+    {
+      "file": "README.md",
+      "anchor": "| 方向评估 | `gpt_direction_assessment.md` |",
+      "replacement": "| 方向评估（第 1 轮） | `gpt_direction_assessment.md` |",
+      "note": "在四.2 表中注明方向评估即第 1 轮，消除与五轮复盘的计数歧义"
+    },
+    {
+      "file": "README.md",
+      "anchor": "### 3. 已编译验证的 6 个 Lean 局部引理（Lean 4.33.1 + Mathlib）",
+      "replacement": "### 3. 已编译验证的 6 份 `.lean` 文件（含若干具名局部引理，Lean 4.33.1 + Mathlib）",
+      "note": "将四.3 标题中的 6 个 Lean 局部引理改称为 6 份 .lean 文件（含若干具名局部引理）"
+    },
+    {
+      "file": "README.md",
+      "anchor": "Phase 0 核心结论交叉复核 **8/8 同意**；完成逆向唯一性核实与 4 份文献对照。",
+      "replacement": "Phase 0 核心结论交叉复核 **8/8 同意**；完成逆向唯一性核实，以及 1 份总对照报告（`phase0_revision/literature_novelty_review.md`）与 3 份 Gemini 分文献对照（`gemini_lit_ls` / `gemini_lit_lev07` / `gemini_lit_lev02`）。",
+      "note": "修正五.1 文献对照数量表述，使数字与所列文件严格一致"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "五.3 节原文未包含在当前截取片段中，无法提供可靠 anchor，需人工在「7/7 复核闭环完成」处补充 7 项具体计数对象名称并与 Gemini 终审 task5–task8 区分；另 README.en.md 对应修订及 README.zh.pdf / README.en.pdf 重渲染需同步人工处理。"
+    }
+  ]
+}

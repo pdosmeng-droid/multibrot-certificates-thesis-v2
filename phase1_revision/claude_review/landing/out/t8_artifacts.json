@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "field": "artifacts",
+  "task": 8,
+  "patches": [
+    "imp_8_f3",
+    "ft_s1",
+    "ft_m3"
+  ],
+  "text": "artifacts：见 README『随文文件索引』中本节对应条目。"
+}

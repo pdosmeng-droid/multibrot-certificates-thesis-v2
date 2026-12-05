@@ -1,0 +1,17 @@
+{
+  "id": "B6",
+  "ops": [
+    {
+      "file": "phase1_revision/claude_review/landing/out/",
+      "anchor": "",
+      "replacement": "",
+      "note": "原文片段与可用文件路径未提供，无法给出可靠逐字 anchor，请人工定位 §7 phase1_result8 对应的 JSON/产物文件：1）将 next_steps 整体由单引号 Python 列表格式改写为标准双引号 JSON 字符串数组；2）将第 3 条中的端点记号 a、b 及 b − a 统一替换为 u、v 及 v − u。"
+    },
+    {
+      "file": "phase1_revision/formalization_matrix.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "原文片段未提供，无法给出可靠逐字 anchor，请人工定位 formalization_matrix.md 中 §7 phase1_result8 的 next_steps 相关字段/文本，同步将列表格式改为双引号 JSON 数组并将 a、b 及 b − a 替换为 u、v 及 v − u。"
+    }
+  ]
+}

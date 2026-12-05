@@ -1,0 +1,23 @@
+{
+  "id": "E1",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "现已切换至新通道 `https://api.blanka.cc`（配置见 `phase1_revision/gemini_env.config`）。",
+      "replacement": "现已切换至新通道 `https://api.blanka.cc`（配置模板见 `phase1_revision/gemini_env.config.example`，仅含占位符，真实配置已通过 `.gitignore` 排除）。",
+      "note": "更新 README.md 二.3 配置路径说明为占位符模板 gemini_env.config.example，并注明真实配置已通过 .gitignore 排除。执行前需确认已将 phase1_revision/gemini_env.config 脱敏重命名并在 .gitignore 中排除原路径。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "`phase1_revision/gemini_env.config` 中曾提交的 API key 已于 [YYYY-MM-DD] 在服务方完成吊销与轮换，并已从工作树脱敏、经 git 历史清理后强制推送；仓库内仅保留占位符模板 `gemini_env.config.example`，真实配置已在 `.gitignore` 中排除。由于历史曾公开，请已有克隆或协作者在历史改写后重新克隆仓库。",
+      "note": "所提供的 README.md 片段在五.2 处截断，未包含五.3「并入与安全处置」原文，无法截取逐字 anchor，故留空交由人工并入；且 [YYYY-MM-DD] 须在服务方（api.blanka.cc）实际完成密钥吊销与轮换后如实填写，并同步启用 Secret scanning / gitleaks 及重渲染 README.zh.pdf。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "Section II.3: Switched to the new endpoint `https://api.blanka.cc` (see `phase1_revision/gemini_env.config.example` for the placeholder-only template; actual config files are excluded via `.gitignore`).\n\nSection V.3: The previously committed API key in `phase1_revision/gemini_env.config` was revoked and rotated at the provider on [YYYY-MM-DD], sanitized from the working tree, and purged from git history via force-push. Only the placeholder-only template `gemini_env.config.example` is tracked, with the actual config excluded in `.gitignore`. Existing clones and collaborators should re-clone the repository following the history rewrite.",
+      "note": "当前输入未提供 README.en.md 文件片段且该文件不在本次可用文件列表中，无法截取逐字 anchor，故留空交由人工同步更新 Section II.3 与 Section V.3（需先完成实际吊销并填写日期，并重新渲染 README.en.pdf）。"
+    }
+  ]
+}

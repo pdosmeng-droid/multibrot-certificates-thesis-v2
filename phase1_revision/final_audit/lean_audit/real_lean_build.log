@@ -1,0 +1,83 @@
+# 真实编译审计（final audit）
+# Lean 4.33.1 + Mathlib (locked, lake-manifest.json)
+# date: 2026-12-05T11:13:59Z
+
+===== area_decrease_scratch.lean =====
+path: area_decrease_scratch.lean | exit_code=0 | elapsed=156.3s
+  _fa_area_decrease_scratch.lean:20:17: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  _fa_area_decrease_scratch.lean:20:17: warning: Unused tactic linter: `exact ih` does nothing
+
+===== center_chain.lean =====
+path: center_chain.lean | exit_code=0 | elapsed=168.9s
+  (no warnings/errors)
+
+===== center_jet.lean =====
+path: center_jet.lean | exit_code=0 | elapsed=20.3s
+  (no warnings/errors)
+
+===== escape_layers.lean =====
+path: escape_layers.lean | exit_code=0 | elapsed=6.1s
+  (no warnings/errors)
+
+===== failure_area_product.lean =====
+path: failure_area_product.lean | exit_code=0 | elapsed=7.4s
+  (no warnings/errors)
+
+===== multibrot_gemini_porosity.lean =====
+path: multibrot_gemini_porosity.lean | exit_code=0 | elapsed=6.2s
+  (no warnings/errors)
+
+===== multibrot_r1_h1.lean =====
+path: multibrot_r1_h1.lean | exit_code=0 | elapsed=5.9s
+  _fa_multibrot_r1_h1.lean:18:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+  _fa_multibrot_r1_h1.lean:22:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+  _fa_multibrot_r1_h1.lean:26:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+===== multibrot_r1_h2_limb_tube.lean =====
+path: multibrot_r1_h2_limb_tube.lean | exit_code=0 | elapsed=5.4s
+  _fa_multibrot_r1_h2_limb_tube.lean:30:50: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  _fa_multibrot_r1_h2_limb_tube.lean:30:50: warning: Unused tactic linter: `exact?` does nothing
+
+===== multibrot_r1_h2_reduction.lean =====
+path: multibrot_r1_h2_reduction.lean | exit_code=0 | elapsed=5.6s
+  (no warnings/errors)
+
+===== multibrot_r1_neutral_window.lean =====
+path: multibrot_r1_neutral_window.lean | exit_code=0 | elapsed=5.9s
+  (no warnings/errors)
+
+===== orbit_tube.lean =====
+path: orbit_tube.lean | exit_code=0 | elapsed=14.7s
+  (no warnings/errors)
+
+===== return_box.lean =====
+path: return_box.lean | exit_code=0 | elapsed=58.4s
+  _fa_return_box.lean:6:5: warning: Variable name `hA` is not explicitly referenced.
+  Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  _fa_return_box.lean:37:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+  _fa_return_box.lean:37:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+===== short_return_cover.lean =====
+path: short_return_cover.lean | exit_code=0 | elapsed=48.6s
+  _fa_short_return_cover.lean:44:10: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  _fa_short_return_cover.lean:46:52: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  _fa_short_return_cover.lean:46:61: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  _fa_short_return_cover.lean:46:67: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  _fa_short_return_cover.lean:49:12: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+
+===== tower_weight.lean =====
+path: tower_weight.lean | exit_code=0 | elapsed=259.3s
+  _fa_tower_weight.lean:55:58: warning: this tactic is never executed
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  _fa_tower_weight.lean:55:58: warning: Unused tactic linter: `gcongr with n <;> exact B n v r` does nothing
+
+===== weight_check.lean =====
+path: weight_check.lean | exit_code=0 | elapsed=89.7s
+  (no warnings/errors)

@@ -1,0 +1,17 @@
+{
+  "id": "D5",
+  "ops": [
+    {
+      "file": "phase0_revision/axiom_audit.txt",
+      "anchor": "结论：全部实际声明公理干净；此前遗漏系 runner 用 stdin 管道导致 #print 未执行，非文件本身问题。",
+      "replacement": "recheck_cmd: lean SatelliteFiberGate.lean && lean m12_endpoint_cert.lean\nexit_code: 0\nsource_state: 补审计系在临时追加 #print axioms 后执行；审计完成后已从源文件移除临时 #print 行，仓库中 SatelliteFiberGate.lean 与 m12_endpoint_cert.lean 保持纯净源码（如实际已保留则改写为：已保留于文件末尾）。\n结论：全部实际声明公理干净；此前遗漏系 runner 用 stdin 管道导致 #print 未执行，非文件本身问题。",
+      "note": "在 phase0_revision/axiom_audit.txt 补审计结论前补充重新编译命令、exit_code=0 与源文件状态说明；请人工核对仓库中源码末尾是否实际保留了 #print 行。"
+    },
+    {
+      "file": "phase0_revision/lean_build.log",
+      "anchor": "",
+      "replacement": "",
+      "note": "需人工处理：仓库根目录新增 lean-toolchain（leanprover/lean4:v4.33.1）、lake-manifest.json 及更新 README.md 不在当前可用文件列表中；且当时所链接 Mathlib 的精确 commit hash 需在编译环境的 lean_path 目录执行 git rev-parse HEAD 获取后再写入 phase0_revision/lean_build.log 头部，无法凭空生成。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "E4",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "**定理 A。** 给定精确周期为 $p$ 的父中心 $a$、本原 $k$ 次单位根 $\\zeta$ 和精确周期为 $q=pk$ 的候选中心 $r$，以有限阶泰勒截断的距离判据判定 $r$ 的卫星身份，无需路径追踪。",
+      "replacement": "**定理 A（指定内角的卫星身份判据）。** 设 $a$ 是精确周期为 $p$ 的父中心，$\\theta=j/k$ 是既约有向内角，$k>1$，并令 $\\zeta_\\theta=\\exp(2\\pi i\\theta)$。待检验的直接卫星关系要求候选中心 $\\alpha$ 的精确周期为 $q=pk$。记 $\\lambda_p$ 为父分量上吸引 $p$ 周期的乘子。指定的父端点 $\\beta_{\\rm par}(a,\\theta)$ 由该分量的乘子内射线选定，并满足 $\\lambda_p(\\beta_{\\rm par}(a,\\theta))=\\zeta_\\theta$。角度选择发生在这一步。应用主判据时，截断阶须满足定理 A 原陈述的阶数条件，截断余项须在所用求值域上有已证上界，且须满足原陈述的分离假设。将余项及舍入误差计入距离区间后，若整个区间落入原距离判据的判定范围，即可直接作出相应判决，无需路径追踪。区间跨越判定边界时，本次检验未决。[定理 A 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md)",
+      "note": "替换「主要结果一览」中的定理 A 摘要，明确指定内角选取父端点的步骤、截断判据的适用条件及未决情形。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "| 定理 A（卫星身份判据） | [定理 A 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) | 条件性（定理A：端点变体待核） | [phase0_revision/proof_audit.md](phase0_revision/proof_audit.md)：定理 A 终审结论 MINOR_GAP |",
+      "replacement": "| 定理 A 主陈述（指定内角的截断距离判据） | [定理 A 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) | 已证（在原假设下，限 Phase 0 审计中 `MINOR_GAP` 所涉端点变体以外的部分） | [Phase 0 证明审计](phase0_revision/proof_audit.md) |\n| 定理 A 的端点变体 | [定理 A 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) | 证明缺口未补 | [Phase 0 证明审计，`MINOR_GAP`](phase0_revision/proof_audit.md) |",
+      "note": "将结果表第 1 行拆为两行，分别标明主陈述的已证范围和端点变体的证明缺口。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "2. **指定内角与端点比较。** 保留父分量及指定值 $\\zeta_\\theta$ 时，无路径比较仍使用有向内角 $j/k$。若消去乘子后仅保留「乘子满足第 $k$ 个分圆多项式」这一条件，则该条件只指定乘子的阶 $k$。当有多个本原 $k$ 次单位根时，要恢复指定的 $j/k$，还须将所得端点绑定到父分量上乘子为 $\\zeta_\\theta$ 的分支。若两个候选标签给出同一端点，单凭端点距离无法区分它们。§3.2 的端点比较以其原有的分离二择一已经成立为前提。令 $[L_{\\rm end},U_{\\rm end}]$ 为该节比较量的认证区间，其中父、子端点分别为 $\\beta_{\\rm par}(a,\\theta)$ 与 $\\beta_{\\rm ch}$。在此前提下，$U_{\\rm end}\\le 6d_{\\rm sep}$ 证两端点相同，$L_{\\rm end}\\ge 2d_{\\rm sep}$ 证两端点相异。两项均未通过时保留未决。把主陈述推广到审计所列端点变体的证明缺口仍待补足。[Phase 0 证明审计](phase0_revision/proof_audit.md)",
+      "note": "README.md 的当前片段在第五节中途截断，第六节第 2 条须人工定位后替换。README.en.md 未列入可用文件路径，也未提供原文片段；英文定理 A 摘要、结果表第 1 行及第六节第 2 条均须按给定的英文修正文本人工处理。"
+    }
+  ]
+}

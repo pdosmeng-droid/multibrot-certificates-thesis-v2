@@ -1,0 +1,27 @@
+# 密钥与本地凭证（永不入库）
+*.env
+.env
+*secrets*
+*credential*
+*token*
+*_key.*
+*_key
+.api_key
+# 中转站/API 真实配置（仅 *example / *template 占位符可入库）
+gemini_env.config
+gpt_env.config
+claude_env.config
+*_env.config
+!*_env.config.example
+!*_env.config.template
+# 常见密钥字面量文件
+id_rsa*
+*.pem
+# Python 缓存与本地虚拟环境
+__pycache__/
+*.pyc
+.venv/
+venv/
+# 编辑器与系统
+.DS_Store
+*.swp

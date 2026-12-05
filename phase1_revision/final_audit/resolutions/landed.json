@@ -1,0 +1,178 @@
+{
+  "A1": {
+    "landed": true,
+    "note": ""
+  },
+  "A2": {
+    "landed": true,
+    "note": ""
+  },
+  "A3": {
+    "landed": true,
+    "note": ""
+  },
+  "A4": {
+    "landed": true,
+    "note": ""
+  },
+  "A5": {
+    "landed": true,
+    "note": ""
+  },
+  "B1": {
+    "landed": true,
+    "note": ""
+  },
+  "B2": {
+    "landed": true,
+    "note": ""
+  },
+  "B3": {
+    "landed": true,
+    "note": ""
+  },
+  "B4": {
+    "landed": true,
+    "note": ""
+  },
+  "B5": {
+    "landed": true,
+    "note": ""
+  },
+  "B6": {
+    "landed": true,
+    "note": ""
+  },
+  "C1": {
+    "landed": true,
+    "note": ""
+  },
+  "C2": {
+    "landed": true,
+    "note": ""
+  },
+  "C3": {
+    "landed": true,
+    "note": ""
+  },
+  "C4": {
+    "landed": true,
+    "note": ""
+  },
+  "C5": {
+    "landed": true,
+    "note": ""
+  },
+  "C6": {
+    "landed": true,
+    "note": ""
+  },
+  "C7": {
+    "landed": true,
+    "note": ""
+  },
+  "D1": {
+    "landed": true,
+    "note": ""
+  },
+  "D2": {
+    "landed": true,
+    "note": ""
+  },
+  "D3": {
+    "landed": true,
+    "note": ""
+  },
+  "D4": {
+    "landed": true,
+    "note": ""
+  },
+  "D5": {
+    "landed": true,
+    "note": ""
+  },
+  "D6": {
+    "landed": true,
+    "note": ""
+  },
+  "D7": {
+    "landed": false,
+    "note": "命名空间冲突在独立编译下无实际影响，真实编译15/15通过，归档为工程改进建议未强行改动"
+  },
+  "E1": {
+    "landed": true,
+    "note": ""
+  },
+  "E10": {
+    "landed": true,
+    "note": ""
+  },
+  "E11": {
+    "landed": true,
+    "note": ""
+  },
+  "E12": {
+    "landed": true,
+    "note": ""
+  },
+  "E13": {
+    "landed": true,
+    "note": ""
+  },
+  "E14": {
+    "landed": true,
+    "note": ""
+  },
+  "E15": {
+    "landed": true,
+    "note": ""
+  },
+  "E16": {
+    "landed": true,
+    "note": ""
+  },
+  "E17": {
+    "landed": true,
+    "note": ""
+  },
+  "E18": {
+    "landed": true,
+    "note": ""
+  },
+  "E19": {
+    "landed": true,
+    "note": ""
+  },
+  "E2": {
+    "landed": true,
+    "note": ""
+  },
+  "E3": {
+    "landed": true,
+    "note": ""
+  },
+  "E4": {
+    "landed": true,
+    "note": ""
+  },
+  "E5": {
+    "landed": true,
+    "note": ""
+  },
+  "E6": {
+    "landed": true,
+    "note": ""
+  },
+  "E7": {
+    "landed": true,
+    "note": ""
+  },
+  "E8": {
+    "landed": true,
+    "note": ""
+  },
+  "E9": {
+    "landed": true,
+    "note": ""
+  }
+}

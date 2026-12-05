@@ -1,0 +1,23 @@
+{
+  "id": "E19",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "两段严格不等式：$q≥3$ 时 $C_q^*<S_q<C_q$；$q=1,2$ 第一段取等（值 1、2）",
+      "replacement": "两段严格不等式：$q\\ge 3$ 时 $C_q^*<S_q<C_q$；$q=1,2$ 第一段取等（值 1、2）",
+      "note": "将 README.md 主要结果一览表中的 $q≥3$ 替换为 $q\\ge 3$（应用补丁后需重新渲染 README.zh.pdf 并核对）。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "For $q≥3$, both inequalities in $C_q^*<S_q<C_q$ are strict.",
+      "replacement": "For $q\\ge 3$, both inequalities in $C_q^*<S_q<C_q$ are strict.",
+      "note": "将 README.en.md Results at a Glance 表格对应行中的 $q≥3$ 替换为 $q\\ge 3$（应用补丁后需重新渲染 README.en.pdf 并核对）。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "判定理 B 为“定量加强”",
+      "replacement": "判定定理 B 为“定量加强”",
+      "note": "修正 README.md 五.1「原创性文献对照」行中的错字「判定理 B」为「判定定理 B」。"
+    }
+  ]
+}

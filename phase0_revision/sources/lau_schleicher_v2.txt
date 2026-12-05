@@ -1,0 +1,1679 @@
+                                                      INTERNAL ADDRESSES OF THE MANDELBROT SET
+                                                          AND GALOIS GROUPS OF POLYNOMIALS
+
+                                                                                    DIERK SCHLEICHER
+
+                                                    Abstract. We describe an interesting interplay between symbolic dynamics, the
+                                                    structure of the Mandelbrot set, permutations of periodic points achieved by analytic
+arXiv:math/9411238v3 [math.DS] 11 Jun 2012
+
+
+
+
+                                                    continuation, and Galois groups of certain polynomials.
+                                                       Internal addresses are a convenient and efficient way of describing the combinatorial
+                                                    structure of the Mandelbrot set, and of giving geometric meaning to the ubiquitous
+                                                    kneading sequences in human-readable form (Sections 3 and 4). A simple extension,
+                                                    angled internal addresses, distinguishes combinatorial classes of the Mandelbrot set
+                                                    and in particular distinguishes hyperbolic components in a concise and dynamically
+                                                    meaningful way.
+                                                       This combinatorial description of the Mandelbrot set makes it possible to derive
+                                                    existence theorems for certain kneading sequences and internal addresses in the Man-
+                                                    delbrot set (Section 6) and to give an explicit description of the associated parameters.
+                                                    These in turn help to establish some algebraic results about permutations of periodic
+                                                    points and to determine Galois groups of certain polynomials (Section 7).
+                                                       Through internal addresses, various areas of mathematics are thus related in this
+                                                    manuscript, including symbolic dynamics and permutations, combinatorics of the
+                                                    Mandelbrot set, and Galois groups.
+
+
+
+
+                                                                                         Contents
+                                                            1. Introduction                                                           2
+                                                            2. Background                                                             2
+                                                            3. Internal Addresses of the Mandelbrot Set                               4
+                                                            4. The Geometry of Internal Addresses                                    12
+                                                            5. Proofs about Internal Addresses                                       15
+                                                            6. Narrow Components and Admissibility                                   22
+                                                            7. Symbolic Dynamics and Permutations                                    29
+                                                            References                                                               37
+
+                                                2010 Mathematics Subject Classification. 37F20; — 30D05, 37E15, 37F10, 37F45, 12F10.
+                                                Key words and phrases. Internal address, Mandelbrot set, symbolic dynamics, kneading sequence,
+                                             admissibility, permutation, analytic continuation, Galois group.
+                                                Address: Jacobs University, Research I, Postfach 750 561, D-28725 Bremen, Germany;
+                                             dierk@jacobs-university.de
+                                                                                               1
+2                                  DIERK SCHLEICHER
+
+                                   1. Introduction
+   The combinatorial structure of the Mandelbrot set has been studied by many people,
+notably in terms of quadratic minor laminations by Thurston [T], pinched disks by
+Douady [D2], or orbit portraits by Milnor [M2]. All of these results are modeled
+on parameter rays of the Mandelbrot set at periodic angles, as well as their landing
+properties: parameter rays at periodic angles of fixed period are known to land together
+in pairs, so these pairs subdivide the complex plane into finitely many components.
+Internal addresses are a natural way to distinguish these components, and thus to
+describe the combinatorial structure of the Mandelbrot set in an efficient way.
+   One feature of internal addresses is that they provide a good language to describe of
+the combinatorial structure of M (Sections 3, 4, and 5). Internal addresses also allow
+us to decide which combinatorial data are realized in M: we describe a particularly
+relevant kind of hyperbolic components that we call purely narrow, and we give a
+necessary and sufficient description of the associated combinatorics (Section 6).
+   Finally, we address an apparently rather different topic: when periodic points are
+continued analytically across parameter space along closed loops, which permutations
+can be so achieved? This question can be interpreted as the determination of certain
+Galois groups of dynamically defined polynomials, or by the structure of the ramified
+cover over parameter space given by periodic points of given period. We explicitly
+determine these Galois groups in Section 7 and show how this question leads very
+naturally to questions about the combinatorial structure of M of exactly the kind that
+was answered in previous sections.
+   Many results in this paper were first announced in [LS]. The Galois groups had
+been determined earlier in a more algebraic way by Bousch [Bo] and more recently by
+Morton and Patel [MP].
+
+
+                                   2. Background
+   Much of the combinatorial structure of the Mandelbrot set M is described in terms of
+parameter rays; these are defined as follows. By [DH], the Mandelbrot set is compact,
+connected and full, i.e., there is a conformal isomorphism Φ : (C \ M) → (C \ D); it
+can be normalized so that Φ(c)/c → 1 as c → ∞. The parameter ray of M at angle
+ϑ ∈ R/Z is then defined as R(ϑ) := Φ−1 (e2πiϑ (1, ∞)). The parameter ray R(ϑ) is said
+to land at some point c ∈ ∂M if limr&1 Φ−1 (re2πiϑ ) exists and equals c.
+   If R(ϑ) and R(ϑ0 ) land at a common point z, we call R(ϑ) ∪ R(ϑ0 ) ∪ {z} a parameter
+ray pair and denote it P (ϑ, ϑ0 ). Then C \ P (ϑ, ϑ0 ) has two components, and we say
+that P (ϑ, ϑ0 ) separates two points or sets if they are in different components. If a
+polynomial pc (z) := z 2 + c has connected Julia set, then there are analogous definitions
+of dynamic rays Rc (ϑ) and dynamic ray pairs Pc (ϑ, ϑ0 ). General background can be
+found in Milnor [M1].
+                       INTERNAL ADDRESSES AND GALOIS GROUPS                               3
+
+  A hyperbolic component of M is a connected component of the set of c ∈ M for
+which the map pc : z 7→ z 2 + c has an attracting periodic point of some period, say
+n. This period is necessarily constant throughout the component, and we say that
+n is the period of the hyperbolic component. Every hyperbolic component W has a
+distinguished boundary point called the root of W ; this is the unique parameter on
+∂W on which the attracting orbit becomes indifferent with multiplier 1.
+  The most important properties of parameter rays at periodic angles are collected in
+the following well known theorem; see [DH], [M2], [Sch2].
+2.1. Theorem (Properties of Periodic Parameter Ray Pairs)
+For every n ≥ 1, every parameter ray R(ϑ) of period n lands at the root of a hyperbolic
+component W of period n, and the root of every hyperbolic component of period n is
+the landing point of exactly two parameter rays, both of period n.
+   If R(ϑ0 ) is the other parameter ray landing at the same root as R(ϑ), then the ray pair
+P (ϑ, ϑ0 ) partitions C into two open components; let WW be the component containing
+W : this is the wake of W , and it does not contain the origin. This wake is the locus
+of parameters c ∈ C for which the dynamic rays Rc (ϑ) and Rc (ϑ0 ) land together at a
+repelling periodic point; the ray pair Pc (ϑ, ϑ0 ) is necessarily characteristic.
+   Here a dynamic ray pair is characteristic if it separates the critical value from the
+rays Rc (2k ϑ) and Rc (2k ϑ0 ) for all k ≥ 1 (except of course from those on the ray pair
+Pc (ϑ, ϑ0 ) itself).
+   For period n = 1, there is a single parameter ray R(0) = R(1); the statement of the
+theorem holds if we count 0 and 1 separately; we do the same for dynamic rays.
+   In particular, we have the following important result.
+2.2. Corollary (The Ray Correspondence Theorem)
+For every parameter c ∈ C, there is an angle-preserving bijection between parameter
+ray pairs separating the parameter c from the origin and characteristic dynamic ray
+pairs in the dynamical plane of pc landing at repelling periodic points and separating
+the critical value c from the origin.
+  Parameter ray pairs at periodic angles have the following important property.
+2.3. Lemma (Lavaurs’ Lemma [Lv])
+If any parameter ray pair at periodic angles separates another parameter ray pair at
+equal period from the origin, then these ray pairs are separated by a parameter ray pair
+of strictly lower period.
+  The following combinatorial concept will play an important role in our discussion.
+2.4. Definition (Kneading Sequence)
+Every angle ϑ ∈ S1 := R/Z has an associated kneading sequence ν(ϑ) = ν1 ν2 ν3 . . . ,
+defined as the itinerary of ϑ (under angle doubling) on the unit circle S1 with respect
+4                                  DIERK SCHLEICHER
+
+to the partition S1 \ {ϑ/2, (ϑ + 1)/2}, so that
+                 
+                  1 if 2k−1 ϑ ∈ (ϑ/2, (ϑ + 1)/2);
+            νk =     0 if 2k−1 ϑ ∈ ((ϑ + 1)/2, ϑ/2) = S1 \ [ϑ/2, (ϑ + 1)/2];
+                     ? if 2k−1 ϑ ∈ {ϑ/2, (ϑ + 1)/2}.
+                 
+
+  If ϑ is non-periodic, then ν(ϑ) is a sequence over {0, 1}. If ϑ is periodic of exact
+period n, then ν(ϑ) also has period n so that the first n − 1 entries are in {0, 1} and
+the n-th entry is ?; such ν(ϑ) are called ?-periodic. The partition is such that every
+ν(ϑ) starts with 1 (unless ϑ = 0).
+  Kneading sequences were originally introduced for real quadratic polynomials x 7→
+x2 + c with c ∈ R. The critical point 0 separates the dynamical interval into two parts,
+say 0 and 1 so that the critical value is in part 1. Then the kneading sequence is the
+sequence of labels 0 and 1 that the critical orbit visits. The relation to our definition
+above is as follows: suppose the dynamic ray at angle R(ϑ) lands at the critical value.
+Then the two rays at angles ϑ/2 and (ϑ + 1)/2 land at the critical point and separate
+the complex plane into two parts, and the kneading sequence of the critical value along
+the dynamical interval clearly equals the kneading sequence of the angle ϑ as defined
+above.
+               3. Internal Addresses of the Mandelbrot Set
+   The parameter rays at periodic angles of periods up to n partition C into finitely
+many components. This partition has interesting symbolic dynamic properties, com-
+pare Figure 1 and Lemma 3.1: if two parameter rays R(ϑ1 ) and R(ϑ2 ) are in the same
+component, then the kneading sequences ν(ϑ1 ) and ν(ϑ2 ) associated to ϑ1 and ϑ2 coin-
+cide at least for n entries. In particular, when these two parameter rays land together,
+then ϑ1 and ϑ2 must have the same kneading sequence.
+   The combinatorics of these partitions, and thus the combinatorial structure of the
+Mandelbrot set, can conveniently be described in terms of internal addresses, which are
+“human-readable” recodings of kneading sequences. In this section we define internal
+addresses and give their fundamental properties.
+3.1. Lemma (Parameter Ray Pairs and Kneading Sequences)
+If two parameter rays R(ϑ) and R(ϑ0 ) are not separated by a ray pair of period at most
+n, then ϑ and ϑ0 have kneading sequences which coincide for at least n entries (provided
+neither ϑ nor ϑ0 are periodic of period n or less).
+   If R(ϑ) and R(ϑ0 ) with ϑ < ϑ0 form a ray pair, then ν(ϑ) = ν(ϑ0 ) =: ν? . If in
+addition both angles are periodic with exact period n, then ν? is ?-periodic of period n,
+we have
+              lim ν(ϕ) = lim0 ν(ϕ)       and        lim ν(ϕ) = lim0 ν(ϕ) ,
+              ϕ%ϑ         ϕ&ϑ                       ϕ&ϑ         ϕ%ϑ
+and both limits are periodic with period n or dividing n so that their first difference is
+exactly at the n-th position.
+                      INTERNAL ADDRESSES AND GALOIS GROUPS                               5
+
+             1/3   2/7    4/15 3/15     1/7
+                                          2/15
+                                                                 1100
+      6/15                                                        1101
+                                                         1010
+                                                                             1110
+                                          1/15
+      3/7                                         1001
+      7/15                                        1000            1111
+      8/15
+      4/7                                         1011                       1110
+                                          14/15
+      9/15                                                        1101
+                                                                 1100
+
+                             12/15        13/15
+             2/3   5/7   11/15          6/7
+       Figure 1. Left: the 10 parameter rays of period up to 4 in the Mandel-
+       brot set partition C into 11 components. In each component, the first 4
+       entries of the kneading sequences ν(ϑ) for arbitrary parameter rays R(ϑ)
+       are constant. Right: the same parameter ray pairs sketched symbolically,
+       and the first 4 entries in the kneading sequences drawn in.
+
+Proof. As ϑ varies in S1 , the n-th entry in its kneading sequence changes exactly at
+angles which are periodic of period dividing n.
+   Consider two external angles ϑ < ϑ0 which are not separated by any ray pair of
+period at most n, and which are not periodic of period up to n (it is allowed that
+(ϑ, ϑ0 ) contains periodic angles of period up to n, as long as the other angle of the
+same ray pair is also contained in (ϑ, ϑ0 )). Then for every k ≤ n, the parameter rays
+of period k with angles ϕ ∈ (ϑ, ϑ0 ) must land in pairs (Theorem 2.1), so the number
+of such rays is even. Therefore, as the angle varies from ϑ to ϑ0 , the k-th entry in the
+kneading sequence of ϑ changes an even number of times, and the kneading sequences
+of ϑ and ϑ0 have identical k-th entries. This settles the first claim, and it shows that
+ν(ϑ) = ν(ϑ0 ) if R(ϑ) and R(ϑ0 ) land together and neither ϑ nor ϑ0 are periodic.
+   However, if R(ϑ) and R(ϑ0 ) land together and one of the two angles is periodic, then
+both are periodic with the same exact period, say n (Theorem 2.1). In this case, the
+kneading sequences ν(ϑ) and ν(ϑ0 ) are ?-periodic with exact period n, so they coincide
+as soon as their first n − 1 entries coincide; this case is covered by the first claim.
+   It is quite easy to see that limits such as limϕ&ϑ ν(ϕ) exist; moreover, if ϑ is non-
+periodic, then the limit equals ν(ϑ). If ϑ is periodic of exact period n, then limϕ&ϑ ν(ϕ)
+and limϕ&ϑ ν(ϕ) are periodic of period n or dividing n, they contain no ?, and their first
+n − 1 entries coincide with those of ν(ϑ). Clearly, limϕ&ϑ ν(ϕ) and limϕ%ϑ ν(ϕ) differ
+6                                    DIERK SCHLEICHER
+
+exactly at positions which are multiplies of n. Finally, limϕ&ϑ ν(ϕ) = limϕ%ϑ0 ν(ϕ)
+because for sufficiently small ε, the parameter rays R(ϑ + ε) and R(ϑ0 − ε) are not
+separated by a ray pair of period at most n, so the limits must be equal.        2
+  The following should be taken as an algorithmic definition of internal addresses in
+the Mandelbrot set.
+3.2. Algorithm (Internal Address in Parameter Space)
+Given a parameter c ∈ C, the internal address of c in the Mandelbrot set is a strictly
+increasing finite or infinite sequence of integers. It is defined as follows:
+     seed: the internal address starts with S0 = 1 and the ray pair P (0, 1);
+     inductive step: if S0 → . . . → Sk is an initial segment of the internal ad-
+        dress of c, where Sk corresponds to a ray pair P (ϑk , ϑ0k ) of period Sk , then
+        let P (ϑk+1 , ϑ0k+1 ) be the ray pair of least period which separates P (ϑk , ϑ0k ) from
+        c or for which c ∈ P (ϑk+1 , ϑ0k+1 ); let Sk+1 be the common period of ϑk+1 and
+        ϑ0k+1 . The internal address of c then continues as S0 → . . . → Sk → Sk+1 (with
+        the ray pair P (ϑk+1 , ϑ0k+1 )).
+This continues for every k ≥ 1 unless there is a finite k so that P (ϑk , ϑ0k ) is not
+separated from c by any periodic ray pair (in particular if c ∈ P (ϑk , ϑ0k )).
+
+Remark. The internal address is only the sequence S0 → . . . → Sk → . . . of periods;
+it does not contain the ray pairs used in the construction. The ray pair P (ϑk+1 , ϑ0k+1 )
+of lowest period is always unique by Lavaurs’ Lemma (see Theorem 2.1).
+   The internal address of c ∈ M can be viewed as a road map description for the
+way from the origin to c in the Mandelbrot set: the way begins at the hyperbolic
+component of period 1, and at any intermediate place, the internal address describes
+the most important landmark on the remaining way to c; see Figure 1. Landmarks are
+hyperbolic components (or equivalently the periodic parameter rays landing at their
+roots, see Theorem 2.1), and hyperbolic components are the more important the lower
+their periods are. The road description starts with the most important landmark: the
+component of period 1, and inductively continues with the period of the component of
+lowest period on the remaining way.
+   Different hyperbolic components (or combinatorial classes) are not distinguished
+completely by their internal addresses; the remaining ambiguity has a combinatorial
+interpretation and will be removed by angled internal addresses: see Theorem 3.9.
+   We can give an analogous definition of internal addresses in dynamic planes.
+3.3. Definition (Internal Address in Dynamical Planes)
+Consider a polynomial pc for which all periodic dynamic rays land and let Kc be the
+filled-in Julia set. For a point z ∈ Kc , the internal address of z is defined as follows,
+in analogy to Algorithm 3.2:
+      seed: the internal address starts with S0 = 1 and the ray pair Pc (0, 1);
+                          INTERNAL ADDRESSES AND GALOIS GROUPS                                       7
+
+     inductive step: if S0 → . . . → Sk is an initial segment of the internal address of
+       z, where Sk corresponds to a dynamic ray pair Pc (ϑk , ϑ0k ) of period Sk , then let
+       Pc (ϑk+1 , ϑ0k+1 ) be the dynamic ray pair of least period which separates Pc (ϑk , ϑ0k )
+       from z or for which z ∈ Pc (ϑk+1 , ϑ0k+1 ); let Sk+1 be the common period of ϑk+1
+       and ϑ0k+1 . The internal address of z then continues as S0 → . . . → Sk → Sk+1
+       (with the ray pair Pc (ϑk+1 , ϑ0k+1 )).1
+This continues for every k ≥ 1 unless there is a finite k so that Pc (ϑk , ϑ0k ) is not
+separated from z by any periodic ray pair.
+  Every kneading sequence has an associated internal address as follows:
+3.4. Definition (Internal Address and Kneading Sequence)
+Given a kneading sequence ν with initial entry 1, it has the following associated internal
+address S0 → S1 → . . . → Sk → . . . : we start with S0 = 1 and ν0 = 1. Then define
+recursively Sk+1 as the position of the first difference between ν and νk , and let νSk+1
+be the periodic continuation of the first Sk+1 entries in ν (if ν is periodic or period Sk ,
+then the internal address is finite and stops with entry Sk ).
+   Observe that this definition is algorithmic. It can be inverted in the obvious way so
+as to assign to any finite or infinite strictly increasing sequence starting with 1 (viewed
+as internal address) a kneading sequence consisting of entries 0 and 1 and starting with
+1.
+   For a ?-periodic kneading sequence ν of exact period n, we define A(ν) and A(ν)
+as the two sequences in which every ? is replaced consistently by 0 or consistently by
+1, chosen so that the internal address of A(ν) contains the entry n, while the internal
+address of A(ν) does not. It turns out that A(ν) has exact period n, while the exact
+period of A(ν) equals or divides n (see the proof of Lemma 7.5, [BKS1, Lemma 4.3] or
+[BKS2, Proposition 5.16 and independently Lemma 19.2]). The sequences A(ν) and
+A(ν) are called the upper and lower periodic kneading sequences associated to ν.
+   The point of the various algorithmic definitions of internal addresses is of course the
+following.
+3.5. Proposition (Equal Internal Addresses)
+(1) For every c ∈ C so that all periodic dynamic rays of pc land, the internal address in
+parameter space equals the internal address of the critical value of c in the dynamical
+plane of pc .
+   (2) Let P (ϑk , ϑ0k ) be the ray pairs from Algorithm 3.2, let Sk be their periods and
+let ν k be the common kneading sequence of ϑk and ϑ0k . Then each ν k is a ?-periodic
+  1If several dynamic ray pairs of equal period S                        0
+                                                  k+1 separate Pc (ϑk , ϑk ) from z, take the one which
+            0
+minimizes |ϑk+1 − ϑk+1 |. (There is an analog to Lavaurs’ Lemma in dynamical planes which says that
+all candidate ray pairs have to land at the same periodic point; this is not hard to prove, but we do
+not need it here.)
+8                                    DIERK SCHLEICHER
+
+kneading sequence of period Sk so that
+    lim ν(ϕ) = lim0 ν(ϕ) = A(ν k )          and         lim ν(ϕ) = lim0 ν(ϕ) = A(ν k ) .
+    ϕ&ϑk          ϕ%ϑk                                 ϕ%ϑk          ϕ&ϑk
+
+   (3) The first Sk entries in A(ν k ) coincide with those of ν k+1 and, if c ∈ R(ϑ), with
+the first Sk entries of ν(ϑ).
+   (4) For every ϑ ∈ S1 , the internal address of any parameter c ∈ R(ϑ) in Algo-
+rithm 3.2 is the same as the internal address associated to the kneading sequence of ϑ
+from Definition 3.4.
+
+Proof. The first statement is simply a reformulation of Corollary 2.2 about the cor-
+respondence of parameter ray pairs and characteristic dynamic ray pairs: all we need
+to observe is that the internal address of the critical value in the Julia set uses only
+characteristic dynamic ray pairs; this follows directly from the definition of “charac-
+teristic”.
+   We prove the second statement by induction, starting with the ray pair P (ϑ0 , ϑ00 )
+with ϑ0 = 0, ϑ00 = 1 and S0 = 1; both angles ϑ0 and ϑ00 have kneading sequence ν 0 = ?
+and A(ν 0 ) = 1.
+   For the inductive step, suppose that P (ϑk , ϑ0k ) is a ray pair of period Sk with ϑk < ϑ0k ,
+ν(ϑk ) = ν(ϑ0k ) = ν k and limϕ&ϑk ν(ϕ) = limϕ%ϑ0k ν(ϕ) = A(ν k ), and c is not separated
+from P (ϑk , ϑ0k ) by a ray pair of period Sk or less.
+   As in Algorithm 3.2, let P (ϑk+1 , ϑ0k+1 ) be a ray pair of lowest period, say Sk+1 , which
+separates P (ϑk , ϑ0k ) from c (or which contains c); then ϑk < ϑk+1 < ϑ0k+1 < ϑ0k . We
+have Sk+1 > Sk by construction, and the ray pair P (ϑk+1 , ϑ0k+1 ) is unique by Lavaurs’
+Lemma. Since R(ϑk ) and R(ϑk+1 ) are not separated by a ray pair of period Sk+1 or
+less, it follows that the first Sk+1 entries in limϕ&ϑk ν(ϕ) = A(ν k ) and in limϕ%ϑk+1 ν(ϕ)
+are equal (the same holds for limϕ%ϑ0k ν(ϕ) = A(ν k ) and limϕ&ϑ0k+1 ν(ϕ)).
+   Now we show that limϕ%ϑk+1 ν(ϕ) = limϕ&ϑ0k+1 ν(ϕ) = A(ν k+1 ); the first equality
+is Lemma 3.1. The internal address associated to ν(ϑk + ε) has no entries in {Sk +
+1, . . . , Sk+1 } provided ε > 0 is sufficiently small (again Lemma 3.1). The internal
+address associated to ν(ϑk+1 − ε) can then have no entry in {Sk + 1, . . . , Sk+1 } for small
+ε either (or R(ϑk ) and R(ϑk+1 ) would have to be separated by a ray pair of period at
+most Sk+1 ). Thus limϕ%ϑk+1 ν(ϕ) = A(ν k+1 ). The other limiting kneading sequences
+limϕ&ϑk+1 ν(ϕ) and limϕ%ϑ0k+1 ν(ϕ) must then be equal to A(ν k+1 ).
+   Claim (3) follows because neither P (ϑk+1 , ϑ0k+1 ) nor c are separated from P (ϑk , ϑ0k )
+by a ray pair of period Sk or less.
+   We prove Claim (4) again by induction. If c ∈ R(ϑ), assume by induction that
+the internal address of ν(ϑ) starts with 1 → . . . → Sk and ϑk < ϑ < ϑ0k ; then ν(ϑ)
+coincides with A(ν k ) for at least Sk entries. The ray pair of least period separating
+R(ϑk ) and R(ϑ) is P (ϑk+1 , ϑ0k+1 ), so the first difference between A(ν k ) and ν(ϑ) occurs
+at position Sk+1 . Hence the internal address of ν(ϑ) as in Definition 3.4 continues as
+                       INTERNAL ADDRESSES AND GALOIS GROUPS                                 9
+
+1 → . . . → Sk → Sk+1 and we have ϑk+1 < ϑ < ϑ0k+1 as required to maintain the
+induction.                                                                  2
+  The previous proof also shows the following useful observation.
+3.6. Corollary (Intermediate Ray Pair of Lowest Period)
+Let P (ϑ1 , ϑ01 ) and P (ϑ2 , ϑ02 ) be two parameter ray pairs (not necessarily at periodic
+angles) and suppose that P (ϑ1 , ϑ01 ) separates P (ϑ2 , ϑ02 ) from the origin. If the limits
+limϕ%ϑ2 ν(ϕ) and limϕ&ϑ1 ν(ϕ) do not differ, then the two ray pairs P (ϑ1 , ϑ01 ) and
+P (ϑ2 , ϑ02 ) are not separated by any periodic ray pair. If the limits do differ, say at
+position n for the first time, then both ray pairs are separated by a unique periodic ray
+pair P (ϑ, ϑ0 ) of period n but not by ray pairs of lower period; the first n − 1 entries in
+ν(ϑ) = ν(ϑ0 ) coincide with those of limϕ%ϑ2 ν(ϕ) and of limϕ&ϑ1 ν(ϕ) (while the n-th
+entries are of course ?).
+
+Proof. Let n be the position of the first difference in limϕ&ϑ1 ν(ϕ) and limϕ%ϑ2 ν(ϕ).
+Then the number of periodic angles of period dividing n in (ϑ1 , ϑ2 ) is odd (because only
+at these angles, the n-th entry in the kneading sequence changes). Since parameter
+rays at period dividing n land in pairs, there is at least one parameter ray pair at period
+dividing n which is part of a parameter ray pair separating P (ϑ1 , ϑ01 ) and P (ϑ2 , ϑ02 ).
+If P (ϑ1 , ϑ01 ) and P (ϑ2 , ϑ02 ) are separated by a parameter ray pair of period less than
+n, let n0 be the least such period. By Lavaurs’ Lemma, there would be a single such
+parameter ray pair of period n0 , and it follows n0 = n. The remaining claims follow in
+a similar way.                                                                             2
+  Most internal addresses are infinite; exceptions are related to hyperbolic components
+as follows.
+3.7. Corollary (Finite Internal Address)
+The internal address of c ∈ M is finite if and only if there is a hyperbolic component W
+with c ∈ W . More precisely, if c ∈ W but c is not the root of a hyperbolic component
+other than W , then the internal address of c terminates with the period of W ; if c is
+the root of a hyperbolic component W 0 6= W , then the internal address of c terminates
+with the period of W 0 .
+  For a non-periodic external angle ϑ ∈ S1 , the internal address of R(ϑ) is finite if and
+only if R(ϑ) lands on the boundary of a hyperbolic component W .
+
+Proof. Consider a parameter ray R(ϕ) with finite internal address so that ϕ is non-
+periodic and let n be the last entry in this internal address. Then there is a parameter
+ray pair P (ϑ, ϑ0 ) of period n which separates R(ϕ) from the origin, and no periodic
+parameter ray pair separates R(ϕ) from P (ϑ, ϑ0 ). The ray pair P (ϑ, ϑ0 ) bounds the
+wake of a hyperbolic component W and lands at the root of W , so R(ϕ) is in the wake
+of W but not in one of its subwakes. Every such parameter ray R(ϕ) lands on the
+boundary of W ; see [HY]. The converse is clear.
+10                                     DIERK SCHLEICHER
+
+  The statements about c ∈ M follow in a similar way, using the fact that the limb of
+W is the union of W and its sublimbs at rational internal angles; see [HY] or [BKS2,
+Theorem 9.12].                                                                     2
+
+Remark. The previous result illustrates (through the topology of the Mandelbrot
+set) the fact that non-periodic external angles can generate periodic kneading sequences
+which have finite internal addresses. There are periodic kneading sequences which have
+infinite internal addresses (for instance, 101); but these are never generated by external
+angles; this essentially follows from the previous result (see also [BKS2, Lemma 14.6]).
+   For a hyperbolic component W , we have many different ways of associating an
+internal address to it:
+     (1) using Algorithm 3.2 within the complex plane of the Mandelbrot set;
+     (2) taking a parameter ray R(ϑ) at a periodic angle that lands at the root of W
+         and then Algorithm 3.2 for this parameter ray;
+     (3) taking a parameter ray R(ϑ0 ) at an irrational angle that lands at a point in ∂W
+         (as in Corollary 3.7) and then again Algorithm 3.2 for this parameter ray;
+     (4) taking a parameter ray R(ϑ) or R(ϑ0 ) as in (2) or (3) and then using the inter-
+         nal address associated to the kneading sequence of ϑ or ϑ0 ; see Definition 3.4.
+         The periodic angle ϑ generates a ?-periodic kneading sequence, while the non-
+         periodic angle ϑ0 generates a periodic kneading sequence without ?;
+     (5) for every c ∈ W , we have the internal address of the critical value in the Julia
+         set from Definition 3.3;
+     (6) specifically if c is the center of W , then the critical orbit is periodic and pc has
+         a Hubbard tree in the original sense of Douady and Hubbard [DH], so we can
+         use all definitions from [BKS2, Proposition 6.8].
+All these internal addresses are of course the same: this is obvious for the first three;
+the next two definitions agree with the first ones by Proposition 3.5 (4) and (1), and
+the last two agree by [BKS2, Proposition 6.8].
+3.8. Definition (Angled Internal Address)
+For a parameter c ∈ C, the angled internal address is the sequence
+                       (S0 )p0 /q0 → (S1 )p1 /q1 → . . . → (Sk )pk /qk → . . .
+where S0 → S1 → . . . → Sk → . . . is the internal address of c as in Algorithm 3.2 and
+the angles pk /qk are defined as follows: for k ≥ 0, let P (ϑk , ϑ0k ) be the parameter ray
+pair associated to the entry Sk in the internal address of c; then the landing point of
+P (ϑk , ϑ0k ) is the root of a hyperbolic component Wk of period Sk . The angle pk /qk is
+defined such that c is contained in the closure of the pk /qk -subwake of Wk .
+   If the internal address of c is finite and terminates with an entry Sk (which happens
+if and only if c is not contained in the closure of any subwake of Wk ), then the angled
+                      INTERNAL ADDRESSES AND GALOIS GROUPS                                    11
+
+internal address of c is also finite and terminates with the same entry Sk without angle:
+(S0 )p0 /q0 → (S1 )p1 /q1 → . . . → (Sk−1 )pk−1 /qk−1 → (Sk ).
+
+
+                              11/3 → 31/2 → 51/2 → 6                 11/3 → 31/2 → 51/2 → 7
+                                                         6       7
+
+                                                             8       9
+                                     11/3 → 31/2 → 4                 10
+                                                    4        5
+
+                                                         6
+                                         8                            11/3 → 31/3 → 7
+                                                 9
+                                        7            3                    7
+                                                                 9
+                           11/3 → 32/3 → 7                                8
+
+     11/2 → 21/2 → 41/3 → 7
+             7
+
+
+
+         8       4     2                         1
+
+
+
+
+       Figure 2. Angled internal addresses for various hyperbolic components
+       in M.
+
+   This definition is illustrated in Figure 2. The main point in this definition is that
+it distinguishes different points in the Mandelbrot set. A precise statement is given in
+terms combinatorial classes: a combinatorial class is the equivalence class of parameters
+in M so that two parameters c1 and c2 are equivalent if and only if for both polynomials,
+the same periodic and preperiodic dynamic land at common points. Equivalently, it
+is a maximal subset of M \ {parabolic parameters} so that no two of its points can be
+separated by a parameter ray pair at periodic angles; a parabolic parameter c0 belongs
+to the combinatorial class of the hyperbolic component of which c0 is the root; see for
+instance [Sch2, Section 8]). Local connectivity of M is equivalent to the conjecture
+that all non-hyperbolic combinatorial classes are points.
+   We can now describe precisely which points in M angled internal addresses distin-
+guish.
+
+
+
+
+                                             1
+12                                   DIERK SCHLEICHER
+
+3.9. Theorem (Completeness of Angled Internal Addresses)
+Two parameters in M have the same angled internal address if an only if they belong
+to the same combinatorial class. In particular, two hyperbolic parameters in M have
+the same angled internal address if and only if they belong to the same hyperbolic
+component.
+   We postpone the proof of this theorem and of subsequent results to Section 5 and
+first discuss some interesting consequences.
+                     4. The Geometry of Internal Addresses
+  Internal addresses give an efficient and convenient way to locate and describe pa-
+rameters in M. For instance, they make it possible to give an answer to the folklore
+question how to tell where in the Mandelbrot set a given parameter ray lands.
+  It turns out that the internal address without angles completely determines the
+denominators of any associated angled internal address.
+4.1. Lemma (Estimates on Denominators in Internal Address)
+In any internal address (S0 )p0 /q0 → · · · → (Sk )pk /qk → (Sk+1 )pk+1 /qq+1 → . . . , the
+denominators qk satisfy Sk+1 /Sk ≤ qk < Sk+1 /Sk + 2; moreover, qk = Sk+1 /Sk if and
+only if the latter is an integer.
+  If Sk+1 is a multiple of Sk , then the component of period Sk+1 is a bifurcation from
+that of period Sk .
+  This lemma provides a simple estimate on the denominators that allows only two
+possibilities for all qk .
+  Here we give a precise combinatorial formula for qk . Recall that every internal
+address has an associated kneading sequence ν = ν1 ν2 ν3 . . . (see Definition 3.4; this
+does not depend on the angles). To this kneading sequence ν we define an associated
+function ρν as follows: for r ≥ 1, let
+                             ρν (r) := min{k > r : νk 6= νk−r } .
+The ρν -orbit of r is denoted orbρν (r) = {r, ρν (r), ρν (ρν (r)), . . . }. We often write ρ for
+ρν .
+4.2. Lemma (Denominators in Angled Internal Address)
+In an angled internal address (S0 )p0 /q0 → . . . → (Sk )pk /qk → (Sk+1 )pk+1 /qk+1 . . . , the
+denominator qk in the bifurcation angle is uniquely determined by the internal address
+S0 → . . . → Sk → Sk+1 . . . as follows: let ν be the kneading sequence associated
+to the internal address and let ρ be the associated function as just described. Let
+r ∈ {1, 2, . . . , Sk } be congruent to Sk+1 modulo Sk . Then
+                                    (
+                                      Sk+1 −r
+                                        Sk
+                                              + 1 if Sk ∈ orbρ (r) ,
+                              qk :=   Sk+1 −r
+                                        Sk
+                                              + 2 if Sk ∈
+                                                        / orbρ (r) .
+                       INTERNAL ADDRESSES AND GALOIS GROUPS                                13
+
+   While the internal address completely specifies the denominators in any correspond-
+ing angled internal address, it says says nothing about the numerators: of course, not all
+internal addresses are realized in the Mandelbrot set (not all are (complex) admissible;
+see [BS1] or [BKS2, Sections 5 and 14]), but this is independent of the numerators.
+4.3. Theorem (Independence of Numerators in Angled Internal Address)
+If an angled internal address describes a point in the Mandelbrot set, then the numer-
+ators pk can be changed arbitrarily (coprime to qk ) and the modified angled internal
+address still describes a point in the Mandelbrot set.
+   In other words, for every hyperbolic component there is a natural bijection between
+combinatorial classes of the p/q-sublimb and p0 /q-sublimb, for every q ≥ 2 and all p, p0
+coprime to q. We thus conjectured in 1994 that these two limbs were homeomorphic
+by a homeomorphism preserving periods of hyperbolic components (but not the em-
+bedding into the plane). This conjecture was established recently [DS], based on work
+of Dudko [Du]. These limbs have been known to be homeomorphic by work of Branner
+and Fagella [BF], but their homeomorphisms (like all constructed by quasiconformal
+surgery, for instance as in [Ri]) preserve the embedding into the complex plane and not
+periods of hyperbolic components.
+   Here is a way to find the numerators pk of the internal address of an external angle.
+4.4. Lemma (Numerators in Angled Internal Address)
+Suppose the external angle ϑ has angled internal address (S0 )p0 /q0 → . . . → (Sk )pk /qk →
+(Sk+1 )pk+1 /qk+1 . . . . In order to find the numerator pk , consider the qk − 1 angles ϑ,
+2Sk ϑ, 22Sk ϑ, . . . , 2(qk −2)Sk ϑ. Then pk is the number of these angles that do not exceed
+ϑ.
+  If ϑ is periodic, then it is the angle of one of the two parameter rays landing at the
+root of a hyperbolic component. Here is a way to tell which of the two rays it is.
+4.5. Lemma (Left or Right Ray)
+Let R(ϑ) and R(ϑ0 ) be the two parameter rays landing at the root of a hyperbolic com-
+ponent W of period n ≥ 2, and suppose that ϑ < ϑ0 . Let b and b0 be the n-th entries in
+the binary expansions of ϑ and ϑ0 . Then
+      • if the kneading sequence of W has n-th entry 0, then b = 1 and b0 = 0;
+      • if the kneading sequence of W has n-th entry 1, then b = 0 and b0 = 1.
+  For example, the hyperbolic component with internal address 11/3 → 31/2 → 4 has
+kneading sequence 1100, and the parameter ray R(4/15) lands at its root. The binary
+expansion of 4/15 is 0.0100. The 4-th entries in the kneading sequence and in the
+binary expansion of 4/15 are 0 and 0, so the second ray landing together with R(4/15)
+has angle ϑ < 4/15 (indeed, the second ray is R(3/15)).
+  We define the width of the wake of a hyperbolic component W as |W | := |ϑ0 − ϑ|,
+where P (ϑ, ϑ0 ) is the parameter ray pair landing at the root of W . If W has period n,
+14                                 DIERK SCHLEICHER
+
+then the width of the p/q-subwake of W equals
+                           |Wp/q | = |W |(2n − 1)2 /(2qn − 1) ;                      (1)
+this is a folklore result, related to Douady’s Tuning Formula [D1]; a proof can be found
+in [BKS2, Proposition 9.34].
+   The following result complements the interpretation of internal addresses as road
+descriptions by saying that whenever the path from the origin to a parameter c ∈ M
+branches off from the main road, an entry in the internal address is generated: the way
+to most parameters c ∈ M traverses infinitely many hyperbolic components, but most
+of them are traversed “straight on” and left into the 1/2-limb.
+4.6. Proposition (Sublimbs Other Than 1/2 in Internal Address)
+If a parameter c ∈ C is contained in the subwake of a hyperbolic component W at
+internal angle other than 1/2, then W occurs in the internal address of c. More pre-
+cisely, the period of W occurs in the internal address, and the truncation of the angled
+internal address of c up to this period describes exactly the component W .
+
+Proof. Let n be the period of W . If W does not occur in the internal address
+of c, then the internal address of c must have an entry n0 < n corresponding to a
+hyperbolic component W 0 in the wake of W . Denoting the width of W 0 by |W 0 |, we have
+              0
+|W 0 | ≥ 1/(2n −1). By (1), the width of the p/q-subwake of W is |W |(2n −1)2 /(2qn −1),
+so we must have
+               0
+          1/(2n − 1) ≤ |W 0 | ≤ |W |(2n − 1)2 /(2qn − 1) < (2n − 1)2 /(2qn − 1)
+                   0
+or 2qn − 1 < (2n − 1)(2n − 1)2 < (2n − 1)3 < 23n − 1, hence q < 3.                    2
+  The internal address of a parameter c also tells whether or not this parameter is
+renormalizable:
+4.7. Proposition (Internal Address and Renormalization)
+Let c ∈ M be a parameter with internal address (S0 )p0 /q0 → . . . → (Sk )pk /qk . . . .
+     • c is simply renormalizable of period n if and only if there is a k with Sk = n
+       and n|Sk0 for k 0 ≥ k;
+     • c is crossed renormalizable of period n if and only if there is an m strictly
+       dividing n so that Sk = m for an appropriate k and all Sk0 with k 0 > k are
+       proper multiples of n (in particular, n does not occur in the internal address).
+       In this case, the crossing point of the little Julia sets has period m.
+
+Remark. We can also describe combinatorially whether any given parameter rays
+R(ϑ) and R(ϑ0 ) can land at the same point in M: a necessary condition is that they
+have the same angled internal address. This condition is also sufficient from a combi-
+natorial point of view: suppose R(ϑ) and R(ϑ0 ) have the same angled internal address.
+Then both rays accumulate at the same combinatorial class. If the internal address is
+                          INTERNAL ADDRESSES AND GALOIS GROUPS                                      15
+
+finite, then R(ϑ) and R(ϑ0 ) land on the boundary of the same hyperbolic component.
+Otherwise, both rays accumulate at the same combinatorial class. As soon as it is
+known that this combinatorial class consists of a single point (which would imply local
+connectivity of M at that point [Sch2]), then both rays land together.
+   Here is one example: where in the Mandelbrot set does the parameter ray at angle
+ϑ = 22/(27 −1) land? The angle has period 7, so it must land at the root of a hyperbolic
+component of period 7; but there are 63 such components; which one is it? And which
+of the two rays landing at this root is it?
+   The angle has associated kneading sequence ν(ϑ) = 110101?, also of period 7 (see
+Definition 2.4). This binary sequences has an associated internal address (given by the
+simple algorithm in Definition 3.4): it equals 1 → 3 → 5 → 7, and it describes where
+the ray lands (see Figure 2): start with the unique hyperbolic component at period 1;
+the most important landmark from here to the destination point is the component of
+period 3 that bifurcates from the period 1 component. From here, pass to the unique
+period 5 component without passing by a component of period 4 (or the 4 would appear
+in the internal address); and there is a unique such component. The wake of this period
+5 component contains a unique period 6 component and two period 7 components: one
+inside and one outside of the wake of a period 6 component. Our component is the one
+outside of the period 6 wake, and the parameter ray at angle ϑ lands at its root.
+   There are two components of period 3 bifurcating from the period 1 component, and
+we need the one at internal angle 1/3: this is resolved by angled internal addresses.
+The denominators are determined by Lemma 4.2, and the numerators by Lemma 4.4:
+the angled internal address is 11/3 → 31/2 → 51/2 → 7.
+   Finally, there are two rays landing at the root of the period 7 component, and our ray
+is the greater of the two (Lemma 4.5). Internal addresses also specify which components
+bifurcate from each other, and which ones are renormalizable (Proposition 4.7).
+
+
+
+
+                         5. Proofs about Internal Addresses
+   Now we give the proofs of the results stated so far; most of them go back to [LS].
+Many of the proofs are based on the concept of long internal addresses, which show
+that even though internal addresses themselves are a compact road description, they
+encode refinements to arbitrary detail. Parameter ray pairs have a partial order as
+follows: P (ϑ1 , ϑ01 ) < P (ϑ2 , ϑ02 ) iff P (ϑ1 , ϑ01 ) separates P (ϑ2 , ϑ02 ) from the origin c = 0,
+or equivalently from c = 1/4, the landing point of the ray pair P (0, 1). It will be
+convenient to say P (0, 1) < P (ϑ, ϑ0 ) for every ray pair P (ϑ, ϑ0 ) 6= P (0, 1). For every
+parameter c ∈ C, the set of parameter ray pairs separating c from the origin is totally
+ordered (by definition, this set always includes the pair P (0, 1) as its minimum). A
+similar partial order can be defined for dynamic ray pairs for every c ∈ M.
+16                                 DIERK SCHLEICHER
+
+5.1. Definition (Long Internal Address in the Mandelbrot Set)
+For a parameter ray c ∈ C, consider the set of periodic parameter ray pairs which
+separate c from the origin, totally ordered as described above; the long internal address
+of c is the collection of periods of these ray pairs with the same total order.
+   The long internal address always starts with the entry 1, and it is usually infinite
+and not well-ordered. For most c ∈ C, many periods appear several times on the long
+internal address (which means that several ray pairs of equal period separate c from
+the origin; only the ray pair of least period is unique).
+   One useful feature of internal addresses is that they completely encode the associated
+long internal addresses. The following proposition is in fact algorithmic, as its proof
+shows.
+5.2. Proposition (Long Internal Address Encoded in Internal Address)
+Any internal address completely encodes the associated long internal address.
+
+Proof. The internal address is a strictly increasing (finite or infinite) sequence of
+integers, each of which comes with an associated ?-periodic kneading sequence. If it is
+the internal address of some c ∈ C, then each entry in the internal address represents
+a parameter ray pair with this period. Corollary 3.6 describes the least period of a
+periodic parameter ray pair which separates any two given parameter ray pairs, and it
+also describes the kneading sequence of the ray pair of least period. This allows us to
+inductively find the periods of all parameter ray pairs of given maximal periods which
+separate c from the origin, together with the order and kneading sequences of these
+ray pairs, and in the limit determines the long internal address.                    2
+Remark. Of course, it makes perfect sense to speak of an angled long internal address,
+which is a long internal address in which all entries (except the last, if there is a
+last entry) are decorated with the bifurcation angles of the sublimb containing the
+parameter associated with this address. All entries with angles different from 1/2 are
+already contained in the “short” internal address by Proposition 4.6, so the angled
+internal address completely encodes the angled long internal address.
+Proof of Theorem 3.9 (Completeness of angled internal addresses). If
+two parameters belong to the same combinatorial class, then by definition they cannot
+be separated by a parameter ray pair at periodic angles, and then their angled internal
+address is by definition the same.
+   For the converse, suppose two parameters c and c0 have the same angled internal
+address. If the two sequences of hyperbolic components in these two angled internal
+addresses coincide, then it easily follows that c and c0 are in the same combinatorial
+class. It thus suffices to prove the claim for periodic ray pairs and thus for hyperbolic
+components. If the claim is false, then there is a least period Sk for which there are two
+different hyperbolic components W and W 0 of period Sk that share the same angled
+                        INTERNAL ADDRESSES AND GALOIS GROUPS                                 17
+
+internal address (S1 )p1 /q1 → . . . → (Sk−1 )pk−1 /qk−1 → Sk . By minimality of Sk , the ray
+pair of period Sk−1 is the same in both internal addresses.
+   By the Branch Theorem (see [DH] or [Sch2, Theorem 3.1]), there are three possi-
+bilities: either (1) W is contained in the wake of W 0 (or vice versa), or (2) there is a
+hyperbolic component W∗ so that W and W 0 are in two different of its sublimbs, or (3)
+there is a Misiurewicz-Thurston point c∗ so that W and W 0 are in two different of its
+sublimbs. (A Misiurewicz-Thurston point is a parameter c∗ for which the critical orbit
+is strictly preperiodic; such a point is the landing point of a finite positive number of
+parameter rays at preperiodic angles [DH, Sch1], and a sublimb of c∗ is a component
+in the complement of these rays and their landing point, other than the component
+containing 0.)
+   (1) In the first case, there must by a parameter ray pair of period less than Sk
+separating W and W 0 by Lavaurs’ Lemma. This ray pair would have to occur in the
+internal address of W 0 (between entries Sk−1 and Sk or perhaps before Sk−1 ) but not
+of W , and this is a contradiction.
+   (2) The second possibility is handled by angled internal addresses: at least one of
+W or W 0 must be contained in a sublimb of W∗ other than the 1/2-sublimb, so by
+Proposition 4.6, W∗ must occur in the internal address, and the angles at W∗ in the
+angled internal address distinguish W and W 0 .
+   (3) The case of a Misiurewicz-Thurston c∗ point needs more attention. If c∗ has at
+least two sublimbs, then it is the landing point of k ≥ 3 parameter rays R(ϑ1 ) . . . R(ϑk )
+at preperiodic angles.
+   By Proposition 5.2, W and W 0 have the same long internal address, and by mini-
+mality of Sk there is no hyperbolic component W ∗ of period less than Sk in a sublimb
+of c∗ so that W ⊂ WW ∗ .
+   Let P (ϑ, ϑ0 ) be the parameter ray pair landing at the root of W and let c be the center
+of W . In the dynamics of pc , there is a characteristic preperiodic point w which is the
+landing point of the dynamic rays Rc (ϑ1 ), . . . Rc (ϑK ) (the definition of characteristic
+preperiodic points is in analogy to the definition of characteristic periodic points after
+Theorem 2.1; the existence of the characteristic preperiodic point w is well known (“The
+Correspondence Theorem”); see e.g., [Sch2, Theorem 2.1] or [BKS2, Theorem 9.4]).
+We use the Hubbard tree Tc of pc in the original sense of Douady and Hubbard [DH].
+Let I ⊂ Tc be the arc connecting w to c.
+                                                                                       ◦(n−1)
+   If the restriction p◦S
+                        c |I is not injective, then let n ≤ Sk be maximal so that pc
+                          k                                                                   |I
+is injective. Then there is a sub-arc I 0 ⊂ I starting at w so that p◦n       |
+                                                                            c I 0 is injective
+and p◦n    0              ◦n                                0
+       c (I ) connects pc (w) with c. If n = Sk then I = I because c is an endpoint
+of p◦n
+     c (I), a contradiction; thus n < Sk . Since w is characteristic, this implies that
+pc (I ) ⊃ I 0 , so there is a fixed point z of p◦n
+  ◦n 0                                                    0
+                                                   c on I . If z is not characteristic, then
+the characteristic point on the orbit of z is between z and c. In any case, we have
+18                                    DIERK SCHLEICHER
+
+a hyperbolic component W ∗ of period n < Sk in a sublimb of c∗ so that W ⊂ WW ∗
+(again by Theorem 2.1), and this is a contradiction.
+   It follows that the restriction p◦S   c |I is injective.
+                                           k                  There is a unique component of
+C \ Rc (2 ϑ1 ) ∪ · · · ∪ Rc (2 ϑk ) ∪ {pc (w)} that contains p◦S
+                                             ◦Sk
+              Sk                    Sk
+                                                    
+                                                                       c (I): it is the compo-
+                                                                         k
+
+                                                            0
+nent containing c and the dynamic ray pair Pc (ϑ, ϑ ), and thus also the dynamic rays
+Rc (ϑ1 ), . . . , Rc (ϑk ), so this component is uniquely specified by the external angles of
+c∗ together with Sk . But by injectivity of pc◦Sk |I , this also uniquely specifies the com-
+ponent of C \ (Rc (ϑ1 ) ∪ · · · ∪ Rc (ϑk ) ∪ {z}) that must contain I and hence c. In other
+words, the subwake of c∗ containing W (and, by symmetry, W 0 ) is uniquely specified.
+                                                                                            2
+
+Proof of Lemma 4.1 (Estimates on Denominators). The angled internal ad-
+dress (S0 )p0 /q0 → (S1 )p1 /q1 → . . . → (Sk )pk /qk → (Sk+1 )pk+1 /qk+1 . . . , when truncated
+at periods Sk , describes a sequence of hyperbolic components Wk of periods Sk . If
+Wk+1 is contained in the pk /qk -sublimb of Wk , then we have Sk+1 ≤ qk Sk (otherwise an
+entry qk Sk would be generated in the internal address); thus qk ≥ Sk+1 /Sk . The other
+inequality follows from (1): the width of the wake of Wk+1 cannot exceed the width of
+the pk /qk -subwake of Wk , so 1/(2Sk+1 − 1) ≤ (2Sk − 1)2 /(2qk Sk − 1) or
+                    2qk Sk − 1 ≤ (2Sk+1 − 1)(2Sk − 1)2 < 2Sk+1 +2Sk − 1 ,
+hence Sk+1 > (qk − 2)Sk or qk < Sk+1 /Sk + 2.
+   It remains to show that whenever Sk+1 /Sk is an integer, it equals qk : there are
+associated parameter ray pairs P (ϑk , ϑ0k ) of period Sk and P (ϑk+1 , ϑ0k+1 ) of period Sk+1 ,
+and the limiting kneading sequences limϕ&ϑk ν(ϕ) and limϕ%ϑk+1 ν(ϕ) are periodic of
+period Sk and Sk+1 ; both can be viewed as being periodic of period Sk+1 . Since
+they correspond to adjacent entries in the internal address, these ray pairs cannot be
+separated by a ray pair of period up to Sk+1 , so both limiting kneading sequences are
+equal. Therefore, Corollary 3.6 implies that the two ray pairs are not separated by any
+periodic parameter ray pair. If Wk+1 was not a bifurcation from Wk , then it would
+have to be in some subwake of Wk whose boundary would be some ray pair separating
+P (ϑk , ϑ0k ) from P (ϑk+1 , ϑ0k+1 ); this is not the case. So let pk /qk be the bifurcation angle
+from Wk to Wk+1 ; then the corresponding periods satisfy Sk+1 = qk Sk as claimed. 2
+     In the following lemma, we use the function ρν as defined before Lemma 4.2.
+5.3. Lemma (Intermediate Ray Pair of Lowest Period)
+Let P (ϑk , ϑ0k ) and P (ϑk+1 , ϑ0k+1 ) be two periodic parameter ray pairs with periods Sk <
+Sk+1 and suppose that P (ϑk , ϑ0k ) separates P (ϑk+1 , ϑ0k+1 ) from the origin. Write Sk+1 =
+aSk +r with r ∈ {1, . . . , Sk }. Let S be the least period of a ray pair separating P (ϑk , ϑ0k )
+from P (ϑk+1 , ϑ0k+1 ). If Sk+1 < S ≤ (a + 1)Sk , then S = aSk + ρν (r), where ν is any
+kneading sequence that has the same initial Sk entries as ν(ϑk+1 ) = ν(ϑ0k+1 ).
+                         INTERNAL ADDRESSES AND GALOIS GROUPS                                      19
+
+Proof. Let B and R denote the initial blocks in A(ν(ϑk )) = A(ν(ϑ0k )) consisting of the
+first Sk or r entries, respectively. Then A(ν(ϑk )) = B. Since S > Sk+1 , Corollary 3.6
+implies A(ν(ϑk+1 )) = B a R. Therefore, S is the position of the first difference between
+B and B a R, and S − aSk is the position of the first difference between B and RB a .
+Since S ≤ (a + 1)Sk , this difference occurs among the first Sk symbols, and these are
+specified by B and RB. Since R is the initial segment of B of length r, S − aSk equals
+ρν (r) for any sequence ν that starts with B.                                           2
+
+Proof of Lemma 4.2 (Finding denominators). The internal address (without
+angles) uniquely determines the long internal address by Proposition 5.2. The entry Sk
+occurs in the internal address and the subsequent entry in the long internal address is
+qk Sk , so the denominators are uniquely encoded (and depend only on the qk Sk initial
+entries in the kneading sequence). Recall the bound Sk+1 ≤ qk Sk < Sk+1 + 2Sk from
+Lemma 4.1.
+    Write again Sk+1 = aSk + r with r ∈ {1, . . . , Sk }. If r = Sk , then Sk+1 is divisible by
+Sk and qk = Sk+1 /Sk by Lemma 4.1, and this is what our formula predicts. Otherwise,
+we have qk ∈ {a + 1, a + 2}. Below, we will find the lowest period S 0 between Sk and
+Sk+1 , then the lowest period S 00 between Sk and S 0 , and so on (of course, the “between”
+refers to the order of the associated ray pairs). This procedure must eventually reach
+the bifurcating period qk Sk . If qk Sk = (a + 1)Sk , then eventually one of the periods S 0 ,
+S 00 ,. . . must be equal to (a + 1)Sk . If not, the sequence S 0 , S 00 , . . . skips (a + 1)Sk , and
+then necessarily qk Sk = (a + 2)Sk .
+    We can use Lemma 5.3 for this purpose: we have S 0 = aSk + ρν (r), then S 00 =
+aSk + ρν (ρν (r)) etc. until the entries reach or exceed aSk + Sk : if the entries reach
+aSk + Sk , then qk = a + 1; if not, then qk > a + 1, and the only choice is qk = a + 2. 2
+
+Proof of Theorem 4.3 (Numerators arbitrary). We prove a stronger state-
+ment: given a hyperbolic component W of period n, then we can combinatorially
+determine for any s0 > 1 how many components of period up to s0 are contained in the
+wake WW , how the wakes of all these components are nested, and what the widths of
+their wakes are; all we need to know about W are the width of its wake and its internal
+address (without angles). In particular, these data encode how the internal address of
+the component W can be continued within M. This proves the theorem (and it also
+shows that the width of the wake of W is determined by the internal address of W ).
+   For any period s, the number of periodic angles of period s or dividing s within any
+interval of S1 of length δ is either bδ/(2s − 1)c or dδ/(2s − 1)e (the closest integers above
+and below δ/(2s −1)). If the interval of length δ is the wake of a hyperbolic component,
+then the corresponding parameter rays land in pairs, and the correct number of angles
+is the unique even integer among bδ/(2s −1)c and dδ/(2s −1)e. This argument uniquely
+determines the exact number of hyperbolic components of any period within any wake
+of given width.
+20                                   DIERK SCHLEICHER
+
+   There is a unique component Ws of lowest period s, say, in WW (if there were two
+such components, then this would imply the existence of at least one parameter ray of
+period less than s and thus of a component of period less than s). The width of WWs is
+exactly 1/(2s − 1) (this is the minimal possible width, and greater widths would imply
+the existence of a component with period less than s).
+   Now suppose we know the number of components of periods up to s0 within the wake
+WW , together with the widths of all their wakes and how these wakes are nested. The
+wake boundaries of period up to s0 decompose WW into finitely many components.
+Some of these components are wakes; the others are complements of wakes within
+other wakes. We can uniquely determine the number of components of period s0 + 1
+within each of these wakes (using the widths of these wakes), and then also within
+each complementary component outside of some of the wakes (simply by calculating
+differences). Each wake and each complementary component can contain at most one
+component of period s0 + 1 by Theorem 3.9. Note that the kneading sequences and
+hence the internal addresses of all wakes of period s0 + 1 are uniquely determined by
+those of periods up to s0 . The long internal addresses tell us which wakes of period
+s0 + 1 contain which other wakes, and from this we can determine the widths of the
+wakes of period s0 + 1. This provides all information for period s0 + 1, and this way we
+can continue inductively and prove the claimed statement.
+   Starting with the unique component of period 1, it follows that the width of a wake
+WW is determined uniquely by the internal address of W .                               2
+
+
+Proof of Lemma 4.4 (Finding numerators). We only need to find the numerator
+pk if qk ≥ 3. Let Wk be the unique hyperbolic component with angled internal address
+(S0 )p0 /q0 → . . . → (Sk ) and let P (ϑk , ϑ0k ) be the ray pair bounding its wake WWk . Let
+Wk0 be the component with angled internal address (S0 )p0 /q0 → . . . → (Sk )pk /qk → qk Sk ;
+it is an immediate bifurcation from Wk .
+   By Theorem 2.1, every c ∈ WWk has a repelling periodic point zc which is the landing
+point of the characteristic dynamic ray pair Pc (ϑk , ϑ0k ); we find it convenient to describe
+our proof in such a dynamic plane, even though the result is purely combinatorial. Let
+Θ be the set of angles of rays landing at zc ; this is the same for all c ∈ WWk . Especially
+if c ∈ Wk0 , it is well known and easy to see that Θ contains exactly qk elements, the first
+return map of zc permutes the corresponding rays transitively and their combinatorial
+rotation number is pk /qk . These rays disconnect C into qk sectors which can be labelled
+V0 , V1 , . . . , Vqk −1 so that the first return map of zc sends Vj homeomorphically onto Vj+1
+for j = 1, 2, . . . , qk − 2, and so that V1 contains the critical value and V0 contains the
+critical point and the ray Rc (0). Finally, under the first return map of zc , points in V0
+near zc map into V1 , and points in Vqk −1 near zc map into V0 . The number of sectors
+between V0 and V1 in the counterclockwise cyclic order at zc is then pk − 1, where pk
+is the numerator in the combinatorial rotation number.
+                        INTERNAL ADDRESSES AND GALOIS GROUPS                                  21
+
+   Now suppose the dynamic ray Rc (ϑ) contains the critical value or lands at it. Then
+Rc (ϑ) ∈ V1 , and Rc (2(j−1)Sk ϑ) ∈ Vj for j = 1, 2, . . . , qk −1. Counting the sectors between
+V0 and V1 means counting the rays Rc (ϑ), Rc (2Sk ϑ), . . . , Rc (2(qk −2)Sk ϑ) in these sectors,
+and this means counting the angles ϑ, 2Sk ϑ, . . . , 2(qk −2)Sk in (0, ϑ). The numerator pk
+exceeds this number by one, and this equals the number of angles ϑ, 2Sk ϑ, . . . , 2(qk −2)Sk
+in (0, ϑ].                                                                                     2
+
+Proof of Lemma 4.5 (Left or right ray). The n-th entry in the kneading
+sequence of ν(ϑ) is determined by the position of the angle 2n−1 ϑ ∈ {ϑ/2, (ϑ + 1)/2}.
+The n-th entry in the kneading sequence of W equals the n-th entry in the kneading
+sequence of ϑ̃ for ϑ̃ slightly greater than ϑ (for ϑ0 , we use an angle ϑ̃0 slightly smaller
+than ϑ̃); this is 1 if and only if 2n−1 ϑ = ϑ/2 and 0 if 2n−1 ϑ = (ϑ+1)/2. But 2n−1 ϑ = ϑ/2
+implies 2n−1 ϑ ∈ (0, 1/2), hence b = 0, while 2n−1 ϑ = (ϑ + 1)/2 implies 2n−1 ϑ ∈ (1/2, 1)
+and b = 1. The reasoning for ϑ0 is similar.                                               2
+
+Proof of Proposition 4.7 (Internal Address and Renormalization). We
+only discuss the case of simple renormalization (the case of crossed renormalization is
+treated in [RS, Corollary 4.2]).
+   Fix a hyperbolic component W of period n. Let MW be the component of n-
+renormalizable parameters in M containing W (all c ∈ W are n-renormalizable), and
+let ΨW : M → MW be the tuning homeomorphism; see [Ha, M3, M2] or [BKS2, Sec-
+tion 10]. Let 1 → S1 → . . . → Sk = n be the internal address of W . Then the internal
+address of every c ∈ MW starts with 1 → S1 → . . . → Sk = n because MW contains
+no hyperbolic component of period less than n, so points in MW are not separated
+from each other by parameter ray pairs of period less than n. All hyperbolic compo-
+nents within MW , and thus all ray pairs separating points in MW , have periods that
+are multiples of n, so all internal addresses of parameters within MW have the form
+1 → S1 → . . . → Sk → Sk+1 . . . so that all Sm ≥ n are divisible by n. In fact, if
+c ∈ M has internal address 1 → S10 → . . . → Sk0 0 . . . , then it is not hard to see that the
+internal address of ΨW (c) is 1 → S1 → . . . → n → nS10 → . . . → nSk0 . . . (hyperbolic
+components of period S 0 in M map to hyperbolic components of period nS 0 in MW ,
+and all ray pairs separating points in MW are associated to hyperbolic components in
+MW that are images under ΨW ).
+   For the converse, we need dyadic Misiurewicz-Thurston parameters: these are by
+definition the landing points of parameter rays R(ϑ) with ϑ = m/2k ; dynamically, these
+are the parameters for which the singular orbit is strictly preperiodic and terminates
+at the β fixed point. If ϑ = m/2k , then the kneading sequence ν(ϑ) has only entries
+0 from position k + 1, so the internal address of ν(ϑ) contains all integers that are at
+least 2k − 1. But the internal address of ν(ϑ) from Algorithm 3.4 equals the internal
+address of R(ϑ) in parameter space (Proposition 3.5), and the landing point of R(ϑ) has
+22                                  DIERK SCHLEICHER
+
+the same internal address. Therefore, the internal address of any dyadic Misiurewicz-
+Thurston parameter contains all sufficiently large positive integers.
+   Suppose the internal address of some c ∈ M has the form 1 → S1 → . . . → Sk →
+Sk+1 . . . with Sk = n and all Sm ≥ n are divisible by n. There is a component W with
+address 1 → S1 → . . . → Sk so that c ∈ WW . If c 6∈ MW , then c is separated from MW
+by a Misiurewicz-Thurston parameter c∗ ∈ MW which is the tuning image of a dyadic
+Misiurewicz-Thurston parameter (see [D1], [M2, Section 8], or [BKS2, Corollary 9.27]).
+Therefore, the internal address of c∗ contains all integers that are divisible by n and
+sufficiently large, say at least Kn. Let S be the first entry in the internal address of c
+that corresponds to a component “behind MW ” (so that it is separated from MW by
+c∗ ). The long internal address of c contains “behind” W only hyperbolic components
+of periods divisible by n, and this implies that before and after c∗ there must be two
+components of equal period (greater than Kn) that are not separated by a ray pair of
+lower period. This contradicts Lavaurs’ Lemma.                                          2
+Remark. In Definition 3.8, we defined angled internal addresses in parameter space,
+but they can also be defined dynamically: the angles are combinatorial rotation num-
+bers of rays landing at characteristic periodic points the periods of which occur in the
+internal address. This allows us to give more dynamic proofs of several theorems that
+we proved in parameter space. For instance, changing numerators has no impact on
+whether an angled internal address is realized in the complex plane (Theorem 4.3): for
+the Hubbard trees at centers of hyperbolic components, this simply changes the em-
+bedding of the tree, but not the issue whether such a tree can be embedded (compare
+the discussion in [BKS2, Corollary 4.11 and Lemma 16.9]). (The denominators are
+determined already by the internal address without angles; see Lemma 4.2). Similarly,
+the angled internal address completely determines a Hubbard tree with its embedding
+and thus the dynamics at the center of a hyperbolic component; this is Theorem 3.9:
+the (finite) angled internal address completely specifies every hyperbolic component.
+
+                   6. Narrow Components and Admissibility
+   Angled internal addresses describe hyperbolic components, or more generally combi-
+natorial classes, in M uniquely. But are all possible angled internal addresses indeed re-
+alized (“admissible”)? Since the angles have no impact on admissibility (Theorem 4.3),
+this depends only on the internal address without angles. An infinite internal address
+is admissible if and only if all its finite truncations are admissible (because M is closed),
+so it suffices to investigate admissibility of all finite internal addresses 1 → . . . → Sk .
+An equivalent question is whether all sequences 1ν2 ν3 . . . νn−1 ? with νi ∈ {0, 1} are
+kneading sequences of periodic external angles.
+   Milnor and Thurston [MT] classified all real-admissible kneading sequences, i.e.,
+those sequences that occur for real quadratic polynomials: an n-periodic sequence in
+{0, 1}N is real-admissible if and only if it is the largest in a certain (non-lexicographic)
+                       INTERNAL ADDRESSES AND GALOIS GROUPS                              23
+
+order among its n periodic shifts; so roughly a fraction of 1/n of all n-periodic sequences
+is real-admissible (note the analogy to our Lemma 6.5: if any periodic sequence is the
+largest, among all its shifts, with respect to lexicographic order, then it corresponds
+to a certain kind of (usually non-real) hyperbolic components that we call “purely
+narrow”).
+   It turns out that not all sequences are (complex-)admissible either. This can be
+seen already by a statistical argument: there are 2n−2 possible kneading sequences of
+period n (starting the period with 1 and ending with ?), and there are 2n external rays
+of period n, landing in pairs at 2n−1 hyperbolic components of period n (both up to
+terms of order O(2n/2 ) corresponding to exact periods strictly dividing n). So every
+possible kneading sequence of period n should be realized on average by two hyperbolic
+components. Those on the real axis are only a small fraction, and all the others appear
+in pairs corresponding to complex conjugation of M (or equivalently replacing in the
+angled internal address the first angle pk /qk 6= 1/2 with 1 − pk /qk ). But a significant
+fraction of internal addresses exists more than twice: whenever there is a denominator
+qk 6∈ {2, 3, 4, 6}, then there are more than two numerators possible, or also when there
+are at least two denominators other than 1/2. The average time an admissible internal
+address is realized is thus greater than 2, so that the non complex-admissible internal
+addresses have positive measure (among all 0-1-sequences with the product measure).
+In [BS1], a complete classification of all complex admissible kneading sequences was
+given, but the criterion is rather non-trivial; and in [BS2] it was shown that complex
+admissible kneading sequences have positive measure among all 0-1-sequences.
+   The simplest candidate internal address that is not complex admissible is 1 → 2 →
+4 → 5 → 6 with kneading sequence ν = 101100. If it existed, the kneading sequence
+“just before” the component would be A(ν) = 101101 of period 3, so the period 6
+component (the limiting kneading sequence outside the wake) would be a bifurcation
+from a period 3 component, but the period 3 component does not show up in the
+internal address. Moreover, the period 3 component would have kneading sequence
+101 with an infinite internal address! There is a hyperbolic component of period 3
+with internal address 1 → 2 → 3 and kneading sequence 100, so our candidate period
+6 component would bifurcate from this component “outside of the wake”. So this
+internal address does not exist, and neither does any that starts with 1 → 2 → 4 →
+5 → 6 → . . . It turns out [BS1] that any non-existing kneading sequence is generated
+by a similar process.
+   How can one describe all admissible internal addresses? Given any finite internal
+address 1 → S1 → . . . → Sk , what are the possible continuations Sk+1 > Sk ? In
+this section, we give a precise answer for a particular kind of components that we call
+“purely narrow”: a “narrow” component is one for which we have good control, and
+purely narrow means that we construct the internal address along components that are
+all narrow.
+24                                  DIERK SCHLEICHER
+
+   Every component W of period n has an associated internal address (finite, ending
+with entry n); compare the remark before Definition 3.8. The component W also has
+an associated periodic kneading sequence ν(W ) consisting only of entries 0 and 1: one
+way of defining this is to take any parameter ray R(ϕ) with irrational ϕ landing at
+∂W ; then ν(W ) := ν(ϕ). Equivalently, let P (ϑ, ϑ0 ) be the parameter ray pair landing
+at the root of W ; then ϑ and ϑ0 have period n and ν(ϑ) = ν(ϑ0 ) are ?-periodic of period
+n, and ν(W ) = A(ν(ϑ)) = A(ν(ϑ0 )) (see Lemma 3.1 and Proposition 3.5). Of course,
+the internal address of W is the same as the internal address of R(ϕ), R(ϑ), R(ϑ0 ) or
+of ϕ, ϑ or ϑ0 .
+6.1. Definition (Narrow Component)
+A hyperbolic component of period n is narrow if its wake contains no component of
+lower period, or equivalently if the wake has width 1/(2n − 1).
+
+Remark. It follows directly from (1) that if W 0 is a bifurcation from another compo-
+nent W , then W 0 is narrow if and only if W has period 1.
+   If W, W 0 are two hyperbolic components of periods n and n0 so that W 0 is contained
+in the wake WW of W , then we say that W 0 is visible from W if there exists no
+parameter ray pair of period less than n0 that separates W and W 0 . If n < n0 , then
+this is equivalent to the condition that the internal address of W 0 be formed by the
+internal address of W , directly extended by the entry n0 .
+6.2. Lemma (Visible Components from Narrow Component)
+For every narrow hyperbolic component of period n, there are visible components of all
+periods greater than n. More precisely, every p/q sublimb contains exactly n visible
+components: exactly one component each of period qn − (n − 1), qn − (n − 2),. . . , qn.
+
+Proof. Let W be a narrow hyperbolic component of period n and consider its p/q-
+subwake. The visible components in this wake have periods at most qn. First we show
+that any two visible components within the p/q-subwake of W have different internal
+addresses. By way of contradiction, suppose there are two components W1 and W2 of
+equal period m ≤ qn with the same internal address. By Theorem 3.9 there must be
+another hyperbolic component W 0 in the same subwake of W so that W1 and W2 are in
+different p1 /q 0 - and p2 /q 0 -subwakes of W 0 with q 0 ≥ 3 (different hyperbolic components
+with the same internal address must have different angled internal addresses). Let
+n0 > n be the period of W 0 . Then the width of these subwakes is, according to (1),
+               n0    2                             0                       0
+           0 (2 − 1)              (2n − 1)2 (2n − 1)2       2n − 1 (2n − 1)2
+         |W | q0 n0        ≤ |W | qn         · q0 n0      = qn       ·
+              2 −1                 2 −1        2 −1        2 − 1 2q0 n0 − 1
+                                      0 0            0 0         0
+                             2n (2(2−q )n )(1 − 2−q n )−1   2(n−n ) · 2      1
+                           <                              ≤ qn          ≤ qn
+                                        2 −1
+                                         qn                  2 −1        2 −1
+                       INTERNAL ADDRESSES AND GALOIS GROUPS                              25
+
+because W 0 is contained in the p/q-wake of W . But this is not large enough to contain
+a component of period at most qn, a contradiction.
+   The next step is to prove that every subwake of W of denominator q contains exactly
+2 external rays with angles a/(2(q−1)n+k − 1) for 1 ≤ k ≤ n, including the two rays
+ k
+
+bounding the wake. In fact, the width of the wake is (2n − 1)/(2qn − 1), so the number
+of rays one expects by comparing widths of wakes is
+           (2n − 1)(2(q−1)n+k − 1)     k   2k − 2n − 2(q−1)n+k + 1
+                                    = 2  +                         =: 2k + α,
+                   2qn − 1                         2qn − 1
+where an easy calculation shows that −1 ≤ α < 1 and that α = −1 can occur only for
+k = n. The actual number of rays can differ from this expected value by no more than
+one and is even, hence equal to 2k . Moreover, no such ray of angle a/(2(q−1)n+k − 1) can
+have period smaller than (q − 1)n + k because otherwise it would land at a hyperbolic
+component of some period dividing (q − 1)n + k; but in the considered wake there
+would not be room enough to contain a second ray of equal period.
+   This shows that, for any k ≤ n, the number of hyperbolic components of period
+m = (q − 1)n + k in any subwake of W of denominator q equals 2k−1 . They must
+all have different internal addresses. The single component of period (q − 1)n + 1
+takes care of the case k = 1, and its wake subdivides the p/q-subwake of W into two
+components. There are two components of period (q − 1)n + 2, and since their internal
+addresses are different, exactly one of them must be in the wake of the component of
+period (q − 1)n + 1, while the other is not; the latter one is visible from W . (The
+non-visible component is necessarily narrow, while the visible component may or may
+not be narrow.)
+   So far we have taken are of 3 components, and their wake boundaries subdivide the
+p/q-subwake of W into 4 pieces. Each piece most contain one component of period
+(q − 1)n + 3, so exactly one of these components is visible from W , and so on. The
+argument continues as long as we have uniqueness of components for given internal
+addresses, which is for k ≤ n.                                                          2
+6.3. Lemma (Narrow Visible Components from Narrow Component)
+Suppose W and W 0 are two hyperbolic components of periods n and n + s with s > 0
+so that W is narrow and W 0 is visible from W . Let k ∈ {1, . . . , n − 1, n} be so that
+s ≡ k modulo n. Then the question whether or not W 0 is narrow depends only on the
+first k entries in the kneading sequence of W (but not otherwise on W ).
+Proof. By Lemma 6.2, every p/q-subwake of W contains exactly one visible hy-
+perbolic component Wm of period m = (q − 1)n + k for k = 1, 2, . . . , n. Such a
+component Wm is narrow unless the wake WWm contains one of the components Wm0
+with m0 = (q − 1)n + k 0 and k 0 ∈ {1, 2, . . . , k − 1}. If there is such a component, let
+m0 be so that the width |Wm0 | is maximal; then Wm and Wm0 cannot be separated by
+a parameter ray pair of period less than m0 . This makes m0 unique.
+26                                    DIERK SCHLEICHER
+
+    In order to find out whether the visible component Wm0 is contained in WWm , we
+need to compare the kneading sequence ν associated to W with the kneading sequence
+ν 0 “just before” Wm0 and determine whether their first difference occurs at position m:
+according to Corollary 3.6, the position of the first difference is the least period of two
+ray pairs separating W and Wm0 . If this difference occurs after entry m, then the ray
+pairs landing at the root of Wm do not separate W from Wm0 ; the difference cannot
+occur before entry m because of visibility of Wm and the choice of m0 .
+    By visibility of Wm0 from W , the kneading sequences ν and ν 0 coincide for at least
+                                                                     0              0
+m > n entries. Eliminating these, we need to compare σ m (ν) with σ m (ν 0 ) = ν 0 for
+   0
+                                                                     0
+m − m0 = k − k 0 < n entries. But the first k − k 0 entries in σ m (ν) coincide with those in
+    0
+σ k (ν) (because ν has period n), and the first k−k 0 entries in ν 0 and ν are also the same;
+                                                             0
+so we need to compare the first k − k 0 entries in σ k (ν) with ν: these are the entries
+νk0 +1 . . . νk and ν1 . . . νk−k0 . This comparison involves only the first k entries in ν. (The
+precise criterion is: W 0 is not narrow if and only if there is a k 0 ∈ {1, 2, . . . , k − 1} with
+ρ(k 0 ) = k.)                                                                                   2
+
+6.4. Proposition (Combinatorics of Purely Narrow Components)
+Consider a hyperbolic component W with internal address 1 → S1 → . . . → Sk and
+associated kneading sequence ν. Suppose that νSi = 0 for all i = 1 = 2, . . . , k. Then W
+is narrow and for every Sk+1 > Sk , there exists a hyperbolic component with internal
+address 1 → S1 → . . . → Sk → Sk+1 ; it is narrow if and only if νSk+1 = 1.
+
+Proof. We prove the claim by induction on the length of internal addresses, starting
+with the address 1 of length 0. The associated component has period 1, it is narrow
+and has ν = 1, and there is no condition on νSi to check. For every S1 > 1, there
+exists a hyperbolic component with internal address 1 → S1 (these are components
+of period S1 bifurcating immediately from the main cardioid). By the remark after
+Definition 6.1, these components are narrow, and indeed νS1 = 1.
+   Now assume by induction that the claim is true for a narrow component Wk−1 with
+internal addresses 1 → S1 → . . . → Sk−1 of length k − 1 and associated kneading
+sequence µ. We will prove the claim when W is a hyperbolic component with internal
+address 1 → S1 → . . . → Sk−1 → Sk of length k and with associated internal address
+ν so that νSk = 0. First we show that W is narrow: by the inductive hypothesis, it is
+narrow if and only if µSk = 1, but this is equivalent to νSk = 0 because ν and µ first
+differ at position Sk .
+   Consider some integer Sk+1 > Sk . By Lemma 6.2, there exists another component
+Wk+1 with internal address 1 → S1 → . . . → Sk → Sk+1 . We need to show that it is
+narrow if and only if νSk+1 = 1. If Sk+1 is a proper multiple of Sk , then the assumption
+νSk = 0 implies νSk+1 = 0, and we have to show that Wk+1 is not narrow. Indeed,
+Wk+1 is a bifurcation from W by Lemma 4.1, and by the remark after Definition 6.1
+bifurcations are narrow if and only if they bifurcate from the period 1 component.
+                         INTERNAL ADDRESSES AND GALOIS GROUPS                                   27
+
+                                           0          0
+   We can thus write Sk+1 = qSk + Sk+1        with Sk+1  ∈ {Sk + 1, Sk + 2, . . . , 2Sk − 1}
+                                                                         0
+and q ∈ N. Again by Lemma 6.2, there exists another component Wk+1           with internal
+                                    0
+address 1 → S1 → . . . → Sk → Sk+1 ; by Lemma 6.3, it is narrow if and only if Wk+1
+is. But ν has period Sk , so νSk+1 = νSk+1
+                                         0   and the claim holds for Sk+1 if and only if it
+             0
+holds for Sk+1 . It thus suffices to restrict attention to the case Sk+1 < 2Sk . Whether
+or not Wk+1 is narrow is determined by the initial Sk+1 − Sk < Sk entries in ν.
+   Now we use the inductive hypothesis for Wk−1 : there exists a component W 0 with
+address 1 → S1 → . . . → Sk−1 → (Sk−1 + Sk+1 − Sk ), and it is narrow if and only if
+µSk−1 +Sk+1 −Sk = 1. The kneading sequences µ and ν first differ at position Sk , so their
+initial Sk+1 − Sk entries coincide. Therefore, again by Lemma 6.3, the component W 0 is
+narrow if and only if Wk+1 is. Therefore, Wk+1 is narrow if and only if µSk−1 +Sk+1 −Sk =
+1. Finally, we have
+                        νSk+1 = νSk+1 −Sk = µSk+1 −Sk = µSk−1 +Sk+1 −Sk
+by periodicity of ν (period Sk ) and of µ (period Sk−1 ) and because the first difference
+between ν and µ occurs at position Sk > Sk+1 − Sk . This proves the proposition. 2
+
+Remark. We call a hyperbolic component Wk+1 with internal address 1 → S1 →
+. . . → Sk → Sk+1 and associated kneading sequence ν purely narrow if νSi = 0 for
+i = 1, 2, . . . , k + 1. Proposition 6.4 implies that this is equivalent to the condition
+that 1 → S1 → . . . → Si−1 → Si describes a narrow component for i = 1, . . . , k + 1
+(hence the name). The asymmetry in the statement of the proposition (for narrow
+components, the last entry in ν must be 1, rather than 0 for all earlier components) is
+because the condition is with respect to the kneading sequence of period Sk , not with
+respect to the sequence of period Sk+1 associated to Wk+1 .
+Remark. For every narrow hyperbolic component, the previous results allow to con-
+struct combinatorially the trees of visible components within any sublimb; for purely
+narrow components, the global tree structure can thus be reconstructed by what we
+call “growing of trees”: see Figure 3. These issues have been explored further by
+Kauko [Ka].
+6.5. Lemma (Maximal Shift of Kneading Sequence)
+For a kneading sequence ν (without ?) with associated internal address 1 → S1 →
+. . . → Sk → . . . (finite or infinite), the following are equivalent:
+      (1) no shift σ k (ν) exceeds ν with respect to lexicographic ordering;
+      (2) for every r ≥ 1, we have νρ(r) = 0.
+      (3) for every k ≥ 1, we have νSk = 0.
+In all these cases, r < Sk implies ρ(r) ≤ Sk .
+
+Proof. Pick some r ≥ 1. Comparing σ r (ν) to ν in the lexicographic ordering means
+comparing the entries νr+1 νr+2 . . . νρ(r) to the entries ν1 ν2 . . . νρ(r)−r , where the position
+28                                               DIERK SCHLEICHER
+
+of first difference occurs by definition at position ρ(r) (in σ r (ν)) vs. at position ρ(r) − r
+(in ν). Therefore, ν > σ r (ν) if and only if νρ(r) = 0. Thus the first two conditions are
+equivalent, and the second implies the third because each Sk = ρ(Sk−1 ).
+
+
+
+                                                  20 21        25 26           30 31        35 36
+                                                          23             28            33
+                                                    22          27              32           37
+
+      6       7
+                                                     24             29           34
+                   9
+          8                 11
+                                 12
+                            13
+                                      14
+              10
+                                                                          38
+                       15                   16
+                                      18
+                                            17
+              5             20
+                                       19      XXX
+                                               y
+                       25        23                XXX
+                                                       XXX                19
+                                            21
+                                           22
+                                  24
+
+
+       Figure 3. Left: For a narrow hyperbolic component W (here of period
+       5), the trees of visible components within any p/q- and p0 /q 0 -subwake
+       are the same when adding (q 0 − q)n to the periods of all components
+       in the p/q-subwake; this “translation principle” follows directly from
+       Lemma 6.3, using just the combinatorics of internal addresses or knead-
+       ing sequences (even the embeddings of the trees are the same; this follows
+       from comparisons with dynamical planes). Right: if W 0 (here of period
+       19) is visible from W and both are narrow, then the tree of visible compo-
+       nents within the 1/2-subwake of W 0 can be reconstructed from the trees
+       of visible components within various subwakes of W : if n0 and n are the
+       periods of W 0 and W , then the tree formed by the visible components
+       in the 1/2-subwake of W 0 of periods n0 + 1, . . . , 2n0 − 1 (excluding the
+       bifurcating component of period n0 ) equals the tree formed by the visible
+       components of periods n + 1, . . . , n + n0 − 1 in the 1/q-subwakes of W ,
+       adding n0 − n to all periods.
+
+
+
+
+                                                                                1
+
+
+
+                                            1
+                        INTERNAL ADDRESSES AND GALOIS GROUPS                                  29
+
+    Now suppose that ν satisfies the third condition. For k = 1, 2, . . . , define ν k to be the
+kneading sequence (without ?) corresponding to the finite internal address 1 → S1 →
+. . . → Sk , so that ν k has period Sk . Let ρν k be the non-periodicity function associated
+to ν k , i.e., the first difference between σ r (ν k ) and ν k occurs at position ρν k (r) − r.
+    We will show by induction that for all r < Sk , we have ρν k (r) ≤ Sk and ν k ρν k (r) = 0,
+assuming that this holds for Sk−1 and ν k−1 .
+    Suppose there is an r so that ρν k (r) > Sk . We have ρν k−1 (r) = Sk because ν k−1
+and ν k differ at position Sk (for the first time). By hypothesis, ν k Sk = νSk = 0,
+hence ν k−1 Sk = 1. But now we have ν k−1 ρν k−1 (r) = 1, in contradiction to the inductive
+hypothesis.
+    Now we show ν k ρν k (r) = 0 for all r. If ρν k (r) < Sk , then we have ρν k (r) = ρν k−1 (r)
+and thus ν k ρν k (r) = ν k−1 ρν k−1 (r) = 0 by inductive hypothesis. And if ρν k (r) = Sk , then
+the claim holds by hypothesis.
+    Therefore condition (3) implies (2), so all three are equivalent.                           2
+
+6.6. Proposition (Internal Address of Purely Narrow Hyp. Component)
+Every finite internal address of the type described in Lemma 6.5 is realized and cor-
+responds to purely narrow hyperbolic components, and conversely each purely narrow
+hyperbolic component has an internal address of this type.
+
+Proof. A hyperbolic component with internal address 1 → S2 → . . . → Sk and
+associated kneading sequence ν is purely narrow by definition if νSk = 0 for all k.
+  Conversely, it follows inductively from Proposition 6.4 that all internal addresses
+1 → S1 → . . . → Sk are realized by narrow components because the associated kneading
+sequence ν satisfies νSi = νρ(Si−1 ) = 0.                                           2
+
+Remark. The existence of kneading sequences as described in this result can also
+be derived from the general admissibility condition on kneading sequences, see [BKS2,
+Corollary 5.20] (this is a more abstract and difficult, but also more general result).
+Schmeling observed that sequences that are maximal shifts with respect to the lexico-
+graphic order are exactly the fixed points of the map ϑ 7→ ν(ϑ). Recently, Buff and
+Tan Lei observed [BT] that this gives a simple combinatorial proof of the existence of
+kneading sequences as in Lemma 6.5, without interpretation in parameter space.
+
+                     7. Symbolic Dynamics and Permutations
+   We will now discuss permutations of periodic points of pc (z) = z 2 + c. We make
+a brief excursion to algebra and describe our theorem first in algebraic terms (for
+readers that are less familiar with these algebraic formulations, we restate the result
+in Theorem 7.3). For n ≥ 1, let Qn (z) := p◦n
+                                            c (z) − z (consider these as polynomials in
+30                                 DIERK SCHLEICHER
+
+z with coefficients in C[c]). The roots of Qn are periodic points of period dividing n,
+so we can factor them as                   Y
+                                     Qn =     Pk ;
+                                            k|n
+this product defines the Pk recursively, starting with P1 = Q1 .
+7.1. Theorem (Galois Groups of Polynomials)
+For every n ≥ 1, the polynomials Pn are irreducible over C[c]. Their Galois groups Gn
+consist of all the permutations of the roots of Pn that commute with the dynamics of
+pc . There is a short exact sequence
+                         0 −→ (Zn )Nn −→ Gn −→ SNn −→ 0 ,
+where Zn = Z/nZ, while Nn is the number of periodic orbits of exact period n for pc
+with c ∈ Xn , and SNn is the symmetric group on Nn elements.
+   In this statement, the injections (Zn )Nn → Gn correspond to independent cyclic
+permutations of the Nn orbits of period n, while the surjection is the projection from
+periodic points to periodic orbits and yields arbitrary permutations among the orbits.
+This theorem was first shown by Bousch [Bo] by more algebraic methods and more
+recently by Morton and Patel in [MP].
+   A related statement in parameter space is still unsolved: consider the polynomials
+Q̃n (c) := Qn (c) = p◦n
+                     c (c) − c ∈ Z[c]. Their roots are parameters c for which the critical
+orbit is periodic of period dividing n (i.e., cQis the center of a hyperbolic component of
+period n), so we can again factor as Q̃n = k|n P̃k with P̃1 = Q̃1 .
+7.2. Conjecture (Galois Groups for Centers of Hyperbolic Components)
+All P̃n are irreducible over Q, and their Galois groups are the full symmetric groups.
+  This would say that the centers of hyperbolic components of fixed period n have the
+maximal symmetry possible. Manning confirmed this conjecture for low values of n by
+computer experiments (unpublished).
+  Our approach for proving Theorem 7.1 will be using analytic continuation, like in the
+proof of the Ruffini-Abel theorem. This will yield explicit paths along which analytic
+continuation yields any given permutations. For specific values of c ∈ C, the Pn are
+polynomials in C[z] and factor over C; we write them as Pn (c). Let
+                    Xn := {c ∈ C : all roots of Pn (c) are simple} .
+Then all periodic points of period n can be continued analytically through Xn , so the
+fundamental group of Xn (with respect to any basepoint) acts on periodic points by
+analytic continuation. The question is which permutations can be so achieved. Of
+course, all permutations have to commute with the dynamics: if z is a periodic points
+of pc , then any permutation π that is achieved by analytic continuation must have the
+property that pc (π(z)) = π(pc (z)). It turns out that this is the only condition.
+                        INTERNAL ADDRESSES AND GALOIS GROUPS                                 31
+
+7.3. Theorem (Analytic Continuation of Periodic Points)
+For every period n ≥ 1, analytic continuation in Xn induces all permutations among
+periodic points of exact period n that commute with the dynamics.
+   If z0 is a double root of Pn (c0 ) for some c0 ∈ C , then z0 is also a double root of Qn and
+(d/dz)Qn (z0 ) = 0, hence µ := (d/dz)p◦n     c0 (z0 ) = 1. Here µ is the multiplier of the peri-
+odic orbit containing z0 . It is well known that a quadratic polynomial can have at most
+one non-repelling cycle. If µ = 1, then the indifferent orbit is called parabolic; it is possi-
+ble that the exact period of this orbit divides n, and the first return map of the parabolic
+orbit has a multiplier that may be a root of unity. Then c0 is the root of a hyperbolic
+component of period n (or dividing n) and thus the landing point of two parameter rays
+R(ϑ1 ) and R(ϑ2 ) with angles ϑi = a1 /(2n − 1). It follows that C \ Xn is finite, and all
+periodic points of period n can be continued analytically along curves in Xn (as roots of
+                      S
+Pn (c)). (However, n C \ Xn = ∂M: every c ∈ ∂M is a limit point of centers of hyper-
+bolic components [DH], and it follows easily that the same is true for parabolics because
+for every ε > 0 almost every center has a parabolic parameter at distance less than ε).
+   Hyperbolic components come in two kinds, primitive and satellite, depending on the
+local properties of their roots. The two cases are as follows.
+7.4. Lemma (Parabolic Parameters and Their Local Dynamics)
+Suppose that pc0 has a parabolic orbit of exact period n with multiplier µ0 . Then c0 is
+the root of a unique hyperbolic component, and there are two possibilities:
+     The Primitive Case: µ0 = 1 and the parabolic orbit is the merger of two orbits
+        of period n. A small loop in parameter space around c0 interchanges these two
+        orbits and leaves all other orbits of period n invariant. The parameter c0 is the
+        root of a single hyperbolic component of period n, and not on the boundary of
+        any other hyperbolic component.
+     The Satellite Case: µ0 6= 1 is a q-th root of unity for some q ≥ 2 and the
+        parabolic orbit is the merger of one orbit of period n and another orbit of period
+        qn. A small loop in parameter space around c0 induces a cyclic permutation
+        on the period qn orbit and leaves all other periodic orbits invariant, including
+        the period n orbit that becomes parabolic at c0 . This cyclic permutation has
+        cycles of length q, and thus it operates transitively on the orbit if and only if
+        n = 1. The parameter c0 is the root of a unique hyperbolic component of period
+        qn and on the boundary of exactly one further hyperbolic component, and this
+        component has period n.
+
+Proof. The first return map of a parabolic orbit has the local form f (z) = z 7→
+µ0 z + z k+1 + O(z k+2 ) with µ0 a root of unity and k ≥ 1.
+   We first discuss the case µ0 = 1. Then there are k parabolic petals at each of the
+parabolic periodic points, and each of them has to attract a critical orbit; since in our
+case there is only a single critical orbit, we have k = 1. So f (z) − z has a double zero
+32                                 DIERK SCHLEICHER
+
+at z = 0 and the parabolic orbit splits up under perturbations of c0 into two orbits
+of period n. Let U be a neighborhood of c0 in parameter space, small enough so that
+there are no other parabolic parameters of period n in U .
+    Analytic continuation of all orbits of period n is possible locally for all parameters
+in U \ {c0 }. Two orbits become parabolic at c0 , the others can be continued globally
+throughout U . Hence a loop in U \ {c0 } around c0 either interchanges the two near-
+parabolic orbits, or it keeps all period n orbits invariant. But in the latter case, the
+Open Mapping Principle implies that both of these orbits can become attracting near
+c0 , so U intersects two hyperbolic components (or a single hyperbolic component that
+has c0 twice on its boundary). But no two hyperbolic components of equal period
+touch [DH], [M2, Sec. 6] or [Sch1, Corollary 5.7], and the boundary of any hyperbolic
+component is a Jordan curve [DH], [Sch1, Corollary 5.4]. Hence the two orbits are
+indeed interchanged.
+    Since all orbits of periods other than n are repelling for the parameter c0 , the point
+c0 is not on the boundary of any hyperbolic component of period other than n, but of
+course it is on the boundary of a single hyperbolic component of period n.
+    If µ0 = e2πip/q , then pc0 has a single parabolic orbit of period n, and it can be
+continued analytically in a neighborhood of c0 . The q-th iterate has the form f ◦q (z) =
+        0          0
+z + z k +1 + O(z k +2 ) with k 0 petals at each parabolic point. Since f relates groups of
+q of these petals on one orbit, we have k 0 = qm, and since each orbit of petals has to
+attract a critical orbit as above, we have m = 1 and k 0 = q. Under perturbation, the
+parabolic fixed point of f ◦q splits up into q + 1 fixed points: these are the fixed point
+of f and a single orbit of period q. All other orbits are repelling.
+    A small loop around c0 can thus only act on the perturbed orbit of period qn, and it
+must do so by some cyclic permutation. The parameter c0 is clearly on the boundary
+of at least one hyperbolic component of period n and qn each — and since components
+of equal period never touch, it is on the boundary of exactly one component of period
+n and qn, and not on the boundary of any other hyperbolic component.
+    Perturbing c0 to nearby parameters c, every parabolic periodic point of pc0 breaks up
+into one point w of period n and q points of period qn. These q points form, to leading
+order, a regular q-gon with center w because the first return map of w has the local
+form z 7→ µz with µ near e2πip/q . When c turns once around c0 , analytic continuation
+induces a cyclic permutation among these q points of period n so that during the loop,
+the q points of period n continue to lie on (almost) regular q-gons. When the loop
+is completed, the vertices of the q-gon are restored, so the q-gon will rotate by s/q
+of a full turn, for some s ≥ 1. If s > 1, then the period qn orbit and its multiplier
+would be restored to leading order after c has completed 1/s-th of a turn, and since
+boundaries of hyperbolic components are smooth curves this would imply that c0 was
+on the boundary of s hyperbolic components of period qn, and this is impossible as
+above. Therefore s = 1.                                                                  2
+                        INTERNAL ADDRESSES AND GALOIS GROUPS                                  33
+
+   The fundamental group of Xn (with respect to any basepoint) acts on the set of
+periodic points of pc of period n by analytic continuation. Set X := C \ (M ∪ R+ ): this
+is a simply connected subset of all Xn and will be used as a “fat basepoint” for the
+fundamental group of Xn .
+   For every c ∈ X we will describe periodic points of pc using symbolic dynamics: since
+c 6∈ M, the critical value c is on the dynamic ray Rc (ϑ) for some ϑ ∈ S1 . Therefore the
+two dynamic rays Rc (ϑ/2) and Rc ((ϑ + 1)/2) both land at 0 and separate the complex
+plane into two open parts, say U0 and U1 so that c ∈ U1 (see Figure 4). The partition
+boundary does not intersect the Julia set Jc of pc , so we have Jc ⊂ U0 ∪ U1 . Every
+                                                                               ◦(k−1)
+z ∈ Jc has an associated itinerary τ1 τ2 τ3 . . . , where τk ∈ {0, 1} so that pc      (z) ∈ Uτk .
+
+
+
+                                   Rc (ϑ)
+                                   c               Rc (ϑ/2)
+
+
+                          0
+
+                                                                1
+                                              Rc ((ϑ + 1)/2)
+
+
+
+       Figure 4. The partition for disconnected quadratic Julia sets is defined
+       by the two dynamic rays that crash into the critical point; itineraries are
+       defined with respect to this partition. The figure-8-curves are equipo-
+       tentials (curves of equal speed of escape).
+
+
+7.5. Lemma (Permutations and Symbolic Dynamics)
+Let c0 be the landing point of the parameter ray R(ϑ), where ϑ = a/(2n − 1). We
+consider the action of analytic continuation along a small loop around c0 starting and
+ending at R(ϑ).
+     • If c0 is the root of a primitive component, then analytic continuation along this
+       loop interchanges the two periodic points with itineraries A(ν(ϑ)) and A(ν(ϑ)).
+     • If c0 is the root of a satellite component, then analytic continuation along this
+       loop affects the orbit of the point with itinerary A(ν(ϑ)).
+34                                  DIERK SCHLEICHER
+
+Proof. Let R(ϑ0 ) be the second parameter ray landing at c0 and let U ⊂ C be a disk
+neighborhood of c0 in which c0 is the only puncture of Xn , and which intersects no
+parameter ray at n-periodic angles other than R(ϑ) and R(ϑ0 ). Let U 0 := U \ (R(ϑ) ∪
+R(ϑ0 )); this set is connected because c0 ∈ U 0 .
+   Since the landing point of the periodic dynamic ray Rc (ϑ) depends continuously on
+the parameter whenever the ray lands ([DH, Exposé XVII], [Sch1, Proposition 5.2]),
+which is everywhere in C except on parameter rays at angles R(2k ϑ) with k ∈ N, we
+can define a continuous function z(c) as the landing point of the dynamic ray Rc (ϑ)
+for c ∈ U 0 .
+   In the primitive case, analytic continuation along a simple loop around c0 inter-
+changes z(c) with some point z 0 (c) on a different orbit (Lemma 7.4, using the fact
+that Rc0 (ϑ) lands on the parabolic orbit). The itinerary of z can be determined most
+easily when c ∈ U 0 is on a parameter ray R(ϑ̃) with ϑ̃ near ϑ: the itinerary of z
+equals the itinerary of the angle ϑ under angle doubling with respect to the partition
+S1 \ {ϑ̃/2, (ϑ̃ + 1)/2}. This itinerary has period n, and for ϑ̃ sufficiently close to ϑ it
+equals limϕ%ϑ ν(ϕ) or limϕ&ϑ ν(ϕ) (depending on which side of ϑ the angle ϑ̃ is), and
+these are A(ν(ϑ)) or A(ν(ϑ)).
+   In the satellite case, z(c) is on the orbit of period n whenever c is outside of the wake
+bounded by the two parameter rays R(ϑ) and R(ϑ0 ) (inside the wake, or for c = c0 on
+the wake boundary, the dynamic ray Rc (ϑ) lands on a point of lower period). This is
+the orbit that is affected by analytic continuation along loops around c0 (Lemma 7.4
+again), and the itinerary equals as above the itinerary of ϑ under angle doubling with
+respect to the partition S1 \ {ϑ̃/2, (ϑ̃ + 1)/2} for ϑ̃ near ϑ but outside our wake; using
+the convention that ϑ < ϑ0 , then the itinerary equals limϕ&ϑ ν(ϕ) = A(ν(ϑ)). (The
+other limit limϕ%ϑ ν(ϕ) equals A(ν(ϑ)), and its period equals the period of the orbit
+at which the ray Rc (ϑ) lands within the wake; this is a proper divisor of n.)            2
+
+7.6. Proposition (Symmetric Permutation Group on Orbits)
+Analytic continuation in Xn induces the full symmetric group on the set of periodic
+orbits of period n.
+
+Proof. The domain Xn is the complement of the finite set of roots of components
+of period n, and a small loop around any of these roots affects at most two periodic
+orbits of period n; if it does affect two orbits, then both orbits are interchanged. The
+permutation group among the periodic orbits of period n is thus generated by pair
+exchanges. As soon as it acts transitively, it is automatically the full symmetric group.
+   It thus suffices to show that any orbit of period n can be moved to the unique orbit
+containing the itinerary 11 . . . 110. In fact, it suffices to show the following: suppose a
+periodic point has an itinerary containing at least two entries 0 during its period; then
+it can be moved to a periodic point whose itinerary has one entry 0 fewer per period.
+                       INTERNAL ADDRESSES AND GALOIS GROUPS                              35
+
+Repeated application will bring any periodic point onto the unique orbit with a single
+0 per period, i.e., onto the orbit containing the itinerary 11 . . . 110.
+    Now consider a periodic point z of period n and assume that its itinerary τz contains
+at least two entries 0 per period. Let τ be the maximal shift of τz (with respect to
+the lexicographic order), and let τ 0 be the same sequence in which the n-th entry
+(which is necessarily a 0 in τ ) is replaced by a 1, again repeating the first n entries
+periodically. Then by Lemma 6.5 there is a narrow hyperbolic component W with
+associated kneading sequence ν(W ) = τ . Let R(ϑ) be a parameter ray landing at the
+root of W ; then A(ν(ϑ)) = ν(W ), so the ?-periodic sequence ν(ϑ) coincides with τ and
+τ 0 for n − 1 entries. The component W is primitive: by the remark after Definition 6.1,
+a narrow component that is not primitive must bifurcate from the period 1 component,
+and it would then have internal address 1 → n and kneading sequence with a single
+entry 0 in the period. Let c0 be the root of W . By Lemma 7.5, a small loop around c0
+interchanges the periodic points with itineraries τ and τ 0 . This is exactly the statement
+we need: we found a loop along which analytic continuation turns z into a periodic
+point whose itinerary has one entry 0 fewer per period.                                  2
+
+Proof of Theorem 7.3. Analytic continuation can achieve only permutations that
+commute with the dynamics. To see that all of them can actually be achieved, it
+suffices to specify one loop in Xn that permutes one orbit transitively and leaves all
+other orbits (of the same period) unchanged: together with transitive permutations of
+all orbits, this generates all permutations that commute with the dynamics.
+   Let c0 be the landing point of the parameter ray R(1/(2n − 1)); it is the bifurca-
+tion point from the period 1 component to a component of period n. According to
+Lemma 7.4, a small loop around c0 induces a transitive permutation on a single orbit
+of period n and leaves all other orbits unchanged. This proves the claim.           2
+
+7.7. Corollary (Riemann Surface of Periodic Points)
+For every n ≥ 1, the analytic curve
+            {(c, z) : c ∈ Xn and z is a periodic under pc of exact period n}
+is connected, i.e., it is a Riemann surface.
+  These results can be extended to preperiodic points as follows [Mü].
+7.8. Corollary (Permutations of Preperiodic Points)
+Consider the set of preperiodic points that take exactly k iterations to become periodic
+of period n. For each fixed pair of positive integers k and n, analytic continuation along
+appropriate curves in C achieves all permutations that commute with the dynamics.
+
+Proof. The parameter ray R(ϑk,n ) with ϑk,n = 1/(2k 2(n−1) ) lands at a Misiurewicz-
+Thurston-parameter ck,n for which the dynamic ray Rck,n (ϑ) lands at the critical value
+36                                  DIERK SCHLEICHER
+
+[DH, Sch1]. We have νk,n := ν(ϑk,n ) = 11 . . . 1 11 . . . 10 = 1k 1n−1 0. A small loop
+around ck,n interchanges the two preperiodic points with itineraries 0νk,n and 1νk,n
+(these are the two preimage itineraries of the critical values): every periodic point can
+be continued analytically in a sufficiently small neighborhood of ck,n , and the same is
+true for all points on the backwards orbits of these points as long as taking preimages
+does not involve the critical value. It follows that small loops around ck,n interchange
+the preperiodic points with itineraries τ 0νk,n and τ 1νk,n for every finite sequence τ over
+{0, 1}.
+   Consider a preperiodic point z with itinerary τ 1 1n−1 0, where τ is an arbitrary string
+over {0, 1} of length k − 1 (the entry after τ must be 1, or the periodic part in the
+itinerary would start earlier). If τ has at least one entry 0, there is a value k 0 so that a
+small loop around ck0 ,n turns the last entry 0 within τ into an entry 1. Repeating this a
+finite number of times, z can be continued analytically into the preperiodic point with
+itinerary νk,n . Analytic continuation thus acts transitively on the set of preperiodic
+points with itineraries τ 1 1n−1 0, for all 2k−1 sequences τ of length k − 1. Since this is
+achieved by pair exchanges, the full symmetric group on these points is realized.
+                                                                                   ◦n0 0
+   Two preperiodic points z, z 0 of pc are on the same grand orbit if p◦nc (z) = pc (z ) for
+some positive integers n, n0 . In terms of symbolic dynamics, this is the case if they have
+the same period, and the periodic parts of their itineraries are cyclic permutations of
+each other. A permutation of preperiodic points of preperiod k and period n on the
+same grand orbit commutes with the dynamics if and only if it induces the same cyclic
+permutations on the periodic parts of the orbit.
+   For the grand orbit containing the point with itinerary 1n−1 0, all permutations that
+commute with the dynamics can thus be achieved by analytic continuation around
+Misiurewicz-Thurston parameters ck,n and the root of the hyperbolic component 11/n →
+n (a loop around the latter induces a transitive cyclic permutation of the periodic orbit
+containing the periodic point with itinerary 1n−1 0).
+   Since analytic continuation induces the full symmetric group on the set of grand
+orbits, the claim follows.                                                                 2
+
+  Note that any permutation of preperiodic points of preperiod k and period n induces
+a permutation of preperiodic points of preperiod in {k −1, k −2, . . . , 1, 0} and period n.
+Analytic continuation takes place in Xn from which finitely many Misiurewicz-Thurston
+points are removed.
+
+   Remark on Higher Degree Unicritical Polynomials. Analogous results can
+also be obtained for the families of unicritical polynomials, parametrized in the form
+z 7→ z d + c for d ≥ 2. All our results have generalizations to these families, and
+analytic continuation makes it possible to achieve all permutations of periodic points
+that commute with the dynamics; for details, see [LS, Section 12]. Note that it is
+a much stronger statement to say that all permutations can be achieved by analytic
+                         INTERNAL ADDRESSES AND GALOIS GROUPS                                   37
+
+continuation in the one-dimensional space of unicritical polynomials, rather than in
+the full d − 1-dimensional space of general degree d polynomials.
+    For preperiodic unicritical polynomials of degree d > 2, there is one more invariant
+that is preserved under analytic permutation: preperiodic itineraries have the form
+τ = τ1 τ2 . . . τk τk+1 . . . τk+n with τi ∈ {0, 1, . . . , d − 1}. Analytic continuation can move
+the preperiodic point with this itinerary to any other preperiodic point with itinerary
+τ 0 = τ10 τ20 . . . τk0 τk+1
+                         0          0
+                             . . . τk+n           0
+                                        provided τk+n −τk0 = τk+n −τk (modulo d): not only must the
+length of preperiod and period be preserved, but also the “cyclic difference” between
+the last preperiodic point and its image point one full period later: both points have
+the same image, and the cyclic order among all points with that image is preserved. All
+permutations can be achieved that are compatible with the dynamics and that respect
+this condition.
+    A related study was done by Blanchard, Devaney, Keen [BDK]: analytic continuation
+in the shift locus of degree d polynomials realizes all automorphisms of the shift over
+d symbols (in the special case of d = 2, this corresponds to a loop around M, and
+this interchanges all entries 0 and 1 in itineraries; indeed, this is the only non-trivial
+automorphism of the 2-shift).
+    A simple space where not all permutations can be achieved is the space of quadratic
+polynomials, parametrized as z 7→ λz(1 − z) with λ ∈ C: the two fixed points are z = 0
+and z = 1 − 1/λ and they cannot be permuted by analytic continuation. This is related
+to the fact that the λ-space is not a true parameter space; every affine conjugacy class
+of quadratic polynomials is represented twice: the λ-space is the double cover over the
+true parameter space (written as z 7→ z 2 + c) that distinguishes the two fixed points.
+Another example is the space fc : z 7→ (z 2 + c)2 + c of second iterates of quadratic
+polynomials. Fixed points of such maps may have period 1 or 2 for z 7→ z 2 + c; this
+yields obstructions for permutations of fixed points of fc .
+  Acknowledgements. Much of this work goes back to joint discussions with Eike
+Lau and the joint preprint [LS]. We would like to express our gratitude to him. We also
+gratefully acknowledge helpful and interesting discussions over the years with Christoph
+Bandt, Henk Bruin, Dima Dudko, John Hubbard, Karsten Keller, Misha Lyubich, John
+Milnor, Chris Penrose, and many others, and we thank Simon Schmitt for his help with
+the pictures.
+
+
+                                         References
+[BDK] Paul Blanchard, Robert Devaney, Linda Keen, The dynamics of complex polynomials and
+      automorphisms of the shift, Invent. Math. 104 (1991), 545–180.
+[Bo]  Thierry Bousch, Sur quelques problèmes de la dynamique holomorphe, Thesis, Université de
+      Paris-Sud (1992).
+[BF] Bodil Branner, Nuria Fagella, Homeomorphisms between limbs of the Mandelbrot set. J. Geom.
+      Anal. 9 3 (1999), 327–390.
+38                                     DIERK SCHLEICHER
+
+[BKS1] Henk Bruin, Alexandra Kaffl, Dierk Schleicher, Existence of quadratic Hubbard trees. Funda-
+       menta mathematicae, 202 (2009), 251–279.
+[BKS2] Henk Bruin, Alexandra Kaffl, Dierk Schleicher, Symbolic Dynamics of Quadratic Polynomials,
+       monograph in preparation.
+[BS1] Henk Bruin, Dierk Schleicher, Admissibility of kneading sequences and structure of Hubbard
+       trees for quadratic polynomials. Journal of the London Mathematical Society 78 2 (2008),
+       502–522;
+[BS2] Henk Bruin, Dierk Schleicher, Bernoulli measure of complex admissible kneading sequences.
+       Manuscript, submitted. arXiv:1205.1756.
+[BT] Xavier Buff, Tan Lei, The quadratic dynatomic curves are smooth and irreducible. Manuscript
+       (2011).
+[D1]   Adrien Douady, Algorithms for computing angles in the Mandelbrot set, in: Chaotic dynamics
+       and fractals. Acad. Press (1986).
+[D2]   Adrien Douady, Descriptions of compact sets in C, in: Topological Methods in Modern Math-
+       ematics, Publish or Perish (1993) 429–465.
+[DH] Adrien Douady, John Hubbard, Études dynamique des polynômes comples I & II, Publ. Math.
+       Orsay. (1984-85) (The Orsay notes).
+[Du]   Dzmitry Dudko, The Decoration Theorem for Mandelbrot and Multibrot Sets. Manuscript,
+       submitted. arXiv:1004.0633 (2010).
+[DS]   Dzmitry Dudko, Dierk Schleicher, Homeomorphisms of limbs of the Mandelbrot set. Proceed-
+       ings of the American Mathematical Society 140 6 (2012), 1947–1956.
+[Ha]   Peter Haissinsky, Modulation dans l’ensemble de Mandelbrot. Tan Lei (ed.), The Mandelbrot
+       set, theme and variations, Cambridge University Press 274 (2000) 37–65.
+[HY] John Hubbard, Local connectivity of Julia sets and bifurcation loci: Three theorems of J.-C.
+       Yoccoz, In: Topological Methods in Modern Mathematics, Publish or Perish (1993) 467–511.
+[Ka]   Virpi Kauko, Trees of visible components in the Mandelbrot set, Fund. Math. 164 (2000) 41–60.
+[LS]   Eike Lau, Dierk Schleicher, Internal addresses in the Mandelbrot set and irreducibility of
+       polynomials, Stony Brook Preprint 19 (1994).
+[Lv]   Pierre Lavaurs, Une description combinatoire de l’involution définie par M sur les rationnels
+       à dénominateur impair, C. R. Acad. Sci. Paris, Série I Math. 303 (1986), 143–146.
+[M1] John Milnor, Dynamics in one complex variable. Introductory lectures, Third edition, Prince-
+       ton University Press (2005).
+[M2] John Milnor, Periodic orbits, external rays, and the Mandelbrot set: an expository account.
+       Astérisque 261 (2000) 277–333.
+[M3] John Milnor, Local connectivity of Julia sets: expository lectures. In: Tan Lei (ed.), The
+       Mandelbrot set, theme and variations, London Math. Soc. Lecture Note Ser. 274, Cambridge
+       Univ. Press, Cambridge (2000), 67–116.
+[MT] John Milnor, William Thurston, On iterated maps of the interval. Springer LNM 1342 (1988),
+       465–563.
+[MP] Patrick Morton, Pratiksha Patel, The Galois theory of periodic points of polynomial maps,
+       Proc. Lond. Math Soc. (3) 68 (1994), 225–263.
+[Mü] Heidrun Mündlein, Permutationen vorperiodischer Punkte bei Iteration unikritischer Poly-
+       nome (permutations of preperiodic points under iteration of unicritical polynomials). Diploma
+       thesis, Technische Universität München (1997).
+[Pe]   Chris Penrose, On quotients of shifts associated with dendrite Julia sets of quadratic polyno-
+       mials, Thesis, University of Coventry, (1994).
+                         INTERNAL ADDRESSES AND GALOIS GROUPS                                     39
+
+[Ri]   Johannes Riedl, Arcs in Multibrot Sets, Locally Connected Julia Sets and Their Construction
+       by Quasiconformal Surgery. PhD thesis, Technische Universität München (2000).
+[RS]   Johannes Riedl, Dierk Schleicher, On the locus of crossed renormalization. In: Proceedings of
+       the Research Institute of Mathematical Sciences, Kyoto 4 (1998), 21–54.
+[Sch1] Dierk Schleicher, Rational external rays of the Mandelbrot set, Asterisque 261 (2000) 405–443.
+[Sch2] Dierk Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets. In:
+       M. Lapidus, M. van Frankenhuysen (eds): Fractal Geometry and Applications: A Jubilee
+       of Benoit Mandelbrot. Proceedings of Symposia in Pure Mathematics 72, American Mathe-
+       matical Society (2004), 477–507.
+[T]    William Thurston, On the geometry and dynamics of iterated rational maps, in: Complex
+       dynamics: families and friends, ed. Dierk Schleicher, A K Peters, Wellesley, MA, 2009, 3–137.
+

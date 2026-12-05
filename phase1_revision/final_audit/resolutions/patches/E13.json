@@ -1,0 +1,11 @@
+{
+  "id": "E13",
+  "ops": [
+    {
+      "file": "README.md",
+      "anchor": "| 定理 A（卫星身份判据） | [定理 A 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) | 条件性（定理A：端点变体待核） | [phase0_revision/proof_audit.md](phase0_revision/proof_audit.md)：定理 A 终审结论 MINOR_GAP |\n| 定理 B（残量-距离界） | [定理 B 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) | 已证（定理B：独立审计 PASS） | [phase0_revision/proof_audit.md](phase0_revision/proof_audit.md)：定理 B 独立审计 PASS |",
+      "replacement": "| 定理 A（卫星身份判据） | [定理 A 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) | 条件性（定理A：端点变体待核） | [phase0_revision/Mandelbrot_Research_Revision_Plan.md](phase0_revision/Mandelbrot_Research_Revision_Plan.md)（定理 A 证明对应小节，核实后填入具体节号）；审计记录：[phase0_revision/proof_audit.md](phase0_revision/proof_audit.md)（定理 A 终审结论 MINOR_GAP） |\n| 定理 B（残量-距离界） | [定理 B 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) | 已证（定理B：独立审计 PASS） | [phase0_revision/Mandelbrot_Research_Revision_Plan.md](phase0_revision/Mandelbrot_Research_Revision_Plan.md)（定理 B 证明对应小节，核实后填入具体节号；另参见 §4 定稿 `phase1_revision/residue_distance_improvement.md` 更紧界证明）；审计记录：[phase0_revision/proof_audit.md](phase0_revision/proof_audit.md)（定理 B 独立审计 PASS） |",
+      "note": "更新 README.md 主要结果一览表中定理 A、定理 B 两行的证据列，将证明所在文件置于首位，proof_audit.md 审计记录附后。注意：Mandelbrot_Research_Revision_Plan.md 原文未提供，具体节号需人工核实填入；README.en.md、README.zh.pdf 与 README.en.pdf 未在当前文件片段中提供，需同步人工更新与重渲染。"
+    }
+  ]
+}

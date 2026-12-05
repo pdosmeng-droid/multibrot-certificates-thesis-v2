@@ -1,0 +1,65 @@
+{
+  "id": "E10",
+  "ops": [
+    {
+      "file": "README.en.md",
+      "anchor": "| Theorem A (satellite identification criterion) | [定理 A 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) |",
+      "replacement": "| Theorem A (satellite identification criterion) | [Original statement of Theorem A](phase0_revision/Mandelbrot_Research_Revision_Plan.md) |",
+      "note": "第(1)项：将 Results at a Glance 表格中定理 A 位置列的中文链接文字改为英文 Original statement of Theorem A。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "| Theorem B (residual-to-distance bound) | [定理 B 原陈述](phase0_revision/Mandelbrot_Research_Revision_Plan.md) |",
+      "replacement": "| Theorem B (residual-to-distance bound) | [Original statement of Theorem B](phase0_revision/Mandelbrot_Research_Revision_Plan.md) |",
+      "note": "第(1)项：将 Results at a Glance 表格中定理 B 位置列的中文链接文字改为英文 Original statement of Theorem B。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "第(2)项：当前提供的 README.en.md 片段在第 III 节 §7 gemini_finalcheck_task8.md 行处截断，未包含 improvement_dossier.md 行，无法提供可靠 anchor，需人工补齐 2026-12-05 逐字段统稿落地并入状态说明。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "第(3)(4)项：当前提供的 README.en.md 片段截断于第 III 节末尾，未包含双向复核要点（did not overturn the review / fully converged）及 Claude expert final-review round 条目，无法提供可靠 anchor，需人工删改表述、补回注释并恢复其为顶层条目。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "第(5)项：当前提供的 README.en.md 片段中未出现 §4 行的 see §6 交叉引用（应在截断后的表格中），无法提供可靠 anchor，需人工将其改为指向 Section V.3 (Independent numerical check of low-period brackets) 与 phase1_revision/low_period_verify_result.log。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "第(5)项：当前未提供 README.md 原文片段，无法提供可靠 anchor，需人工将 §4 行的交叉引用同步改为指向「五.3 低周期数值夹界独立复核」与 phase1_revision/low_period_verify_result.log。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "第(6)项：当前提供的 README.en.md 片段中 gpt-6.2-astra 仅见于 II.1 节（不含 relay），含 relay 的 gpt-6.2-astra 所在行位于截断后的文本中，无法提供可靠 anchor，需人工将该处的 relay 替换为 new endpoint。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "Whenever the main text invokes a classical result, identify the proposition used and the objects to which it applies. Provide separate citations for the published results on rays or straightening and for the verification of the specific labels in the examples considered here.",
+      "replacement": "Whenever the main text invokes a classical result, it identifies the specific proposition used and the objects to which it applies, and provides separate citations distinguishing published results (such as those on external rays or straightening) from literature not independently verified in full and from the verification of specific labels in the examples considered here.",
+      "note": "第(7)项：将 README.en.md References 节末段遗留的祈使句修订指令改写为陈述句，说明引用边界与所引命题标注方式。"
+    },
+    {
+      "file": "README.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "第(7)项：当前未提供 README.md 原文片段，无法提供可靠 anchor，需人工将 README.md 参考文献末段同步改为陈述句并标注引用边界。"
+    },
+    {
+      "file": "README.en.md",
+      "anchor": "",
+      "replacement": "",
+      "note": "第(8)项：文本修订全部落盘后，需人工重新渲染 README.zh.pdf 与 README.en.pdf 以保持双语 PDF 同步。"
+    }
+  ]
+}

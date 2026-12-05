@@ -1,0 +1,45 @@
+
+===== task5 spec=1084 start=236 resume_with=['relaxation_sources', 'lower_bound', 'weighted_estimate', 'exact_period_split'] =====
+  [skip relaxation_sources] already done
+  [skip lower_bound] already done
+  [skip weighted_estimate] already done
+  [skip exact_period_split] already done
+  [5_smaller_exponent] try1 129.5s ttfb=113.81s tok=8687 chars=2188 json=OK
+  [5_local_bounds] try1 71.6s ttfb=54.05s tok=4240 chars=1735 json=OK
+  [5_low_period_check] try1 125.6s ttfb=125.51s tok=0 chars=0 json=FAIL
+  [5_low_period_check] try2 146.6s ttfb=124.24s tok=8155 chars=3389 json=OK
+  [5_wrap] try1 25.7s ttfb=15.53s tok=1584 chars=1096 json=OK
+===== task5 DONE 9/10 -> answer.md =====
+
+===== task6 spec=584 start=139 resume_with=[] =====
+  [6_existence] try1 44.3s ttfb=37.52s tok=2823 chars=1063 json=OK
+  [6_uniqueness] try1 60.0s ttfb=48.84s tok=3849 chars=1167 json=OK
+  [6_identity] try1 72.8s ttfb=58.5s tok=3966 chars=1218 json=OK
+  [6_error_bound] try1 33.0s ttfb=26.56s tok=2052 chars=967 json=OK
+  [6_decision_semantics] try1 60.2s ttfb=49.22s tok=3138 chars=1019 json=OK
+  [6_correctness_termination] try1 83.2s ttfb=59.16s tok=4381 chars=1995 json=OK
+  [6_end_to_end_example] try1 129.3s ttfb=99.12s tok=7762 chars=2642 json=OK
+  [6_wrap] try1 31.8s ttfb=21.35s tok=1632 chars=923 json=OK
+===== task6 DONE 9/10 -> answer.md =====
+
+===== task7 spec=936 start=144 resume_with=[] =====
+  [7_q3_design] try1 98.1s ttfb=77.27s tok=5821 chars=1926 json=OK
+  [7_ground_truth] try1 62.5s ttfb=44.19s tok=3583 chars=1535 json=OK
+  [7_extension_plan] try1 71.8s ttfb=42.63s tok=3815 chars=2035 json=OK
+  [7_strict_decision] try1 74.6s ttfb=57.79s tok=5003 chars=1453 json=OK
+  [7_experiment_discipline] try1 106.4s ttfb=80.57s tok=6508 chars=2228 json=OK
+  [7_benchmarks] try1 115.8s ttfb=91.88s tok=6605 chars=1874 json=OK
+  [7_runner_checklist] try1 79.2s ttfb=44.96s tok=3830 chars=2358 json=OK
+  [7_wrap] try1 28.8s ttfb=17.96s tok=1753 chars=1326 json=OK
+===== task7 DONE 10/10 -> answer.md =====
+
+===== task8 spec=1127 start=222 resume_with=[] =====
+  [8_formalization_matrix] try1 47.1s ttfb=28.08s tok=2804 chars=1679 json=OK
+  [8_coverage_audit] try1 34.7s ttfb=19.69s tok=1729 chars=1038 json=OK
+  [8_original_first] try1 68.7s ttfb=55.54s tok=4430 chars=1708 json=OK
+  [8_axiom_policy] try1 31.2s ttfb=23.01s tok=1624 chars=707 json=OK
+  [8_blockers] try1 12.9s ttfb=10.53s tok=747 chars=377 json=OK
+  [8_wrap] try1 24.3s ttfb=15.54s tok=1529 chars=1001 json=OK
+===== task8 DONE 8/8 -> answer.md =====
+
+SUMMARY: {5: False, 6: False, 7: True, 8: True}

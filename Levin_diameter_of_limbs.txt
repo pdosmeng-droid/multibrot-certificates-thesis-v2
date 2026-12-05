@@ -1,0 +1,61 @@
+Levin, "Rigidity and non-local connectivity of Julia sets of some quadratic polynomials",
+arXiv:0710.4406v4 (v4, 2013-05-29, includes Addendum).
+Source: https://arxiv.org/abs/0710.4406  — text extracted from arXiv HTML.
+Extracted for the H2 attack: EXACT statements of the "size of limbs" bounds, keeping the
+restriction on the numerator p (requested by the solver agent).
+
+================================================================================
+SECTION 2.3 "Limbs" (setup, around levin.txt L3565-3620)
+================================================================================
+Let W be an n-hyperbolic component. For every t = p/q != 0, consider the
+hyperbolic component W(t), the corresponding wake W(t)^*, and the limb L(W,t).
+Then a branch log rho_W is well-defined in the open set ...
+
+================================================================================
+EQUATION (8)  (levin.txt L3725-3745)
+================================================================================
+Y_n(t) = { L : | L - (2*pi*i*t + (n log 2)/q) | < (n log 2)/q }
+(eq. 8; cited from [17], [46] and references therein.)
+
+================================================================================
+THEOREM 3(a)  (levin.txt L2730-2760, partial)
+================================================================================
+(a) There exists B_0 > 0 as follows. Suppose that, for some c, the map f_c has
+a repelling periodic orbit of exact period n, and the multiplier of this orbit
+is equal to rho(c) ... [Theorem 3(a)-(b) is the phase-parameter input used in
+the proof of Theorem 5; full statement is in the paper.]
+
+================================================================================
+THEOREM 5  (levin.txt L3809-3865)  -- GENERAL n-hyperbolic component
+================================================================================
+"Theorem 1 will be a consequence of the following two bounds on the size of
+limbs. The first one is proved in [28] and the proof is based on Theorem 3(a)-(b)
+and (8).
+
+THEOREM 5. There exists A > 0, such that, for every n-hyperbolic component W
+and every t = p/q in (-1/2, 1/2], the diameter of the limb L(W,t) is bounded by:
+
+        diam L(W,t) <= A * 4^n / |p|.                                    (9)
+
+================================================================================
+THEOREM 6  (levin.txt L3865-3900)  -- NON-PRIMITIVE (SATELLITE) component
+================================================================================
+"The second bound concerns the non-primitive components. Its proof is based on
+Theorems 3(a), 4, 5, and on (8), and it states the following.
+
+THEOREM 6. There exists A~ > 0, such that, if an n-hyperbolic component W is
+not primitive, then
+
+        diam L(W, p/q) <= A~ * 8^n / q.
+
+================================================================================
+RELEVANCE TO H2 (note from runner, NOT part of the paper)
+================================================================================
+- Theorem 5 bounds the limb diameter by 4^n / |p|  -> uses the NUMERATOR p.
+- Theorem 6 (satellite / non-primitive) bounds by 8^n / q -> uses the DENOMINATOR q.
+- These are PARAMETER-plane diameter bounds for limbs attached to an n-hyperbolic
+  component, exactly the kind the solver asked for to bypass the lossy (1/b)-power
+  step in its neutral-curve sublevel estimate.
+- Caveat: stated for the QUADRATIC family (d=2). Generalizing the constants 4^n, 8^n
+  to degree d>=2 is NOT in this paper and must be justified separately (the solver
+  must decide whether the H2 reduction needs d>2 or can reduce to d=2).
