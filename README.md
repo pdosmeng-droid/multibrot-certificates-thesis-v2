@@ -61,7 +61,7 @@
 - 仓库中可能出现的 `ClaudesCycles`、`claudeAlpogeHowell31` 等标识为**数学文献专名，按原样保留，并非 AI 署名或角色标注**。
 
 ### 3. API 通道变更与抗截断方案（2026-12-05）
-- **通道故障与切换**：原中转站 `kx-api.top` 账户池耗尽（截至 2026-12-05 14:05，`models` 接口返回 200 但所有推理请求全 503）。现已切换至新通道 `https://api.blanka.cc`（配置模板见 `phase1_revision/gemini_env.config.example`，仅含占位符，真实配置已通过 `.gitignore` 排除）。
+- **通道故障与切换**：原中转站 `kx-api.top` 账户池耗尽（截至 2026-12-05 14:05，`models` 接口返回 200 但所有推理请求全 503）。现已切换至新通道 `https://api.blanka.cc`（通道参数为 `GEMINI_BASE_URL` / `GEMINI_API_KEY` / `GEMINI_MODEL` / `GEMINI_REASONING`；真实密钥从不入库，由运行时环境变量注入，并已通过 `.gitignore` 排除）。
 - **Gemini 选型**：在新通道经 45 个变体真实盲测，选用 `[抗截断][特价纯血]gemini-4-hydrogen`（自由推理，Max 思考）、`[vertex]gemini-3.1-pro-preview`（结构化输出，Max 思考）及 `gemini-4-neon`（`xhigh` + 不限 tokens，用于 Phase 1 §4–§7 终审）。
 - **GPT 抗截断方案**：新通道对单请求长思考存在约 126 秒静默硬截断（`ttfb≈126s, completion_tokens=0`），且新 base 不支持 `max` 思考档。为此在 §4–§7 改为**按 JSON 字段拆分为独立请求**，保持最高可用思考档 `xhigh` + `max_tokens=None` + 流式消费 `reasoning_content`（900s 读超时）+ 自动重试，全部字段完整产出并合并（日志见 `phase1_revision/gpt_p1_split_run.log`）。
 
