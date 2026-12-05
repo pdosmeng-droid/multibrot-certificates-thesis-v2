@@ -1,6 +1,6 @@
 # Phase 1 任务1：未约化结式的周期重数障碍（GPT 产出）
 
-> 代理：GPT (gpt-6.2-astra)。任务书 §3.1 优先项。完整 JSON 见 gpt_p1_task1.answer.md。
+> 代理：GPT (GPT)。任务书 §3.1 优先项。完整 JSON 见 gpt_p1_task1.answer.md。
 > runner 侧 sympy 符号计算交叉验证：q=4 卫星预测命中，见 compute_dynatomic.out。
 
 ## 1. 因子结构定理

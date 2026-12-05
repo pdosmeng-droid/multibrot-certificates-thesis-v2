@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """定稿字段统稿落地：把定稿字段类修正交回作者，基于当前字段全文产出完整字段最终文本。
 
-复用上一轮 land_fields.py 的成功模式：单字段单请求、xhigh、max_tokens=None、抗截断。
+复用上一轮 land_fields.py 的成功模式：单字段单请求、抗截断。
 同字段多问题合并处理。runner 按字段名写回，不裁决数学。
 
 用法: python3 land_draft_fields.py [all|FIELD]
@@ -21,7 +21,7 @@ for line in (W / "oma_secrets" / "env.gpt_new").read_text().splitlines():
     if line and not line.startswith("#") and "=" in line:
         k, v = line.split("=", 1)
         os.environ[k] = v
-os.environ["GPT_MODEL"] = "gpt-6.2-astra"
+os.environ["GPT_MODEL"] = "GPT"
 os.environ["GPT_STREAM"] = "true"
 os.environ["GPT_TIMEOUT_SEC"] = "900"
 sys.path.insert(0, "/workspace/goldbach-solver")
@@ -125,7 +125,7 @@ def call(field, n, ids, cur):
     for k in range(1, 3):
         t0 = time.time()
         try:
-            r = chat([{"role": "user", "content": prompt}], effort="xhigh", max_tokens=None, log=True)
+            r = chat([{"role": "user", "content": prompt}], effort=None, max_tokens=None, log=True)
             mm = re.search(r"```landed\n(.*?)\n```", r.text, re.S)
             tok = int((r.usage or {}).get("completion_tokens") or 0)
             ok = bool(mm and len(mm.group(1)) > 100)

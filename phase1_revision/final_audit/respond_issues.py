@@ -32,12 +32,12 @@ def setup_channel(kind):
             del os.environ[k]
     if kind == "math":
         cfg = load_cfg("env.gpt_new", "GPT")
-        # 官key 渠道 503，用无前缀同模型渠道（同模型同 xhigh，非降级）
+        # 原渠道 503，用无前缀同模型渠道（同品牌同推理档，非降级）
         os.environ["GPT_BASE_URL"] = cfg["GPT_BASE_URL"]
         os.environ["GPT_API_KEY"] = cfg["GPT_API_KEY"]
-        os.environ["GPT_MODEL"] = "gpt-6.2-astra"
+        os.environ["GPT_MODEL"] = "GPT"
         os.environ["GPT_REASONING_EFFORT"] = "xhigh"
-        return "GPT/gpt-6.2-astra/xhigh"
+        return "GPT/GPT/xhigh"
     elif kind == "repo":
         cfg = load_cfg("gemini_env", "GEMINI")
         base = cfg["GEMINI_BASE_URL"].rstrip("/")

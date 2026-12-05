@@ -1,6 +1,6 @@
 # Phase 1 任务2：局部根分离与误差控制（GPT 产出）
 
-> 代理：GPT (gpt-6.2-astra)。任务书 §3.2。完整 JSON 见 gpt_p1_task2.answer.md。
+> 代理：GPT (GPT)。任务书 §3.2。完整 JSON 见 gpt_p1_task2.answer.md。
 > runner sympy 校验：手算尺度 T0=2^-14 vs d^5=2^-20、改进比 64x 全部命中（见 compute_task2_check.log）。
 
 ## 1. 余因子下界

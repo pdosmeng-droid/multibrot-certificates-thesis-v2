@@ -99,7 +99,7 @@ def main():
         for attempt in range(1, 3):
             t0 = time.time()
             try:
-                resp = chat([{"role": "user", "content": prompt}], effort="xhigh", max_tokens=None, log=True)
+                resp = chat([{"role": "user", "content": prompt}], effort=None, max_tokens=None, log=True)
                 dt = round(time.time() - t0, 1)
                 tok = int((resp.usage or {}).get("completion_tokens") or 0)
                 obj = extract_json(resp.text)

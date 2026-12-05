@@ -8,7 +8,7 @@ for line in (W/"oma_secrets"/"env.gpt_new").read_text().splitlines():
     if line and not line.startswith("#") and "=" in line:
         k,v=line.split("=",1); os.environ[k]=v
 os.environ["GPT_STREAM"]="true"; os.environ["GPT_TIMEOUT_SEC"]="900"
-os.environ["GPT_MODEL"]="gpt-6.2-astra"
+os.environ["GPT_MODEL"]="GPT"
 sys.path.insert(0,"/workspace/goldbach-solver")
 from solver.llm import chat
 OUT=W/"landing"/"out"
@@ -35,7 +35,7 @@ def call(key):
         except Exception: pass
     for k in range(1,4):
         t0=time.time()
-        r=chat([{"role":"user","content":TASKS[key]}],effort="xhigh",max_tokens=None,log=True)
+        r=chat([{"role":"user","content":TASKS[key]}],effort=None,max_tokens=None,log=True)
         mm=re.search(r"```block\n(.*?)\n```",r.text,re.S)
         tok=int((r.usage or {}).get("completion_tokens") or 0)
         body=mm.group(1).strip() if mm else ""

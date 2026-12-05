@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Claude opus 5.5 (xhigh) 对整个 public 仓库做终审定稿。
+"""Claude  对整个 public 仓库做终审定稿。
 
 分 5 块审稿（论文 §4-§5 / §6-§7 / Phase0 定理审计 / Lean 形式化 / README+仓库一致性），
-每块单请求、xhigh、max_tokens=None、流式抗截断、失败重试、断点续跑。
+每块单请求、流式抗截断、失败重试、断点续跑。
 
 每条问题强制标注 category：
   - MATH : 论文数学、Lean 形式化数学、声明/公理的数学正确性 -> 交回 GPT
@@ -181,7 +181,7 @@ def call(bkey, materials):
     for k in range(1, 3):
         t0 = time.time()
         try:
-            r = chat([{"role": "user", "content": prompt}], effort="xhigh", max_tokens=None, log=True)
+            r = chat([{"role": "user", "content": prompt}], effort=None, max_tokens=None, log=True)
             dt = round(time.time() - t0, 1)
             tok = int((r.usage or {}).get("completion_tokens") or 0)
             obj = extract_json(r.text)

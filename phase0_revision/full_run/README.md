@@ -1,6 +1,6 @@
 # Phase 0 完整运行（GPT 独立通读任务书全文）
 
-分工：GPT (gpt-6.2-astra) 通读 383 行审稿任务书全文 + runner 实测证据，独立产出全套 Phase 0 交付物。
+分工：GPT (GPT) 通读 383 行审稿任务书全文 + runner 实测证据，独立产出全套 Phase 0 交付物。
 这是对分段运行（proof_audit.md / errata.md / literature_novelty_review.md 在上一级目录）的**完整重跑与交叉验证**。
 
 - 输入：`gpt_full_phase0.prompt.md`（任务书全文 14167 字符 + runner 证据）

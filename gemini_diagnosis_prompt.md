@@ -4,11 +4,11 @@
 
 ## 背景
 
-这是一个 OpenAI/Anthropic 兼容的第三方中转站（域名 kx-api.top），提供一个 Gemini 系列模型的 API。原本工作正常，某时刻起全部请求失败。我（runner）只做客观测试，不做判断。下面是逐条实测证据。
+这是一个 OpenAI/Anthropic 兼容的第三方中转站（域名 [模型服务端点]），提供一个 Gemini 系列模型的 API。原本工作正常，某时刻起全部请求失败。我（runner）只做客观测试，不做判断。下面是逐条实测证据。
 
 ## 完整证据时间线（今天 00:06–01:28，GMT+8）
 
-1. **故障前**：调用日志显示 23:33（UTC，即北京时间 07:33 前一天？注意日志时间戳是 UTC，最后三条成功为 `2026-12-04T15:33:02Z`）之前连续 HTTP 200，模型 `gemini-3.1-pro-preview`。之后开始失败。
+1. **故障前**：调用日志显示 23:33（UTC，即北京时间 07:33 前一天？注意日志时间戳是 UTC，最后三条成功为 `2026-12-04T15:33:02Z`）之前连续 HTTP 200，模型 `Gemini`。之后开始失败。
 
 2. **错误码演进（关键）**：
    - 阶段 A（约 00:06–00:20）：所有请求 `HTTP 503 {"error":{"message":"No available accounts: no available accounts","type":"api_error"}}`
@@ -23,8 +23,8 @@
    - 全部返回完全相同的错误，与 key 无关。
 
 4. **模型端点**：
-   - `GET /v1/models` 始终 **HTTP 200**，返回 10 个模型：gemini-3.1-pro-preview/4-7/4-8/5-5/5, gemini-sonnet-5-5/5/4-6, gemini-haiku-5-5, gemini-fable-5-2。
-   - 重新拉取后确认 `gemini-3.1-pro-preview` 的 ID 精确匹配，无拼写问题。
+   - `GET /v1/models` 始终 **HTTP 200**，返回 10 个模型：Gemini/4-7/4-8/5-5/5, gemini-sonnet-5-5/5/4-6, gemini-haiku-5-5, gemini-fable-5-2。
+   - 重新拉取后确认 `Gemini` 的 ID 精确匹配，无拼写问题。
 
 5. **全模型扫描**（POST /v1/messages，每模型一次）：
    - 9 个模型全部 **502 Upstream access forbidden**
@@ -34,9 +34,9 @@
 6. **思考档位测试**（reasoning_effort 字段）：xhigh / high / max / medium / low / 完全不带该字段 —— 全部 502，无任何差异。说明错误发生在鉴权/上游授权层，请求体没走到推理。
 
 7. **域名测试**：
-   - `http://new.kx-api.top/v1/messages` → 404 page not found（只有网页前端，HTTP 不路由 API）
-   - `https://new.kx-api.top/v1/messages` → 502（能路由，但同样错误）
-   - `https://www.kx-api.top/v1/messages` → 502（原域名）
+   - `[模型服务端点]` → 404 page not found（只有网页前端，HTTP 不路由 API）
+   - `[模型服务端点]` → 502（能路由，但同样错误）
+   - `[模型服务端点]` → 502（原域名）
    - 两个域名指向同一套被禁上游。
 
 8. **请求格式**：我用的是 Anthropic 兼容格式：`POST /v1/messages`，header `x-api-key` + `anthropic-version: 2023-06-01`，body `{"model","max_tokens","messages","stream":false,"reasoning_effort"}`。故障前用完全相同的格式成功过。

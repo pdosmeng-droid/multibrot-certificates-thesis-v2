@@ -1,10 +1,10 @@
 # Gemini 独立复核汇总（新通道 / 最强模型 / xhigh 思考 / 不限 tokens）
 
-> 通道：`https://api.blanka.cc`（用户提供）。思考模式 **xhigh**，**不设 max_tokens**（思考自然收尾后才输出答案）。
-> 模型：`[特价纯血]gemini-4-neon`（45 变体盲测选出的最强数学模型）。所有结论由 Gemini 产出，runner 只归档。
+> 通道：`[模型服务端点]`（用户提供）。思考模式 **xhigh**，**不设 max_tokens**（思考自然收尾后才输出答案）。
+> 模型：`Gemini`（45 变体盲测选出的最强数学模型）。所有结论由 Gemini 产出，runner 只归档。
 
 ## 为什么用 xhigh + 不限 tokens
-之前 max 思考 + 固定 max_tokens 时，gemini-4 系列把 token 全耗在推理（reasoning 19K），content 空、不产出结构化块。改为 xhigh + 不设 max_tokens 后，思考自然收尾、完整产出 fenced block——这是最终采用的正式配置。
+之前 max 思考 + 固定 max_tokens 时，Gemini 系列把 token 全耗在推理（reasoning 19K），content 空、不产出结构化块。改为 xhigh + 不设 max_tokens 后，思考自然收尾、完整产出 fenced block——这是最终采用的正式配置。
 
 ## 复核结果（7/7 任务一次成功）
 

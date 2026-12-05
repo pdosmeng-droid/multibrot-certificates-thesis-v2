@@ -2,7 +2,7 @@
 
 ## 一、终审概况
 
-- **终审者**：Claude opus 5.5（xhigh），以复动力方向专家 + 研究生毕业论文答辩标准，对整个 public 仓库分 5 块终审。
+- **终审者**：Claude，以复动力方向专家 + 研究生毕业论文答辩标准，对整个 public 仓库分 5 块终审。
 - **分块结论**：A_paper_4_5=MINOR_REVISION；B_paper_6_7=MINOR_REVISION；C_phase0_audit=MINOR_REVISION；D_lean_formalization=MAJOR_REVISION；E_readme_repo=MINOR_REVISION
 - **问题总数**：44 条（MATH 19 条 → GPT；REPO 25 条 → Gemini）。
 - **严重度**：CRITICAL 0 / MAJOR 4 / MINOR 40。
@@ -635,18 +635,18 @@ source_state: 补审计系在临时追加 #print axioms 后执行；审计完成
 
 ```text
 执行方案：
-1. 登录服务方（api.blanka.cc）控制台立即吊销曾泄露的旧 API key 并完成轮换，记录实际吊销日期 [YYYY-MM-DD]（切勿在未实际吊销前填入已吊销声明）。
+1. 登录服务方（[模型服务端点]）控制台立即吊销曾泄露的旧 API key 并完成轮换，记录实际吊销日期 [YYYY-MM-DD]（切勿在未实际吊销前填入已吊销声明）。
 2. 核查 phase1_revision/gemini_env.config 确认仅含占位符（如 API_KEY=<YOUR_API_KEY>），重命名为 phase1_revision/gemini_env.config.example，并在根目录 .gitignore 中排除 phase1_revision/gemini_env.config。
 3. 在 GitHub 仓库启用 Secret scanning 与 Push protection，并在本地配置 gitleaks 预提交检查。
 4. 按下方文本同步更新 README.md 与 README.en.md，并重新渲染 README.zh.pdf 与 README.en.pdf。
 
 可直接应用的修正文本：
 - README.md「二、3」对应句改为：
-「现已切换至新通道 `https://api.blanka.cc`（配置模板见 `phase1_revision/gemini_env.config.example`，仅含占位符，真实配置已通过 `.gitignore` 排除）。」
+「现已切换至新通道 `[模型服务端点]`（配置模板见 `phase1_revision/gemini_env.config.example`，仅含占位符，真实配置已通过 `.gitignore` 排除）。」
 - README.md「五、3 并入与安全处置」补充为：
 「`phase1_revision/gemini_env.config` 中曾提交的 API key 已于 [YYYY-MM-DD] 在服务方完成吊销与轮换，并已从工作树脱敏、经 git 历史清理后强制推送；仓库内仅保留占位符模板 `gemini_env.config.example`，真实配置已在 `.gitignore` 中排除。由于历史曾公开，请已有克隆或协作者在历史改写后重新克隆仓库。」
 - README.en.md 对应段落同步改为：
-  - Section II.3: "Switched to the new endpoint `https://api.blanka.cc` (see `phase1_revision/gemini_env.config.example` for the placeholder-only template; actual config files are excluded via `.gitignore`)."
+  - Section II.3: "Switched to the new endpoint `[模型服务端点]` (see `phase1_revision/gemini_env.config.example` for the placeholder-only template; actual config files are excluded via `.gitignore`)."
   - Section V.3: "The previously committed API key in `phase1_revision/gemini_env.config` was revoked and rotated at the provider on [YYYY-MM-DD], sanitized from the working tree, and purged from git history via force-push. Only the placeholder-only template `gemini_env.config.example` is tracked, with the actual config excluded in `.gitignore`. Existing clones and collaborators should re-clone the repository following the history rewrite."
 ```
 
@@ -884,7 +884,7 @@ For the definition of $\beta_q$, see the [proof of the weighted estimate in §4]
 ### E10（REPO / MINOR）
 
 - **定位**：README.en.md 多处（见 problem 所列各项）
-- **Claude 问题**：README 称两版「逐节对应」，但有以下不对应：(1) 英文主要结果表位置列的链接文字仍为中文「定理 A 原陈述」「定理 B 原陈述」；(2) 英文索引 improvement_dossier.md 行缺少中文所列的「2026-12-05 逐字段统稿落地的并入状态（全部已并入）」；(3) 英文双向复核要点删去了中文注「此后 Claude 专家终审另提出…」，又新增了中文没有的「did not overturn the review」「fully converged」；(4) 英文把「Claude expert final-review round」缩进为 Gemini 条目的子项，中文是并列的顶层条目，归属关系因此改变；(5) 英文 §4 行的「see §6」会被读作论文 §6（实验方案），实际应指 README 第 VI 节，而数值复核的详细结果在 V.3；(6) 英文把 gpt-6.2-astra 所在通道写作 relay，中文写作新通道，而 relay 在 II.3 指旧中转站；(7) 英文参考文献后一段是祈使句（identify…, Provide…），像遗留的修订指令。
+- **Claude 问题**：README 称两版「逐节对应」，但有以下不对应：(1) 英文主要结果表位置列的链接文字仍为中文「定理 A 原陈述」「定理 B 原陈述」；(2) 英文索引 improvement_dossier.md 行缺少中文所列的「2026-12-05 逐字段统稿落地的并入状态（全部已并入）」；(3) 英文双向复核要点删去了中文注「此后 Claude 专家终审另提出…」，又新增了中文没有的「did not overturn the review」「fully converged」；(4) 英文把「Claude expert final-review round」缩进为 Gemini 条目的子项，中文是并列的顶层条目，归属关系因此改变；(5) 英文 §4 行的「see §6」会被读作论文 §6（实验方案），实际应指 README 第 VI 节，而数值复核的详细结果在 V.3；(6) 英文把 GPT 所在通道写作 relay，中文写作新通道，而 relay 在 II.3 指旧中转站；(7) 英文参考文献后一段是祈使句（identify…, Provide…），像遗留的修订指令。
 - **Claude 建议**：以中文权威版为准逐项对齐：(1) 改为 Original statement of Theorem A/B；(2) 补齐并入状态；(3) 删去新增的断言并补上注；(4) 恢复为顶层条目；(5) 中英两版都改为指向「五.3 低周期数值夹界独立复核」与 low_period_verify_result.log；(6) 统一为 new endpoint；(7) 中英两版都改为陈述句，说明正文在何处注明了所用命题。改完后重新渲染两份 PDF。
 - **响应决定**：ACCEPT
 - **响应理由**：7 项问题均属实：README.en.md 明确声明与权威中文版 README.md“逐节对应”，但目前存在未译锚文本、并入状态缺失、擅自增删复核结论、列表层级误缩进、章节号歧义（论文 §6 vs README 第 VI/V.3 节）、术语 `relay` 混用及参考文献末段残留祈使句指令等不一致之处。按上述方案逐项对齐中英文本并重渲染两份 PDF 即可彻底消除歧义。
@@ -897,7 +897,7 @@ For the definition of $\beta_q$, see the [proof of the weighted estimate in §4]
 3. 修改 README.en.md 的双向复核要点：删去中文版不存在的 `did not overturn the review` 与 `fully converged` 表述，补回中文版对应的注释（即此后 Claude 专家终审另提出分块与全文改进意见并全部并入定稿）。
 4. 修改 README.en.md 的条目层级：将 `Claude expert final-review round` 从 Gemini 条目的缩进子项恢复为与 Gemini 复核并列的顶层条目，确保归属关系与中文版一致。
 5. 修改 README.md 与 README.en.md 随文索引中 §4 行的交叉引用：中英两版均统一改为明确指向本 README 的「五.3 低周期数值夹界独立复核」（英文对应 `Section V.3 (Independent numerical check of low-period brackets)`）与 `phase1_revision/low_period_verify_result.log`，避免与论文 §6（实验方案）混淆。
-6. 修改 README.en.md 中 `gpt-6.2-astra` 所在接口的英文表述：将 `relay` 统一替换为 `new endpoint`，与中文版“新通道”对应，并与第 II.3 节中专指旧中转站的 `relay` 区分。
+6. 修改 README.en.md 中 `GPT` 所在接口的英文表述：将 `relay` 统一替换为 `new endpoint`，与中文版“新通道”对应，并与第 II.3 节中专指旧中转站的 `relay` 区分。
 7. 修改 README.md 与 README.en.md 的 References 节末段：将遗留的祈使句修订指令改写为陈述句，说明正文在引用经典结果时已注明所引命题及适用对象，并对已发表文献与未独立核对全文的文献分别标注引用边界。
 8. 修订完成后，重新渲染 `README.zh.pdf` 与 `README.en.pdf`，使两份 PDF 与更新后的中英 README 完全同步。
 ```

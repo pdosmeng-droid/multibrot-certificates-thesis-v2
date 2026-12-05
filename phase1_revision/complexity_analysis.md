@@ -1,7 +1,7 @@
 # Phase 1 任务4：复杂度定理与基准（GPT 产出）
 
-> 代理：GPT (gpt-6.2-astra, high思考)。任务书 §3.4。完整 JSON 见 gpt_p1_task4.answer.md。
-> 通道：新中转站 api.blanka.cc（旧 kx-api.top 仍 503）。
+> 代理：GPT (GPT, high思考)。任务书 §3.4。完整 JSON 见 gpt_p1_task4.answer.md。
+> 通道：新中转站 [模型服务端点]（旧 [模型服务端点] 仍 503）。
 
 ## 1. 成本模型
 

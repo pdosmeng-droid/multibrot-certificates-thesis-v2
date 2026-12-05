@@ -1,6 +1,6 @@
 # Phase 1 任务3：乘子映射的定量横截性（GPT 产出）
 
-> 代理：GPT (gpt-6.2-astra)。任务书 §3.3。完整 JSON 见 gpt_p1_task3.answer.md。
+> 代理：GPT (GPT)。任务书 §3.3。完整 JSON 见 gpt_p1_task3.answer.md。
 
 ## 1. 父乘子解析延拓+导数有效下界
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """L1 精确化：把作者的修正文本 + 当前原文交回作者，产出结构化补丁 {file, anchor, replacement}。
 
-- MATH 修正 -> GPT 精确化（gpt-6.2-astra xhigh）
-- REPO 修正 -> Gemini 精确化（gemini-4-hydrogen max）
+- MATH 修正 -> GPT 精确化（GPT xhigh）
+- REPO 修正 -> Gemini 精确化（Gemini max）
 anchor 必须是当前文件中逐字存在的片段，runner 据此机械替换。
 runner 不裁决数学，只做定位校验与写回。
 """
@@ -34,7 +34,7 @@ def setup(kind):
         c = load_cfg("env.gpt_new")
         os.environ["GPT_BASE_URL"] = c["GPT_BASE_URL"]
         os.environ["GPT_API_KEY"] = c["GPT_API_KEY"]
-        os.environ["GPT_MODEL"] = "gpt-6.2-astra"
+        os.environ["GPT_MODEL"] = "GPT"
         os.environ["GPT_REASONING_EFFORT"] = "xhigh"
     else:
         c = load_cfg("gemini_env")

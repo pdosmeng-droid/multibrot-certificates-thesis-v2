@@ -1,6 +1,6 @@
 # Phase 0 原创性文献对照 / literature_novelty_review.md
 
-> 代理：GPT (gpt-6.2-astra)。原定 Gemini 兜底，但其通道持续故障（429/502 账户池耗尽，连 ping 均 502），
+> 代理：GPT (GPT)。原定 Gemini 兜底，但其通道持续故障（429/502 账户池耗尽，连 ping 均 502），
 > 因此基于**已取得全文的真实文献摘录**由 GPT 判定；Gemini 恢复后需对出处编号复核。
 > 文献来源：arxiv math/9411238 (Lau–Schleicher)、arxiv math/0702011 (Levin 2007)、
 > Fundamenta Mathematicae 171 (2002) (Levin 2002)。全文见 sources/。

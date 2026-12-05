@@ -1,6 +1,6 @@
 # multibrot-certificates-thesis-v2
 
-> **署名 / Authorship**：作者 **DiSi Zhu**（项目负责人，对全部内容负责）；数学研究与论文撰写 **GPT**；独立终审 **Claude**（复动力方向专家 / 研究生论文答辩标准）；独立复核、盲审与仓库维护 **Gemini**。四方具体贡献见 [§二.1 署名与贡献声明](#二协作分工署名规范与基础设施变更)。
+> **署名 / Authorship**：作者 **DiSi Zhu**（项目负责人，对全部内容负责）；数学研究与论文撰写 **GPT**；独立终审 **Claude**（复动力方向专家 / 研究生论文答辩标准）；独立复核、盲审与仓库维护 **Gemini**。四方具体贡献见 [§二.1 署名与贡献声明](#二协作分工与署名规范)。
 
 > **仓库由来**：本仓库是复动力系统与 Mandelbrot 集研究成果的**完整权威公开档案**，由原研究仓库 `oma-research-artifacts`（含 Phase 0/1 全部深化结果、三轮终审闭环）完整打包迁出而成；因原论文仓库 `multibrot-certificates-thesis` 正文未同步这些深化结果，中英论文源文已迁入 `paper/en/main.tex` 与 `paper/zh/main_zh.tex`，并新增一章重述 Phase 1 深化结果（改进残量--距离界、精确重数、局部根分离、定量横截性与统一定理）。本仓库作为最终定稿入口，原论文仓库已归档只读。
 
@@ -37,32 +37,27 @@
 
 | 工作线 | 所在目录 | 目标 | 最终状态 | 关键产出 |
 |---|---|---|---|---|
-| **论文主线：Major Revision 执行** | `phase0_revision/`、`phase1_revision/` | 执行审稿修订计划 `Mandelbrot_Research_Revision_Plan.md` 的 Phase 0 与 Phase 1 | **Phase 0 & Phase 1 全部完成 ✅** | Phase 0：定理 A/B 审计、问题 A/B/C 勘误、文献对照、7 份 Lean 编译与公理审计；Phase 1：§3.1–§7 共 8 块数学/方案/映射产出；每块经 GPT 与 Gemini 模型复核（意见一致不等于证明），实际机器计算仅覆盖 §3.1/§3.2（sympy 符号）与 §4 低周期断言（mpmath 数值）；经 Gemini 终审 + GPT↔Gemini 双向裁决闭环，再经 Claude opus 5.5 专家分块 + 全文终审（44 条改善全部由 GPT 接受），44 条改善（含 5 条确定性修正与 39 条统稿补丁，涉及数学严谨性、诚信边界与体例）已全部统稿落地并入定稿 |
+| **论文主线：Major Revision 执行** | `phase0_revision/`、`phase1_revision/` | 执行审稿修订计划 `Mandelbrot_Research_Revision_Plan.md` 的 Phase 0 与 Phase 1 | **Phase 0 & Phase 1 全部完成 ✅** | Phase 0：定理 A/B 审计、问题 A/B/C 勘误、文献对照、7 份 Lean 编译与公理审计；Phase 1：§3.1–§7 共 8 块数学/方案/映射产出；每块经 GPT 与 Gemini 模型复核（意见一致不等于证明），实际机器计算仅覆盖 §3.1/§3.2（sympy 符号）与 §4 低周期断言（mpmath 数值）；经 Gemini 终审 + GPT↔Gemini 双向裁决闭环，再经 Claude 专家分块 + 全文终审（44 条改善全部由 GPT 接受），44 条改善（含 5 条确定性修正与 39 条统稿补丁，涉及数学严谨性、诚信边界与体例）已全部统稿落地并入定稿 |
 
 ---
 
-## 二、协作分工、署名规范与基础设施变更
+## 二、协作分工与署名规范
 
 ### 1. 署名与贡献声明（四分工，严格固定）
 
 本仓库的全部数学内容与文档由下列四方分工完成。**人类作者 DiSi Zhu 是唯一对内容承担责任的作者**，负责研究问题的提出、结论的取舍与最终定稿；GPT、Claude、Gemini 为参与研究与审校的 AI 系统，按下列贡献据实列明，其贡献不构成著作权意义上的作者身份。`runner` 为纯执行工具，不署名。
 
-| 署名方 | 角色 | 具体贡献 | 主要模型 / 思考档 |
-|---|---|---|---|
-| **DiSi Zhu（作者、项目负责人）** | 问题提出、方向决策、最终裁决与发布 | 提出论文主线的研究目标与验收标准；审定 `Mandelbrot_Research_Revision_Plan.md`；决策模型选型、API 通道切换与抗截断策略；对终审问题作最终分流（MATH → GPT、REPO → Gemini）与接受/抗辩取舍；统稿定稿、仓库安全处置（密钥脱敏与 git 历史清理）并公开发布；对全部数学结论与诚实边界声明承担作者责任。 | — |
-| **GPT** | 数学研究与论文作者助手 | 主导 Phase 0 定理 A/B 审计与审稿问题 A/B/C 勘误，以及 Phase 1 §3.1–§7 全部数学推导（精确重数定理、局部根分离、定量横截性、残量–距离界、统一定理、实验方案、形式化映射）；对审稿及 Claude 终审的 25+19 条意见全部给出 IMPROVE 文本、0 抗辩；将 44 条补丁按统一符号表逐字段统稿落地并入定稿。 | `gpt-6.2-astra`（`xhigh`） |
-| **Claude** | 独立终审者（复动力方向专家 / 研究生毕业论文答辩标准） | 以专家标准对定稿作三阶段终审：§4–§7 分块终审（25 条意见）、全文终审（8 条 must_fix + 全局/诚信/结构问题，19 条）、整个 public 仓库终审定稿（5 块共 44 条：19 MATH / 25 REPO，含 4 条 MAJOR）；对 GPT/Gemini 的抗辩作 upheld/overruled 裁决。终审原文与逐条记录见 `phase1_revision/claude_review/` 与 `phase1_revision/final_audit/`。 | `claude-opus-5-5-thinking`（`xhigh`） |
-| **Gemini** | 独立数学复核、盲审与仓库维护 | Phase 0 核心结论交叉复核 8/8、逆向唯一性核实；文献查新与对照（Levin 2002/2007、Lau–Schleicher）；Phase 1 §4–§7 独立终审与 GPT↔Gemini 双向裁决闭环；整体通读 public 仓库并承接全部 25 条 REPO 问题的修正与抗辩；翻译并维护英文版 README，保证中英逐节一致。 | `gemini-4-neon` / `gemini-4-hydrogen` / `gemini-3.1-pro-preview`（Max / `xhigh`） |
+| 署名方 | 角色 | 具体贡献 |
+|---|---|---|
+| **DiSi Zhu（作者、项目负责人）** | 问题提出、方向决策、最终裁决与发布 | 提出论文主线的研究目标与验收标准；审定 `Mandelbrot_Research_Revision_Plan.md`；决策协作模型选型与分工策略；对终审问题作最终分流（MATH → GPT、REPO → Gemini）与接受/抗辩取舍；统稿定稿、仓库安全处置（密钥脱敏与 git 历史清理）并公开发布；对全部数学结论与诚实边界声明承担作者责任。 |
+| **GPT** | 数学研究与论文作者助手 | 主导 Phase 0 定理 A/B 审计与审稿问题 A/B/C 勘误，以及 Phase 1 §3.1–§7 全部数学推导（精确重数定理、局部根分离、定量横截性、残量–距离界、统一定理、实验方案、形式化映射）；对审稿及 Claude 终审的 25+19 条意见全部给出 IMPROVE 文本、0 抗辩；将 44 条补丁按统一符号表逐字段统稿落地并入定稿。 |
+| **Claude** | 独立终审者（复动力方向专家 / 研究生毕业论文答辩标准） | 以专家标准对定稿作三阶段终审：§4–§7 分块终审（25 条意见）、全文终审（8 条 must_fix + 全局/诚信/结构问题，19 条）、整个 public 仓库终审定稿（5 块共 44 条：19 MATH / 25 REPO，含 4 条 MAJOR）；对 GPT/Gemini 的抗辩作 upheld/overruled 裁决。终审原文与逐条记录见 `phase1_revision/claude_review/` 与 `phase1_revision/final_audit/`。 |
+| **Gemini** | 独立数学复核、盲审与仓库维护 | Phase 0 核心结论交叉复核 8/8、逆向唯一性核实；文献查新与对照（Levin 2002/2007、Lau–Schleicher）；Phase 1 §4–§7 独立终审与 GPT↔Gemini 双向裁决闭环；整体通读 public 仓库并承接全部 25 条 REPO 问题的修正与抗辩；翻译并维护英文版 README，保证中英逐节一致。 |
 
-早期故障排查日志中出现的中转站别名，均属上述对应模型的复核/研究通道。**`runner`（纯执行工具）**仅负责运行 Lean 编译、sympy 脚本计算、抓取原始文献 PDF/HTML 与 git 归档上传，**不做任何数学判断，不修改数学结论，不参与署名**。
+早期故障排查记录中出现的通道代称，均属上述对应品牌模型的复核/研究通道。**`runner`（纯执行工具）**仅负责运行 Lean 编译、sympy 脚本计算、抓取原始文献 PDF/HTML 与 git 归档上传，**不做任何数学判断，不修改数学结论，不参与署名**。
 
 ### 2. 文献专名与 AI 署名区分
 - 仓库中可能出现的 `ClaudesCycles`、`claudeAlpogeHowell31` 等标识为**数学文献专名，按原样保留，并非 AI 署名或角色标注**。
-
-### 3. API 通道变更与抗截断方案（2026-12-05）
-- **通道故障与切换**：原中转站 `kx-api.top` 账户池耗尽（截至 2026-12-05 14:05，`models` 接口返回 200 但所有推理请求全 503）。现已切换至新通道 `https://api.blanka.cc`（通道参数为 `GEMINI_BASE_URL` / `GEMINI_API_KEY` / `GEMINI_MODEL` / `GEMINI_REASONING`；真实密钥从不入库，由运行时环境变量注入，并已通过 `.gitignore` 排除）。
-- **Gemini 选型**：在新通道经 45 个变体真实盲测，选用 `[抗截断][特价纯血]gemini-4-hydrogen`（自由推理，Max 思考）、`[vertex]gemini-3.1-pro-preview`（结构化输出，Max 思考）及 `gemini-4-neon`（`xhigh` + 不限 tokens，用于 Phase 1 §4–§7 终审）。
-- **GPT 抗截断方案**：新通道对单请求长思考存在约 126 秒静默硬截断（`ttfb≈126s, completion_tokens=0`），且新 base 不支持 `max` 思考档。为此在 §4–§7 改为**按 JSON 字段拆分为独立请求**，保持最高可用思考档 `xhigh` + `max_tokens=None` + 流式消费 `reasoning_content`（900s 读超时）+ 自动重试，全部字段完整产出并合并（日志见 `phase1_revision/gpt_p1_split_run.log`）。
 
 ---
 
@@ -140,13 +135,13 @@
 - **Gemini 盲审与终审**（汇总见 `phase1_revision/gemini_review_summary.md`）：
   - Phase 0 交叉复核：**8/8 同意**（`phase1_revision/crosscheck_gemini.md` / `phase0_revision/gemini_crosscheck.answer.md`）；
   - Phase 1 前段定理盲审：**5/5 正确**（`phase1_revision/gemini_p1_review.answer.md`）；
-  - Phase 1 §4–§7 独立终审（`gemini-4-neon` / `xhigh` + 不限 tokens）：task5（§4）、task6（§5）、task8（§7）初判 `MINOR_ISSUES`，task7（§6）判 `PASS`；**全部 `must_fix` 项均已由 Gemini 修正并落盘**，7/7 复核闭环完成。
+  - Phase 1 §4–§7 独立终审（Gemini）：task5（§4）、task6（§5）、task8（§7）初判 `MINOR_ISSUES`，task7（§6）判 `PASS`；**全部 `must_fix` 项均已由 Gemini 修正并落盘**，7/7 复核闭环完成。
   - **双向复核闭环（GPT↔Gemini→裁决，见 `phase1_revision/bicheck/`）**：把 Gemini 的 12 条终审意见交回 GPT 作者逐条回应，结果 **10 ACCEPT / 2 CONTEST**；两条 CONTEST 均指出 Gemini 修正文本引入的新残留错误（§5 REJECT 闭盘/开盘边界、§7 `native_decide` 公理过度断言），再交回 Gemini 独立裁决，**两条均 ACCEPT_ANTI（接受作者改正）**并精确回写定稿。该三方闭环内无遗留数学冲突（注：此后 Claude 专家终审另提出体例增强项，见下）。逐条对账表：`phase1_revision/bicheck/gpt_vs_gemini_reconciliation.md`。
   - **低周期数值夹界独立复核**：用 mpmath 90 位精度等价实现 §4 内嵌 SageMath 脚本，6 项断言全部 PASS——$C_3^*=1.4231122...\in(1.42,1.43)$、$q=3$ 根对中点商 $1.365<1.4$、$q=4,5$ 的 $\min|z+\tfrac12|=0.5$ 与 $S_4=3.371<4,\ S_5=2.484<6$（脚本/日志：`low_period_verify_mpmath.py` / `low_period_verify_result.log`）。此为高精度数值复核，**不等同于 QQbar/AA 严格证书**。
-- **Claude 专家终审轮（2026-12-05，见 `phase1_revision/claude_review/`）**：新通道 `[高价稳定次kiro]claude-opus-5-5-thinking` / `xhigh`，以**复动力分析方向专家、研究生毕业论文标准**独立终审。
+- **Claude 专家终审轮（2026-12-05，见 `phase1_revision/claude_review/`）**：由 Claude 以**复动力分析方向专家、研究生毕业论文标准**独立终审。
   - **分块终审**：§4–§7 四块均判 `MINOR_REVISION`，共提 25 条意见（含数学严谨性、论文体例、诚信边界）；全部发回 GPT 作者，**25 条全部给出 IMPROVE 文本、0 抗辩**（`claude_vs_gpt_reconciliation.md`、`claude_review{5..8}.answer.md`）。
   - **全文终审**：对整份定稿通读后判 `MINOR_REVISION`、`public_repo_ready=false`，提出 8 条 must_fix + 全局/诚信/结构问题（`fulltext/fulltext_review.md`），核心指出：README 第 6 轮权重等式首项笔误、25 条补丁仅归档未并入定稿、README 把八块统称"三方验证"失实、符号漂移、密钥泄露风险。全部发回 GPT，**19 条全部 IMPROVE、0 抗辩**（`fulltext/gpt_improve/`）。
-  - **并入与安全处置**：已确定性并入定稿的纯文本修正——README 权重等式订正为 $1/4+3/9+6/16=23/24$（runner 核对 `tower_weight.lean` 的 `towerQ` 权重确为 $1/2^2,1/3^2,1/4^2$）、§5「等价地→特别地」「$R=\min$ 恒为 $b$」、算例标题规范化、§4 正文写入 mpmath 复核状态；其余 39 条补丁于 2026-12-05 由 GPT 作者以统一符号表逐字段**统稿落地并入定稿**（新通道 `gpt-6.2-astra`/`xhigh`，单字段抗截断），44 条补丁现全部并入；逐条原文、统一符号表与「补丁→定稿位置」对账见 `improvement_dossier.md` 与 `landing/`。仓库内 API key 已从工作树脱敏，并从 git 历史清理后强制推送。终审原文、改善文本、补丁全集均在 `phase1_revision/claude_review/`。
+  - **并入与安全处置**：已确定性并入定稿的纯文本修正——README 权重等式订正为 $1/4+3/9+6/16=23/24$（runner 核对 `tower_weight.lean` 的 `towerQ` 权重确为 $1/2^2,1/3^2,1/4^2$）、§5「等价地→特别地」「$R=\min$ 恒为 $b$」、算例标题规范化、§4 正文写入 mpmath 复核状态；其余 39 条补丁于 2026-12-05 由 GPT 作者以统一符号表逐字段**统稿落地并入定稿**（GPT，单字段抗截断），44 条补丁现全部并入；逐条原文、统一符号表与「补丁→定稿位置」对账见 `improvement_dossier.md` 与 `landing/`。仓库内 API key 已从工作树脱敏，并从 git 历史清理后强制推送。终审原文、改善文本、补丁全集均在 `phase1_revision/claude_review/`。
   - **统稿落地完成（2026-12-05）**：全部 44 条补丁已并入 §4–§7 定稿与中英 README，新增主要结果一览、参考文献与随文文件索引，全局记号按唯一符号表统一；中英 PDF 已重渲染。全文终审所列 `must_fix` 的合并项、README 校正项均已落实，具备复审转为 PASS 的条件。
 
 ---

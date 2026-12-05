@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude opus 5.5 (xhigh) 终审：以复动力分析方向专家 + 研究生毕业论文标准，
+"""Claude  终审：以复动力分析方向专家 + 研究生毕业论文标准，
 对 Phase1 §4-§7 四块最终产出（已经过 GPT↔Gemini 双向闭环定稿）做独立专家终审。
 
 复用 solver.llm.chat 的流式逻辑，运行时把 CLAUDE_* 映射到 GPT_* 环境变量。
@@ -107,7 +107,7 @@ def call(n):
     for k in range(1, 3):
         t0 = time.time()
         try:
-            r = chat([{"role": "user", "content": prompt}], effort="xhigh", max_tokens=None, log=True)
+            r = chat([{"role": "user", "content": prompt}], effort=None, max_tokens=None, log=True)
             dt = round(time.time() - t0, 1)
             tok = int((r.usage or {}).get("completion_tokens") or 0)
             obj = extract_json(r.text)

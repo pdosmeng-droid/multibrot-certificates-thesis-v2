@@ -156,7 +156,7 @@
     "category": "REPO",
     "severity": "MINOR",
     "location": "README.en.md 多处（见 problem 所列各项）",
-    "problem": "README 称两版「逐节对应」，但有以下不对应：(1) 英文主要结果表位置列的链接文字仍为中文「定理 A 原陈述」「定理 B 原陈述」；(2) 英文索引 improvement_dossier.md 行缺少中文所列的「2026-12-05 逐字段统稿落地的并入状态（全部已并入）」；(3) 英文双向复核要点删去了中文注「此后 Claude 专家终审另提出…」，又新增了中文没有的「did not overturn the review」「fully converged」；(4) 英文把「Claude expert final-review round」缩进为 Gemini 条目的子项，中文是并列的顶层条目，归属关系因此改变；(5) 英文 §4 行的「see §6」会被读作论文 §6（实验方案），实际应指 README 第 VI 节，而数值复核的详细结果在 V.3；(6) 英文把 gpt-6.2-astra 所在通道写作 relay，中文写作新通道，而 relay 在 II.3 指旧中转站；(7) 英文参考文献后一段是祈使句（identify…, Provide…），像遗留的修订指令。",
+    "problem": "README 称两版「逐节对应」，但有以下不对应：(1) 英文主要结果表位置列的链接文字仍为中文「定理 A 原陈述」「定理 B 原陈述」；(2) 英文索引 improvement_dossier.md 行缺少中文所列的「2026-12-05 逐字段统稿落地的并入状态（全部已并入）」；(3) 英文双向复核要点删去了中文注「此后 Claude 专家终审另提出…」，又新增了中文没有的「did not overturn the review」「fully converged」；(4) 英文把「Claude expert final-review round」缩进为 Gemini 条目的子项，中文是并列的顶层条目，归属关系因此改变；(5) 英文 §4 行的「see §6」会被读作论文 §6（实验方案），实际应指 README 第 VI 节，而数值复核的详细结果在 V.3；(6) 英文把 GPT 所在通道写作 relay，中文写作新通道，而 relay 在 II.3 指旧中转站；(7) 英文参考文献后一段是祈使句（identify…, Provide…），像遗留的修订指令。",
     "suggestion": "以中文权威版为准逐项对齐：(1) 改为 Original statement of Theorem A/B；(2) 补齐并入状态；(3) 删去新增的断言并补上注；(4) 恢复为顶层条目；(5) 中英两版都改为指向「五.3 低周期数值夹界独立复核」与 low_period_verify_result.log；(6) 统一为 new endpoint；(7) 中英两版都改为陈述句，说明正文在何处注明了所用命题。改完后重新渲染两份 PDF。"
   },
   {

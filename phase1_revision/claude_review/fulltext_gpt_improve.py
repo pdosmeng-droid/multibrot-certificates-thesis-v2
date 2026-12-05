@@ -86,7 +86,7 @@ def call(item):
     for k in range(1, 3):
         t0 = time.time()
         try:
-            r = chat([{"role": "user", "content": build_prompt(item)}], effort="xhigh", max_tokens=None, log=True)
+            r = chat([{"role": "user", "content": build_prompt(item)}], effort=None, max_tokens=None, log=True)
             dt = round(time.time()-t0,1)
             tok = int((r.usage or {}).get("completion_tokens") or 0)
             obj = extract_json(r.text)

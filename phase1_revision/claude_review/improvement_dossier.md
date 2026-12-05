@@ -1,13 +1,13 @@
 # GPT 改善补丁全集（Claude 分块终审 25 条 + 全文终审 19 条）
 
-> 来源：Claude opus 5.5（xhigh）以复动力分析专家 / 研究生毕业论文标准提出的终审意见，
+> 来源：Claude以复动力分析专家 / 研究生毕业论文标准提出的终审意见，
 > 全部发回 GPT 作者逐条改善。GPT 对 44 条意见全部给出 IMPROVE 文本、0 抗辩。
 > runner 只汇编与归档，不裁决数学。
 
 ## 并入状态
 
 - **阶段 A（已并入）**：ft_g0、ft_i2、imp_6_e3、imp_6_e4、imp_6_f5，纯文本无争议修正。
-- **统稿落地（已并入，2026-12-05）**：其余 39 条补丁已由 GPT 作者以「逐字段统稿整合」方式真正并入定稿（新通道 `gpt-6.2-astra`，`xhigh` 思考档，单字段单请求 + `max_tokens=None` + 流式抗截断）。runner 只做拆分、写回与校验，不裁决数学。落地产物：
+- **统稿落地（已并入，2026-12-05）**：其余 39 条补丁已由 GPT 作者以「逐字段统稿整合」方式真正并入定稿（新通道 `GPT`，最高推理档 思考档，单字段单请求 + `max_tokens=None` + 流式抗截断）。runner 只做拆分、写回与校验，不裁决数学。落地产物：
   - 统一符号表：`landing/notation.md`（由 imp_6_f1 / imp_7_f0 / ft_g2 / ft_m5 四套冲突方案裁决出唯一约定，按定义替换）。
   - §4–§7 定稿：`phase1_revision/residue_distance_improvement.md`、`unified_certificate.md`、`experiment_report.md`、`formalization_matrix.md` 的 38 个 JSON 字段已整合对应补丁；统一记号 `F_n/Q_q/Q_3`、输入误差 `e`、目标精度 `ρ`、隔离盘 `D̄(z_I,r_I)` 等。
   - README：新增「主要结果一览 + 参考文献」（ft_s0）、「随文文件索引」（ft_s1），并修正 §7 状态一致性（ft_i1）、§5 逻辑地位（ft_m4）、§6 记录表指向原表（ft_s2）。

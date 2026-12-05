@@ -1,7 +1,7 @@
 # Phase 0 原创性文献对照 / literature_novelty_review.md
 
-> 代理：Gemini (gemini-3.1-pro-preview)，依据已取得全文的真实文献摘录逐条判定。
-> 说明：原定 gemini-3.1-pro-preview 因中转站账户池耗尽（502/429）不可用，改用 opus-4-8 完成独立复核。
+> 代理：Gemini (Gemini)，依据已取得全文的真实文献摘录逐条判定。
+> 说明：原定 Gemini 因中转站账户池耗尽（502/429）不可用，改用 Claude 完成独立复核。
 > GPT 兜底版（通道故障期间产出）保留为 literature_novelty_review.GPT_fallback.md，两版并存；差异如实记录，不擅自裁决。
 > 文献来源：arxiv math/9411238 (Lau–Schleicher)、arxiv math/0702011 (Levin 2007)、
 > Fundamenta Mathematicae 171 (2002) (Levin 2002)。全文 PDF 与文本见 sources/。

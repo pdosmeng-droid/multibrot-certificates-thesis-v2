@@ -2,7 +2,7 @@
 """逐字段统稿落地：把已审定补丁整合进 §4–§7 answer.md 的 JSON 字段。
 用法: python3 land_fields.py task8 axiom_policy imp_8_e1 imp_8_f0 ft_g1
       python3 land_fields.py --all        # 全量（用 FIELDS 映射）
-单字段单请求、xhigh、max_tokens=None、失败重试、结果落 landing/out/。
+单字段单请求、失败重试、结果落 landing/out/。
 runner 只做整合与写回，不裁决数学（补丁已审定）。
 """
 import os, sys, re, json, time, traceback
@@ -13,8 +13,8 @@ for line in (W/"oma_secrets"/"env.gpt_new").read_text().splitlines():
     if line and not line.startswith("#") and "=" in line:
         k,v=line.split("=",1); os.environ[k]=v
 os.environ["GPT_STREAM"]="true"; os.environ["GPT_TIMEOUT_SEC"]="900"
-# 2026-12-05: [官key]gpt-6.2-astra 渠道临时 503(model_unavailable)，切到同模型无前缀渠道，thinking 档不变
-os.environ["GPT_MODEL"]="gpt-6.2-astra"
+# 2026-12-05: GPT 渠道临时 503(model_unavailable)，切到同模型无前缀渠道，thinking 档不变
+os.environ["GPT_MODEL"]="GPT"
 sys.path.insert(0,"/workspace/goldbach-solver")
 from solver.llm import chat
 
@@ -77,7 +77,7 @@ def build_prompt(field,n,pids,cur):
     mats="\n\n".join(f"===== 补丁 {pid} =====\n{PATCHES[pid]}" for pid in pids) if pids else "（本字段无专属补丁，仅按全局符号表统一记号、清除生成过程措辞。）"
     return f"""# 任务：统稿落地——产出定稿字段的最终文本（数学作者）
 
-你是论文作者。终审（Claude opus 5.5，复动力方向）提出的所有意见已由你逐条给出 IMPROVE 改善文本并归档。现在请你**执行落地**：把下列补丁的改善文本整合进该字段的当前定稿文本，产出可直接替换进定稿的该字段**完整最终文本**。
+你是论文作者。终审（Claude，复动力方向）提出的所有意见已由你逐条给出 IMPROVE 改善文本并归档。现在请你**执行落地**：把下列补丁的改善文本整合进该字段的当前定稿文本，产出可直接替换进定稿的该字段**完整最终文本**。
 
 ## 强制约束
 1. **不改变任何数学结论、常数、公式的值、不等式方向、证明逻辑**。补丁只涉及记号统一、定义自含、定理出处、体例、措辞、生成过程措辞清理。
@@ -114,7 +114,7 @@ def call(field,n,pids,cur):
     for k in range(1,3):
         t0=time.time()
         try:
-            r=chat([{"role":"user","content":prompt}],effort="xhigh",max_tokens=None,log=True)
+            r=chat([{"role":"user","content":prompt}],effort=None,max_tokens=None,log=True)
             mm=re.search(r"```landed\n(.*?)\n```",r.text,re.S)
             tok=int((r.usage or {}).get("completion_tokens") or 0)
             parsed=bool(mm and len(mm.group(1))>200)

@@ -80,7 +80,7 @@ def call(c):
     for k in range(1, 3):
         t0 = time.time()
         try:
-            r = chat([{"role": "user", "content": build(c)}], effort="xhigh", max_tokens=None, timeout_sec=900)
+            r = chat([{"role": "user", "content": build(c)}], effort=None, max_tokens=None, timeout_sec=900)
             dt = round(time.time() - t0, 1)
             txt = r.text
             (OUT / f"{c['id']}.raw.md").write_text(txt, encoding="utf-8")

@@ -1,4 +1,4 @@
-OK fix5 116.6s OK model=[特价纯血]gemini-4-neon chars=14189 out_tokens=11782 ttfb=15.76s elapsed=116.5s attempts=1 APPLIED
-OK fix6 78.9s OK model=[特价纯血]gemini-4-neon chars=11051 out_tokens=9240 ttfb=4.39s elapsed=78.7s attempts=1 APPLIED
-OK fix7 94.8s OK model=[特价纯血]gemini-4-neon chars=14682 out_tokens=10662 ttfb=6.41s elapsed=94.6s attempts=1 APPLIED
-OK fix8 52.2s OK model=[特价纯血]gemini-4-neon chars=7188 out_tokens=5758 ttfb=6.14s elapsed=52.0s attempts=1 APPLIED
+OK fix5 116.6s OK model=Gemini chars=14189 out_tokens=11782 ttfb=15.76s elapsed=116.5s attempts=1 APPLIED
+OK fix6 78.9s OK model=Gemini chars=11051 out_tokens=9240 ttfb=4.39s elapsed=78.7s attempts=1 APPLIED
+OK fix7 94.8s OK model=Gemini chars=14682 out_tokens=10662 ttfb=6.41s elapsed=94.6s attempts=1 APPLIED
+OK fix8 52.2s OK model=Gemini chars=7188 out_tokens=5758 ttfb=6.14s elapsed=52.0s attempts=1 APPLIED

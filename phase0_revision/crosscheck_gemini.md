@@ -1,6 +1,6 @@
 # Phase 0 结论的 Gemini 独立交叉验证
 
-> 代理：Gemini (gemini-3.1-pro-preview)。对 GPT Phase 0 的 8 条核心结论逐条独立复核。
+> 代理：Gemini (Gemini)。对 GPT Phase 0 的 8 条核心结论逐条独立复核。
 > 结果：8 条中 同意 8。交叉验证通过，Phase 0 结论稳健。
 > 说明：Gemini 每条均给出独立推导/反例重算，非简单附和；两代理结论一致。
 

@@ -122,7 +122,7 @@ R1.H2 (open) := ∀ n, 2 ≤ n → volume (frontier (multibrotSet n)) = 0
   LEAN_PATH=$(find /workspace/oma/.oma/formal-conjectures/.lake -type d -path "*/build/lib/lean" | tr '\n' ':')
   /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <你的文件.lean>
   ```
-- **两个独立解题通道**：GPT（我用的就是它，你现在所在的）、Gemini（`/workspace/gemini_task.py`，思考模式 Max，但中转站账号暂时耗尽，待换密钥）。
+- **两个独立解题通道**：GPT（我用的就是它，你现在所在的）、Gemini（`/workspace/gemini_task.py`，但通道账号暂时耗尽，待切换）。
 
 ## 本轮任务
 

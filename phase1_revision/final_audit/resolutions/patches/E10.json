@@ -41,7 +41,7 @@
       "file": "README.en.md",
       "anchor": "",
       "replacement": "",
-      "note": "第(6)项：当前提供的 README.en.md 片段中 gpt-6.2-astra 仅见于 II.1 节（不含 relay），含 relay 的 gpt-6.2-astra 所在行位于截断后的文本中，无法提供可靠 anchor，需人工将该处的 relay 替换为 new endpoint。"
+      "note": "第(6)项：当前提供的 README.en.md 片段中 GPT 仅见于 II.1 节（不含 relay），含 relay 的 GPT 所在行位于截断后的文本中，无法提供可靠 anchor，需人工将该处的 relay 替换为 new endpoint。"
     },
     {
       "file": "README.en.md",

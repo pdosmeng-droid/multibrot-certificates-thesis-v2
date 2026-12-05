@@ -17,7 +17,7 @@
 | `phase0_revision/` | Workstream B 的 Phase 0 归档目录。包含修订计划书 `Mandelbrot_Research_Revision_Plan.md`、定理 A/B 独立审计 `proof_audit.md`、审稿问题 A/B/C 勘误 `errata.md`、原创性文献对照（`literature_novelty_review.md` 及历史兜底版 `GPT_fallback.md`）、原始文献 `sources/`（Levin 2002/2007、Lau–Schleicher）、Gemini 交叉复核与逆向唯一性报告、7 份 Lean 编译日志与公理审计（`lean_build.log`、`axiom_audit.txt`）及 `full_run/` 子目录。 |
 | `phase1_revision/` | Workstream B 的 Phase 1 核心研究与交付目录。包含 §3.1–§3.4 与 §4–§7 共 8 份产出文档、sympy 计算日志（`compute_dynatomic.out`、`compute_task2_check.log`）、mpmath 低周期数值复核脚本与日志、GPT 分字段抗截断运行日志（`gpt_p1_split_run.log`）、Gemini 盲审与 §4–§7 终审记录（`gemini_finalcheck_task5..8.md`、`gemini_review_summary.md`、`gemini_applied_fixes.log`）、API 通道配置 `gemini_env.config` 及交付目录说明 `phase1_revision/README.md`。 |
 | `phase1_revision/bicheck/` | GPT↔Gemini 双向复核与裁决闭环目录。存放逐条对账表 `gpt_vs_gemini_reconciliation.md`、GPT 对 12 条终审意见的回应（`gpt_responses/`）、Gemini 对 2 条 CONTEST 的独立裁决（`gemini_adjudication/`）以及裁决与 PDF 制作脚本（`adjudicate_contests.py`、`gpt_response_review.py`、`make_pdfs.py`）。 |
-| `phase1_revision/claude_review/` | Claude opus 5.5 专家终审轮归档目录。包含 §4–§7 分块终审（`claude_review5..8.answer.md`）、分块对账 `claude_vs_gpt_reconciliation.md`、GPT 分块改善（`gpt_improve/`）、全文终审与改善（`fulltext/`）、44 条改善补丁全集与统稿对账 `improvement_dossier.md` 及相关脚本。 |
+| `phase1_revision/claude_review/` | Claude 专家终审轮归档目录。包含 §4–§7 分块终审（`claude_review5..8.answer.md`）、分块对账 `claude_vs_gpt_reconciliation.md`、GPT 分块改善（`gpt_improve/`）、全文终审与改善（`fulltext/`）、44 条改善补丁全集与统稿对账 `improvement_dossier.md` 及相关脚本。 |
 | `phase1_revision/claude_review/landing/` | 44 条补丁统稿落地执行目录。包含唯一符号表 `notation.md`、统稿替换与中英同步脚本（`land_readme.py`、`sync_en.py`、`apply_landing.py` 等）、运行日志（`landing_run.log`、`en_sync.log`）及逐字段落地输出（`out/*.json`）。 |
 
 ## 关键文件及状态表
@@ -45,14 +45,14 @@
 | `phase1_revision/bicheck/gpt_vs_gemini_reconciliation.md` | GPT↔Gemini 双向复核逐条对账 | 已闭环（10 ACCEPT / 2 CONTEST → 2 ACCEPT_ANTI），无遗留数学冲突 |
 | `phase1_revision/claude_review/improvement_dossier.md` | Claude 分块（25 条）+ 全文（19 条）共 44 条改善补丁全集与落地对账 | 44 条全由 GPT IMPROVE，已全部并入定稿与中英 README |
 | `phase1_revision/claude_review/landing/notation.md` | §4–§7 唯一统一符号表（四方案裁决产物） | 已作为统稿替换基准并落地 |
-| `phase1_revision/gemini_env.config` | 新 API 通道 `https://api.blanka.cc` 配置 | 密钥已从工作树脱敏 |
+| `phase1_revision/gemini_env.config` | 新 API 通道 `[模型服务端点]` 配置 | 密钥已从工作树脱敏 |
 | 根目录 6 份 `.lean`（`area_decrease_scratch.lean` 等） | 工作线 A 的 6 个局部引理 | Lean 4.33.1 + Mathlib 编译通过（`RC=0`，公理干净），非 68 分主定理证明 |
 
 ## 已完成处置清单
 
 1. **密钥脱敏与 git 历史清理**：`phase1_revision/gemini_env.config` 中的 API key 已从工作树脱敏，并从 git 历史清理后强制推送。
-2. **Gemini 终审与双向复核闭环**：§4–§7 经 Gemini（`gemini-4-neon`/`xhigh`）独立终审并修正 `must_fix` 后，交回 GPT 逐条回应（10 ACCEPT / 2 CONTEST），两条 CONTEST（涉及 §5 REJECT 闭/开盘边界与 §7 `native_decide` 公理断言）再经 Gemini 裁决均获 `ACCEPT_ANTI` 并回写定稿，三方闭环收敛。
-3. **44 条补丁统稿落地**：Claude opus 5.5 专家分块终审（25 条）与全文终审（19 条）共 44 条意见全部由 GPT 给出 `IMPROVE` 文本、0 抗辩。阶段 A 先行并入确定性文本修正（含订正 README 第 6 轮权重等式、§5 文本修正、算例标题规范化、§4 写入 mpmath 复核状态）；其余 39 条由 GPT 于 2026-12-05 按字段拆分统稿并入 §4–§7 定稿（38 个 JSON 字段）及中英 README，按 `landing/notation.md` 统一全章记号并清理过程性措辞。
+2. **Gemini 终审与双向复核闭环**：§4–§7 经 Gemini（`Gemini`/最高推理档）独立终审并修正 `must_fix` 后，交回 GPT 逐条回应（10 ACCEPT / 2 CONTEST），两条 CONTEST（涉及 §5 REJECT 闭/开盘边界与 §7 `native_decide` 公理断言）再经 Gemini 裁决均获 `ACCEPT_ANTI` 并回写定稿，三方闭环收敛。
+3. **44 条补丁统稿落地**：Claude 专家分块终审（25 条）与全文终审（19 条）共 44 条意见全部由 GPT 给出 `IMPROVE` 文本、0 抗辩。阶段 A 先行并入确定性文本修正（含订正 README 第 6 轮权重等式、§5 文本修正、算例标题规范化、§4 写入 mpmath 复核状态）；其余 39 条由 GPT 于 2026-12-05 按字段拆分统稿并入 §4–§7 定稿（38 个 JSON 字段）及中英 README，按 `landing/notation.md` 统一全章记号并清理过程性措辞。
 4. **中英 PDF 重渲染**：已依据统稿落地后的 `README.md` 与 `README.en.md` 重新渲染 `README.zh.pdf` 与 `README.en.pdf`。
 
 ## 中英 README 对应情况

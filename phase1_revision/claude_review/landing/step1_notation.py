@@ -45,7 +45,7 @@ prompt=f"""# 任务：以数学作者身份裁决并产出一套全局统一的�
 OUT=W/"landing"/"notation.md"
 for k in range(1,4):
     t0=time.time()
-    r=chat([{"role":"user","content":prompt}],effort="xhigh",max_tokens=None,log=True)
+    r=chat([{"role":"user","content":prompt}],effort=None,max_tokens=None,log=True)
     mm=re.search(r"```notation\n(.*?)\n```",r.text,re.S)
     tok=int((r.usage or {}).get("completion_tokens") or 0)
     print(f"try{k} {round(time.time()-t0,1)}s ttfb={r.ttfb}s tok={tok} chars={len(r.text)} parsed={bool(mm)}",flush=True)

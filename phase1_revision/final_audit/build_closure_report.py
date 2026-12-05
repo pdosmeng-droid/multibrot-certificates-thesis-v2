@@ -28,7 +28,7 @@ def main():
         "",
         "## 一、终审概况",
         "",
-        f"- **终审者**：Claude opus 5.5（xhigh），以复动力方向专家 + 研究生毕业论文答辩标准，对整个 public 仓库分 5 块终审。",
+        f"- **终审者**：Claude，以复动力方向专家 + 研究生毕业论文答辩标准，对整个 public 仓库分 5 块终审。",
         f"- **分块结论**：" + "；".join(f"{k}={v}" for k, v in summary["verdicts"].items()),
         f"- **问题总数**：{summary['total']} 条（MATH {summary['math_count']} 条 → GPT；REPO {summary['repo_count']} 条 → Gemini）。",
         f"- **严重度**：CRITICAL {summary['severity_breakdown']['CRITICAL']} / MAJOR {summary['severity_breakdown']['MAJOR']} / MINOR {summary['severity_breakdown']['MINOR']}。",

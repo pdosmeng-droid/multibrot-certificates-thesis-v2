@@ -31,7 +31,7 @@ def setup(kind):
     if kind == "math":
         c = load_cfg("env.gpt_new")
         os.environ.update(GPT_BASE_URL=c["GPT_BASE_URL"], GPT_API_KEY=c["GPT_API_KEY"],
-                          GPT_MODEL="gpt-6.2-astra", GPT_REASONING_EFFORT="xhigh")
+                          GPT_MODEL="GPT", GPT_REASONING_EFFORT="xhigh")
     else:
         c = load_cfg("gemini_env")
         base = c["GEMINI_BASE_URL"].rstrip("/")

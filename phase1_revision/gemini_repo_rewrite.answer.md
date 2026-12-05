@@ -17,17 +17,17 @@
 ## 二、协作分工、署名规范与基础设施变更
 
 ### 1. 角色分工（严格固定）
-- **GPT**：主导数学推导、定理证明、审稿问题回应与 Phase 1 核心研究推进（主要模型：`gpt-6.2-astra`）。
-- **Gemini**：负责独立数学复核、盲审、文献查新与对照、漏洞/勘误修正（主要模型：`gemini-4-hydrogen`、`gemini-3.1-pro-preview`、`gemini-4-neon` 等；早期故障排查日志中曾出现中转站别名，均属 Gemini 复核通道）。
+- **GPT**：主导数学推导、定理证明、审稿问题回应与 Phase 1 核心研究推进（主要模型：`GPT`）。
+- **Gemini**：负责独立数学复核、盲审、文献查新与对照、漏洞/勘误修正（主要模型：`Gemini`、`Gemini`、`Gemini` 等；早期故障排查日志中曾出现中转站别名，均属 Gemini 复核通道）。
 - **runner**：纯执行者，仅负责运行 Lean 编译、sympy 脚本计算、抓取原始文献 PDF/HTML 与 git 归档上传，**不做任何数学判断，不修改数学结论**。
 
 ### 2. 文献专名与 AI 署名区分
 - 仓库中可能出现的 `ClaudesCycles`、`claudeAlpogeHowell31` 等标识为**数学文献专名，按原样保留，并非 AI 署名或角色标注**。
 
 ### 3. API 通道变更与抗截断方案（2026-12-05）
-- **通道故障与切换**：原中转站 `kx-api.top` 账户池耗尽（截至 2026-12-05 14:05，`models` 接口返回 200 但所有推理请求全 503）。现已切换至新通道 `https://api.blanka.cc`（配置见 `phase1_revision/gemini_env.config`）。
-- **Gemini 选型**：在新通道经 45 个变体真实盲测，选用 `[抗截断][特价纯血]gemini-4-hydrogen`（自由推理，Max 思考）、`[vertex]gemini-3.1-pro-preview`（结构化输出，Max 思考）及 `gemini-4-neon`（`xhigh` + 不限 tokens，用于 Phase 1 §4–§7 终审）。
-- **GPT 抗截断方案**：新通道对单请求长思考存在约 126 秒静默硬截断（`ttfb≈126s, completion_tokens=0`），且新 base 不支持 `max` 思考档。为此在 §4–§7 改为**按 JSON 字段拆分为独立请求**，保持最高可用思考档 `xhigh` + `max_tokens=None` + 流式消费 `reasoning_content`（900s 读超时）+ 自动重试，全部字段完整产出并合并（日志见 `phase1_revision/gpt_p1_split_run.log`）。
+- **通道故障与切换**：原中转站 `[模型服务端点]` 账户池耗尽（截至 2026-12-05 14:05，`models` 接口返回 200 但所有推理请求全 503）。现已切换至新通道 `[模型服务端点]`（配置见 `phase1_revision/gemini_env.config`）。
+- **Gemini 选型**：在新通道经 45 个变体真实盲测，选用 `Gemini`（自由推理，Max 思考）、`Gemini`（结构化输出，Max 思考）及 `Gemini`（最高推理档 + 不限 tokens，用于 Phase 1 §4–§7 终审）。
+- **GPT 抗截断方案**：新通道对单请求长思考存在约 126 秒静默硬截断（`ttfb≈126s, completion_tokens=0`），且新 base 不支持 `max` 思考档。为此在 §4–§7 改为**按 JSON 字段拆分为独立请求**，保持最高可用思考档 最高推理档 + `max_tokens=None` + 流式消费 `reasoning_content`（900s 读超时）+ 自动重试，全部字段完整产出并合并（日志见 `phase1_revision/gpt_p1_split_run.log`）。
 
 ---
 
@@ -124,7 +124,7 @@
 - **Gemini 盲审与终审**（汇总见 `phase1_revision/gemini_review_summary.md`）：
   - Phase 0 交叉复核：**8/8 同意**（`phase1_revision/crosscheck_gemini.md` / `phase0_revision/gemini_crosscheck.answer.md`）；
   - Phase 1 前段定理盲审：**5/5 正确**（`phase1_revision/gemini_p1_review.answer.md`）；
-  - Phase 1 §4–§7 独立终审（`gemini-4-neon` / `xhigh` + 不限 tokens）：task5（§4）、task6（§5）、task8（§7）初判 `MINOR_ISSUES`，task7（§6）判 `PASS`；**全部 `must_fix` 项均已由 Gemini 修正并落盘**，7/7 复核闭环完成。
+  - Phase 1 §4–§7 独立终审（`Gemini` / 最高推理档 + 不限 tokens）：task5（§4）、task6（§5）、task8（§7）初判 `MINOR_ISSUES`，task7（§6）判 `PASS`；**全部 `must_fix` 项均已由 Gemini 修正并落盘**，7/7 复核闭环完成。
 
 ---
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude opus 5.5 (xhigh) 全文终审：把整份仓库定稿（README 综述 + 四块交付 + 诚实边界
+"""Claude  全文终审：把整份仓库定稿（README 综述 + 四块交付 + 诚实边界
 + GPT 改善补丁摘要 + 数值认证）作为一份毕业论文通读，提出全局性审议意见。
 
 有问题 -> 发回 GPT 改善；无问题 -> 交由 Gemini 完善 public 仓库。runner 不裁决。
@@ -109,7 +109,7 @@ def main():
     for k in range(1, 3):
         t0 = time.time()
         try:
-            r = chat([{"role": "user", "content": prompt}], effort="xhigh", max_tokens=None, log=True)
+            r = chat([{"role": "user", "content": prompt}], effort=None, max_tokens=None, log=True)
             dt = round(time.time()-t0,1)
             tok = int((r.usage or {}).get("completion_tokens") or 0)
             obj = extract_json(r.text)
