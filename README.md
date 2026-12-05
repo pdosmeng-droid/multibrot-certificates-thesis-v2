@@ -2,7 +2,7 @@
 
 > **署名 / Authorship**：作者 **DiSi Zhu**（项目负责人，对全部内容负责）；数学研究与论文撰写 **GPT**；独立终审 **Claude**（复动力方向专家 / 研究生论文答辩标准）；独立复核、盲审与仓库维护 **Gemini**。四方具体贡献见 [§二.1 署名与贡献声明](#二协作分工署名规范与基础设施变更)。
 
-> **仓库由来**：本仓库是复动力系统与 Mandelbrot 集研究成果的**完整权威公开档案**，由原研究仓库 `oma-research-artifacts`（含 Phase 0/1 全部深化结果、三轮终审闭环）完整打包迁出而成；因原论文仓库 `multibrot-certificates-thesis` 正文未同步这些深化结果，故以本仓库作为最终定稿入口，原论文仓库已归档只读。
+> **仓库由来**：本仓库是复动力系统与 Mandelbrot 集研究成果的**完整权威公开档案**，由原研究仓库 `oma-research-artifacts`（含 Phase 0/1 全部深化结果、三轮终审闭环）完整打包迁出而成；因原论文仓库 `multibrot-certificates-thesis` 正文未同步这些深化结果，中英论文源文已迁入 `paper/en/main.tex` 与 `paper/zh/main_zh.tex`，并新增一章重述 Phase 1 深化结果（改进残量--距离界、精确重数、局部根分离、定量横截性与统一定理）。本仓库作为最终定稿入口，原论文仓库已归档只读。
 
 本仓库（`pdosmeng-droid/multibrot-certificates-thesis-v2`）归档了复动力系统与 Mandelbrot 集研究相关的**两条并行工作线**的全部数学推导、审稿修订、文献对照、计算验证与 Lean 4 形式化产物。本文件是全仓库唯一权威入口。本仓库另附两份便于阅读的 PDF 全文档案：[中文版 `README.zh.pdf`](README.zh.pdf) 与 [英文版 `README.en.pdf`](README.en.pdf)；英文源文见 `README.en.md`，由 Gemini 依据本文件翻译，两版内容逐节对应。
 
@@ -33,12 +33,11 @@
 | mpmath 低周期算例复核：6/6 PASS，90 位精度，非 QQbar/AA 严格证书 | 低周期复核记录 | 数值复核 | [phase1_revision/low_period_verify_result.log](phase1_revision/low_period_verify_result.log) |
 
 
-## 一、两条工作线总览（最终状态）
+## 一、研究主线总览（最终状态）
 
 | 工作线 | 所在目录 | 目标 | 最终状态 | 关键产出 |
 |---|---|---|---|---|
-| **工作线 A：68 分开放题攻坚** | 仓库根目录 | `Mandelbrot.volume_frontier_multibrotSet_eq_zero`（$n \ge 2$ 时 Multibrot 集边界零面积） | **已归档，未提交，不继续投入** | 方向评估（第 1 轮）+ 第 2–6 轮攻坚 + 复盘；6 份 `.lean` 文件（含若干具名局部引理）经 Lean 4.33.1 + Mathlib（工具链与 Mathlib 提交号见 `lean-toolchain`、`lake-manifest.json`）编译通过（`RC=0`），`#print axioms` 公理干净（仅含 `propext`、`Classical.choice`、`Quot.sound`，不含 `sorryAx`、自定义 `axiom` 或 `Lean.ofReduceBool`；日志见 `workstream_a_lean_build.log`、`workstream_a_axiom_audit.txt`）；核心开放缺口未闭合 |
-| **工作线 B：Major Revision 执行** | `phase0_revision/`、`phase1_revision/` | 执行审稿修订计划 `Mandelbrot_Research_Revision_Plan.md` 的 Phase 0 与 Phase 1 | **Phase 0 & Phase 1 全部完成 ✅** | Phase 0：定理 A/B 审计、问题 A/B/C 勘误、文献对照、7 份 Lean 编译与公理审计；Phase 1：§3.1–§7 共 8 块数学/方案/映射产出；每块经 GPT 与 Gemini 模型复核（意见一致不等于证明），实际机器计算仅覆盖 §3.1/§3.2（sympy 符号）与 §4 低周期断言（mpmath 数值）；经 Gemini 终审 + GPT↔Gemini 双向裁决闭环，再经 Claude opus 5.5 专家分块 + 全文终审（44 条改善全部由 GPT 接受），44 条改善（含 5 条确定性修正与 39 条统稿补丁，涉及数学严谨性、诚信边界与体例）已全部统稿落地并入定稿 |
+| **论文主线：Major Revision 执行** | `phase0_revision/`、`phase1_revision/` | 执行审稿修订计划 `Mandelbrot_Research_Revision_Plan.md` 的 Phase 0 与 Phase 1 | **Phase 0 & Phase 1 全部完成 ✅** | Phase 0：定理 A/B 审计、问题 A/B/C 勘误、文献对照、7 份 Lean 编译与公理审计；Phase 1：§3.1–§7 共 8 块数学/方案/映射产出；每块经 GPT 与 Gemini 模型复核（意见一致不等于证明），实际机器计算仅覆盖 §3.1/§3.2（sympy 符号）与 §4 低周期断言（mpmath 数值）；经 Gemini 终审 + GPT↔Gemini 双向裁决闭环，再经 Claude opus 5.5 专家分块 + 全文终审（44 条改善全部由 GPT 接受），44 条改善（含 5 条确定性修正与 39 条统稿补丁，涉及数学严谨性、诚信边界与体例）已全部统稿落地并入定稿 |
 
 ---
 
@@ -50,8 +49,8 @@
 
 | 署名方 | 角色 | 具体贡献 | 主要模型 / 思考档 |
 |---|---|---|---|
-| **DiSi Zhu（作者、项目负责人）** | 问题提出、方向决策、最终裁决与发布 | 提出两条工作线的研究目标与验收标准；审定 `Mandelbrot_Research_Revision_Plan.md`；决策模型选型、API 通道切换与抗截断策略；对终审问题作最终分流（MATH → GPT、REPO → Gemini）与接受/抗辩取舍；统稿定稿、仓库安全处置（密钥脱敏与 git 历史清理）并公开发布；对全部数学结论与诚实边界声明承担作者责任。 | — |
-| **GPT** | 数学研究与论文作者助手 | 主导 Phase 0 定理 A/B 审计与审稿问题 A/B/C 勘误，以及 Phase 1 §3.1–§7 全部数学推导（精确重数定理、局部根分离、定量横截性、残量–距离界、统一定理、实验方案、形式化映射）；完成工作线 A 六轮攻坚与方向评估；对审稿及 Claude 终审的 25+19 条意见全部给出 IMPROVE 文本、0 抗辩；将 44 条补丁按统一符号表逐字段统稿落地并入定稿。 | `gpt-6.2-astra`（`xhigh`） |
+| **DiSi Zhu（作者、项目负责人）** | 问题提出、方向决策、最终裁决与发布 | 提出论文主线的研究目标与验收标准；审定 `Mandelbrot_Research_Revision_Plan.md`；决策模型选型、API 通道切换与抗截断策略；对终审问题作最终分流（MATH → GPT、REPO → Gemini）与接受/抗辩取舍；统稿定稿、仓库安全处置（密钥脱敏与 git 历史清理）并公开发布；对全部数学结论与诚实边界声明承担作者责任。 | — |
+| **GPT** | 数学研究与论文作者助手 | 主导 Phase 0 定理 A/B 审计与审稿问题 A/B/C 勘误，以及 Phase 1 §3.1–§7 全部数学推导（精确重数定理、局部根分离、定量横截性、残量–距离界、统一定理、实验方案、形式化映射）；对审稿及 Claude 终审的 25+19 条意见全部给出 IMPROVE 文本、0 抗辩；将 44 条补丁按统一符号表逐字段统稿落地并入定稿。 | `gpt-6.2-astra`（`xhigh`） |
 | **Claude** | 独立终审者（复动力方向专家 / 研究生毕业论文答辩标准） | 以专家标准对定稿作三阶段终审：§4–§7 分块终审（25 条意见）、全文终审（8 条 must_fix + 全局/诚信/结构问题，19 条）、整个 public 仓库终审定稿（5 块共 44 条：19 MATH / 25 REPO，含 4 条 MAJOR）；对 GPT/Gemini 的抗辩作 upheld/overruled 裁决。终审原文与逐条记录见 `phase1_revision/claude_review/` 与 `phase1_revision/final_audit/`。 | `claude-opus-5-5-thinking`（`xhigh`） |
 | **Gemini** | 独立数学复核、盲审与仓库维护 | Phase 0 核心结论交叉复核 8/8、逆向唯一性核实；文献查新与对照（Levin 2002/2007、Lau–Schleicher）；Phase 1 §4–§7 独立终审与 GPT↔Gemini 双向裁决闭环；整体通读 public 仓库并承接全部 25 条 REPO 问题的修正与抗辩；翻译并维护英文版 README，保证中英逐节一致。 | `gemini-4-neon` / `gemini-4-hydrogen` / `gemini-3.1-pro-preview`（Max / `xhigh`） |
 
@@ -69,10 +68,12 @@
 
 ## 三、随文文件索引
 
-本表列出工作线 B 全仓库随文文件（覆盖 Phase 0、Phase 1 §3.1–§7 及复核统稿目录）。正文按节号或阶段引用本表。
+本表列出论文主线全仓库随文文件（覆盖 Phase 0、Phase 1 §3.1–§7 及复核统稿目录）。正文按节号或阶段引用本表。
 
 | 所属节/阶段 | 仓库根目录相对路径 | 用途 |
 |---|---|---|
+| 论文正文 | `paper/en/main.tex` | 英文论文全文（amsart，XeLaTeX 编译），含 Phase 1 深化结果章。 |
+| 论文正文 | `paper/zh/main_zh.tex` | 中文论文全文（ctex，XeLaTeX 编译），与英文版逐节对应。 |
 | Phase 0 | `phase0_revision/Mandelbrot_Research_Revision_Plan.md` | 审稿修订总体执行计划与定理 A/B 原陈述。 |
 | Phase 0 | `phase0_revision/proof_audit.md` | 定理 A/B 独立数学正确性审计结论。 |
 | Phase 0 | `phase0_revision/errata.md` | 审稿问题 A/B/C 勘误与可替换英文修订文本。 |
@@ -105,46 +106,9 @@
 
 ---
 
-## 四、工作线 A：68 分题攻坚档案（已归档）
+## 四、Major Revision 审稿意见执行归档（全部完成 ✅）
 
-### 1. 问题与最终结论
-- **目标**：证明 `volume (frontier (multibrotSet n)) = 0`。$n=2$ 即包含复动力系统著名开放猜想“Mandelbrot 集边界二维勒贝格测度为零”。
-- **最终判定**：**归档，未提交，不继续投入**。现有全部产出属于“局部条件成立的引理与技术性重组”，不是原题证明。按现有工具、库与流程，在数月内拿到整题 68 分的主观概率评估**远低于 1%**。
-
-### 2. 方向评估与六轮攻坚记录
-
-| 阶段 | 源文件 | 核心数学进展与判定 |
-|---|---|---|
-| 方向评估（第 1 轮） | `gpt_direction_assessment.md` | 判定 **SKIP（0 分）**。勒贝格密度定理给出反证框架但不提供面积损失；“处处有洞”不推零测（胖 Cantor 集 $\times$ 自身为反例）；无限乘积需 $\sum \delta_k = \infty$ 的整层定量面积损失；引入 Avila–Lyubich–Shen (ALS) 仅得 $\mu(E_n \setminus R_n)=0$，无限可重整化部分 $R_n$ 的正测度无法排除。 |
-| 第 2 轮 | `gpt_breakthrough_result.md` | 由有限周期轨道数据认证参数圆盘半径 $s = 1/(4B^2)$（$h=-1$ 时 $s=1/36$）在 $M_2$ 内部；用 Tonelli + 乘子坐标得逐路径发散判据 $\sum (|P_h|\cdot |A_h v_p|^2)^{-1}=\infty$；配合 PLY 乘子不等式无条件排除极端卫星分母爆炸子类。 |
-| 第 3 轮 | `gpt_breakthrough2_result.md` | 攻克关键权重，对认证二次样返回块用 Rouché 与最大模证得**双侧面积证书** $\pi/64 \le |P_h|\cdot |A_h v_p|^2 \le 25\pi$（上界保证每层贡献 $\ge 1/(25\pi)$）；构造出每层均过证书的无限嵌套原始路径。 |
-| 第 4 轮 | `gpt_breakthrough3_result.md` | 有限逃逸层面积不等式：圆盘均值 + $5r$ 覆盖给出相对半径损失对 a.e. 参数属于 $\ell^q$（$q>2$），附带逃逸速度 $\log(1/r_N)=o(N^{1/2+\varepsilon})$；指出 $\sum \sqrt{|E_m|}<\infty$ 为未证充分条件，$\ell^q(q>2)$ 不能替代 $\ell^1$。 |
-| 第 5 轮 | `gpt_finalattack_result.md` | 连接中心与逃逸尺度：对周期 $p \ge 2$ 中心 $h$，纸面证得 $1/4 \le \rho_{p^2}(h)\cdot |2A_h v_p| \le 10$；消去第 4 轮 $\varepsilon$ 得 a.e. $\log(1/r_N)=o(\sqrt{N})$；排除无穷多次落入 $B(h, e^{-a p^{2/3}})$ 的快速接近中心路径。 |
-| 五轮复盘 | `gpt_five_round_review.md` | 判定 **SKIP**。诚实定性为“有价值的技术性重组，无依据宣称开创性突破”。核心缺口为 $\mu((E \cap R)\setminus G)=0$（典型未处理情形如 $-\log|c-h_p|=O(\log p)$），判断很可能需要研究级新结果；Lean 形式化 ALS/PLY/乘子坐标/Koebe 等属多个人年量级。 |
-| 第 6 轮 | `gpt_iterate_partial.md`、`gpt_iterate_result.md` | 卫星塔面积衰减**条件定理**：相对周期 2/3/4 对应 1/3/6 槽位，权重和 $1/4+3/9+6/16=23/24<1$，在动力学覆盖假设下整层面积按 $(23/24)^n$ 衰减；同时构造四角窄缝反检验，表明仅靠多项式尺度“慢接近”本身推不出零测。核心缺口仍未无条件缩小。 |
-
-### 3. 已编译验证的 6 份 `.lean` 文件（含若干具名局部引理，Lean 4.33.1 + Mathlib）
-以下 6 份文件均经 runner 编译通过（`RC=0`；工具链与 Mathlib 提交号见根目录 `lean-toolchain` 与 `lake-manifest.json`），且经 `#print axioms` 审计为公理干净（仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，不含 `sorryAx`、自定义 `axiom` 或 `Lean.ofReduceBool`；编译与公理审计输出见 `workstream_a_lean_build.log` 与 `workstream_a_axiom_audit.txt`，可通过 `lake build` 与 `#print axioms` 复现）。以下产出均仅为**局部条件成立下的独立引理**，不是主定理证明：
-
-| 文件 | 已验证内容 | 未覆盖部分（诚实边界） |
-|---|---|---|
-| `area_decrease_scratch.lean` | 通用测度论引理：逐层面积按 $q_k$ 衰减且下确界为 0 则 $S$ 零测 | 未证明实际参数块满足衰减假设 |
-| `orbit_tube.lean` | 给定中心轨道与半径控制下的有限步扰动界 $\|z_c(k)-z_h(k)\| \le 2 s b_k$ | 非“任意边界点附近存在固定比例洞” |
-| `return_box.lean` | `orbit_error`：小量条件下的返回误差递推控制 | 不保证一般参数出现此类返回段 |
-| `escape_layers.lean` | `next_two`（$>5/2$ 两步逃出半径 3）与 `tail_bound`（单调半径望远镜界） | 面积积分与 $5r$ 覆盖不在此文件内 |
-| `center_jet.lean` | `step_prod`、`return_prod`（交换环上的纯代数乘积恒等式） | 复参数平面逃逸半径估计未形式化 |
-| `tower_weight.lean` | 卫星塔覆盖假设下权重和 $23/24<1$ 导出的零测条件定理 | 缺少把实际动力学参数纳入覆盖假设的证明 |
-
-### 4. 衍生论文潜力评估（衔接工作线 B）
-- `gemini_paper_final_answer.md` 与 `paper_novelty_check_excerpts.md` 对从上述研究中独立提炼出的“双曲分量显式证书、伴随引理与残量-距离界”进行了查重与投稿可行性评估：
-  - 明确将伴随引理的优先权主张降级为**无优先权声明**（`downgrade_to_no_claim`），贡献定位于“自包含证明 + 显式证书与距离界 + Lean 形式化”；
-  - 指出 Lau–Schleicher (math/9411238) 的内部地址算法方向（参数 $\to$ 地址）与无路径代数证书方向（代数候选 $\to$ 身份判定）不同，Levin 2007 (math/0702011) 的恒等式针对 $\rho'/\rho$ 而非 $1/F_q$ 部分分式，并锁定需核查 Levin 2002 (Fund. Math. 171) 全文（该核查已在 Phase 0 完成）。
-
----
-
-## 五、工作线 B：Major Revision 审稿意见执行归档（全部完成 ✅）
-
-本工作线严格按照 `phase0_revision/Mandelbrot_Research_Revision_Plan.md` 执行，覆盖 **Phase 0**（审稿审计与基线清理）与 **Phase 1**（核心研究推进 §3.1–§7）。
+本研究严格按照 `phase0_revision/Mandelbrot_Research_Revision_Plan.md` 执行，覆盖 **Phase 0**（审稿审计与基线清理）与 **Phase 1**（核心研究推进 §3.1–§7）。
 
 ### 1. Phase 0：`phase0_revision/`（全部完成 ✅）
 
@@ -187,23 +151,21 @@
 
 ---
 
-## 六、关键诚实边界与未运行项声明
+## 五、关键诚实边界与未运行项声明
 
 为确保零误导，阅读或引用本仓库任何结论时须严格遵守以下边界：
 
-1. **已证 vs 开放（工作线 A）**：
-   - 68 分题 `volume(frontier(multibrotSet n)) = 0` **未解决、未提交**；6 个编译通过的 `.lean` 文件仅为局部引理，不包含主定理；核心缺口 $\mu((E \cap R)\setminus G)=0$ 与 $n>2$ 推广均为开放问题。
-2. **无路径判定的固有边界（工作线 B）**：
+1. **无路径判定的固有边界**：
    - §3.1–§5 的构造**未跟踪分岔路径、未预先识别正确卫星**；当两个候选共享同一端点时，纯根分离阈值无法区分其动力学身份；无路径版本亦不区分分岔角（需额外动力学输入）。
-3. **条件性结论与未判定问题（工作线 B）**：
+2. **条件性结论与未判定问题**：
    - §5 是对 Phase 0 接口 A、B 的条件性组合，不是 A、B 的独立证明。凡调用其中一项，均以该项的原陈述成立为前提；对具体输入，只有核实原陈述的全部适用条件，才能引用其结论。§5 中关于闭盘差商隔离和素因子周期过滤的论证仍按各自列明的假设成立。若某次调用所需的条件尚未核实，则该调用不给出判定；在没有独立判据给出结论时，结果保持未定（`INCONCLUSIVE`），不能据此排除候选。
    - §3.4 复杂度分析与 §5 唯一性结论含显式前提条件（如见证盘半径 $R < \min\{d_2, \rho - e\}$）；§4 尚未判定是否存在多项式或周期无关的残量-距离常数界。
-4. **仅方案 / 未运行项（切勿将预计当作实测）**：
+3. **仅方案 / 未运行项（切勿将预计当作实测）**：
    - `phase1_revision/experiment_report.md`（§6）是**可执行实验方案，不含实测实验数据**；§5、§6 的内嵌代码（sympy 消元、Python 精确前端自检）均自述未运行。 Phase 1 实际机器计算仅：§3.1/§3.2 的 sympy 符号计算（`compute_dynatomic.out`、`compute_task2_check.log`）与 §4 低周期断言的 mpmath 数值复核（$q=3,4,5$）；未跑完整 CAS 基准或端到端数值实验。GPT 与 Gemini 的文本/推导审阅属**模型复核**，意见一致不构成机器验证或认证。
    - §4 中 $q=3$ 夹界 $1.42<C_3^*<1.43$、$q=3$ 根对中点商 $<1.4$、$q=4,5$ 的 $\min|z+\tfrac12|=1/2$ 与 $S_4<4,S_5<6$ 已用 mpmath 90 位精度**独立数值复核通过**（见 `low_period_verify_result.log`，6/6 PASS）。但这**不是 QQbar/AA 精确代数数的严格认证**：浮点复核未给出根与候选值的严格误差包围，故 GPT 与 Gemini 一致主张，在这些断言取得精确比较证书前，不应在正文中称其为已证结论，正文相应保留「已获独立高精度数值复核、待严格认证」的措辞。
-5. **Lean 形式化边界**：
-   - 全部通过编译的 Lean 文件（工作线 A 的 6 份 + 工作线 B 的 7 份）均公理干净（无 `sorry`/`axiom`/`admit`/`native_decide`），但均将部分底层复动力系统定理或端点/截断条件作为前提假设；`formalization_matrix.md` 是**6 个目标声明的映射与待核清单，仅 `main_skeleton` 的依赖结构已确认**，其余五项因缺完整类型签名不能凭名称认定义务已消去；不构成定理 A/B 或 68 分题的端到端完整形式化。
-6. **文献查重边界**：
+4. **Lean 形式化边界**：
+   - 全部通过编译的 Lean 文件（Phase 0 的 7 份 + Phase 1 终审补强的 8 份，共 15 份）均公理干净（无 `sorry`/`axiom`/`admit`/`native_decide`），但均将部分底层复动力系统定理或端点/截断条件作为前提假设；`formalization_matrix.md` 是**6 个目标声明的映射与待核清单，仅 `main_skeleton` 的依赖结构已确认**，其余五项因缺完整类型签名不能凭名称认定义务已消去；不构成定理 A/B 的端到端完整形式化。
+5. **文献查重边界**：
    - 已核对全文的文献仅限于 `phase0_revision/sources/` 中实际抓取的 Levin 2002、Levin 2007 与 Lau–Schleicher (math/9411238)；Milnor、Douady–Hubbard、Basu–Pollack–Roy 未取得全文，相关优先权与对比保留开放声明。
 ```
 

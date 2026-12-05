@@ -2,9 +2,9 @@
 
 > **Authorship**: Author **DiSi Zhu** (principal investigator, accountable for all content); mathematical research and paper-authoring **GPT**; independent final review **Claude** (complex-dynamics expert / graduate-thesis defense standard); independent verification, blind review and repository maintenance **Gemini**. See [§II.1 Authorship and Contribution Statement](#ii-collaboration-roles-attribution-conventions-and-infrastructure-changes) for each party's contributions.
 
-> **Provenance**: This repository is the **complete authoritative public archive** of the complex-dynamics and Mandelbrot-set research, packaged in full from the former research repository `oma-research-artifacts` (containing all Phase 0/1 deepened results and three rounds of final-review closure). Because the former thesis repository `multibrot-certificates-thesis` did not incorporate these deepened results in its text, this repository serves as the final authoritative entry point; the former thesis repository has been archived read-only.
+> **Provenance**: This repository is the **complete authoritative public archive** of the complex-dynamics and Mandelbrot-set research, packaged in full from the former research repository `oma-research-artifacts` (containing all Phase 0/1 deepened results and three rounds of final-review closure). Because the former thesis repository `multibrot-certificates-thesis` did not incorporate these deepened results in its text, the bilingual thesis sources have been migrated into `paper/en/main.tex` and `paper/zh/main_zh.tex` and updated with a new chapter restating the Phase 1 deepened results (improved residue--distance bound, exact multiplicity, local root separation, quantitative transversality, and unified certification). This repository serves as the final authoritative entry point; the former thesis repository has been archived read-only.
 
-This repository (`pdosmeng-droid/multibrot-certificates-thesis-v2`) archives all mathematical derivations, peer-review revisions, literature comparisons, computational verifications, and Lean 4 formalization artifacts across **two parallel workstreams** in complex dynamics and Mandelbrot set research. This document is the sole authoritative entry point for the entire repository. Two readable full-document PDFs are also provided: [Chinese edition `README.zh.pdf`](README.zh.pdf) and [English edition `README.en.pdf`](README.en.pdf). The English source is `README.en.md`, translated by Gemini from the Chinese entry point; the two editions correspond section by section.
+This repository (`pdosmeng-droid/multibrot-certificates-thesis-v2`) archives all mathematical derivations, peer-review revisions, literature comparisons, computational verifications, and Lean 4 formalization artifacts for the **thesis mainline** in complex dynamics and Mandelbrot set research. This document is the sole authoritative entry point for the entire repository. Two readable full-document PDFs are also provided: [Chinese edition `README.zh.pdf`](README.zh.pdf) and [English edition `README.en.pdf`](README.en.pdf). The English source is `README.en.md`, translated by Gemini from the Chinese entry point; the two editions correspond section by section.
 
 
 ## Results at a Glance
@@ -32,12 +32,11 @@ This repository (`pdosmeng-droid/multibrot-certificates-thesis-v2`) archives all
 | mpmath check of low-period examples at 90-digit precision yielded 6/6 PASS, without a rigorous QQbar/AA certificate. | Low-period verification log | Numerically checked | [phase1_revision/low_period_verify_result.log](phase1_revision/low_period_verify_result.log) |
 
 
-## I. Overview of the Two Workstreams (Final Status)
+## I. Research Mainline Overview (Final Status)
 
 | Workstream | Directory | Objective | Final Status | Key Deliverables |
 |---|---|---|---|---|
-| **Workstream A: 68-Point Open Problem Attack** | Repository root | `Mandelbrot.volume_frontier_multibrotSet_eq_zero` (zero area of the Multibrot set boundary for $n \ge 2$) | **Archived, unsubmitted, discontinued** | Direction assessment + 6 rounds of attack + retrospective; 6 local lemmas compiled with Lean 4.33.1 + Mathlib (`RC=0`, axiom-clean); core open gap remains unclosed |
-| **Workstream B: Major Revision Execution** | `phase0_revision/`, `phase1_revision/` | Execute Phase 0 and Phase 1 of the revision plan `Mandelbrot_Research_Revision_Plan.md` | **Phase 0 & Phase 1 fully completed ✅** | Phase 0: audit of Theorems A/B, errata for Issues A/B/C, literature comparison, compilation and axiom audit of 7 Lean files; Phase 1: 8 mathematical/protocol/mapping deliverables covering §3.1–§7; each reviewed by GPT and Gemini (agreement is not proof), with actual machine computation limited to §3.1/§3.2 (sympy symbolic) and §4 low-period assertions (mpmath numerical); Gemini final review + bidirectional GPT↔Gemini adjudication loop, then Claude opus 5.5 expert block-wise + full-text final review (all 44 improvements accepted by GPT), deterministic fixes and all 44 style-enhancement items fully merged into the draft via unified integration |
+| **Thesis Mainline: Major Revision Execution** | `phase0_revision/`, `phase1_revision/` | Execute Phase 0 and Phase 1 of the revision plan `Mandelbrot_Research_Revision_Plan.md` | **Phase 0 & Phase 1 fully completed ✅** | Phase 0: audit of Theorems A/B, errata for Issues A/B/C, literature comparison, compilation and axiom audit of 7 Lean files; Phase 1: 8 mathematical/protocol/mapping deliverables covering §3.1–§7; each reviewed by GPT and Gemini (agreement is not proof), with actual machine computation limited to §3.1/§3.2 (sympy symbolic) and §4 low-period assertions (mpmath numerical); Gemini final review + bidirectional GPT↔Gemini adjudication loop, then Claude opus 5.5 expert block-wise + full-text final review (all 44 improvements accepted by GPT), deterministic fixes and all 44 style-enhancement items fully merged into the draft via unified integration |
 
 ---
 
@@ -49,8 +48,8 @@ All mathematical content and documents in this repository were produced by the f
 
 | Party | Role | Specific contributions | Primary model / reasoning tier |
 |---|---|---|---|
-| **DiSi Zhu (author, principal investigator)** | Problem formulation, direction decisions, final adjudication and release | Formulated the research goals and acceptance criteria of both workstreams; approved `Mandelbrot_Research_Revision_Plan.md`; decided model selection, API-endpoint migration and anti-truncation strategy; made the final triage of review findings (MATH → GPT, REPO → Gemini) and the accept/contest decisions; unified and finalized the draft, handled repository security (key redaction and git-history purge) and released it publicly; bears authorial responsibility for all mathematical conclusions and honesty-boundary statements. | — |
-| **GPT** | Mathematical research and paper-authoring assistant | Led the Phase 0 audit of Theorems A/B and the errata for referee Issues A/B/C, and all Phase 1 mathematical derivations in §3.1–§7 (exact multiplicity theorem, local root separation, quantitative transversality, residue–distance bounds, unified certification theorem, experimental protocol, formalization mapping); completed Workstream A's six attack rounds and direction assessment; produced IMPROVE text for all 25+19 review findings from referees and Claude, with 0 contests; integrated all 44 patches into the final draft field by field under a unified notation table. | `gpt-6.2-astra` (`xhigh`) |
+| **DiSi Zhu (author, principal investigator)** | Problem formulation, direction decisions, final adjudication and release | Formulated the research goals and acceptance criteria of the thesis mainline; approved `Mandelbrot_Research_Revision_Plan.md`; decided model selection, API-endpoint migration and anti-truncation strategy; made the final triage of review findings (MATH → GPT, REPO → Gemini) and the accept/contest decisions; unified and finalized the draft, handled repository security (key redaction and git-history purge) and released it publicly; bears authorial responsibility for all mathematical conclusions and honesty-boundary statements. | — |
+| **GPT** | Mathematical research and paper-authoring assistant | Led the Phase 0 audit of Theorems A/B and the errata for referee Issues A/B/C, and all Phase 1 mathematical derivations in §3.1–§7 (exact multiplicity theorem, local root separation, quantitative transversality, residue–distance bounds, unified certification theorem, experimental protocol, formalization mapping); produced IMPROVE text for all 25+19 review findings from referees and Claude, with 0 contests; integrated all 44 patches into the final draft field by field under a unified notation table. | `gpt-6.2-astra` (`xhigh`) |
 | **Claude** | Independent final reviewer (complex-dynamics expert / graduate-thesis defense standard) | Performed a three-stage expert final review: block-wise review of §4–§7 (25 findings), full-text review (8 must_fix plus global/integrity/structure issues, 19 findings), and whole-public-repository final audit (5 blocks, 44 findings: 19 MATH / 25 REPO, including 4 MAJOR); adjudicated GPT/Gemini contests as upheld/overruled. Review texts and item-by-item records are in `phase1_revision/claude_review/` and `phase1_revision/final_audit/`. | `claude-opus-5-5-thinking` (`xhigh`) |
 | **Gemini** | Independent mathematical verification, blind review and repository maintenance | Phase 0 cross-check of core conclusions 8/8 and reverse-uniqueness verification; literature novelty search and comparison (Levin 2002/2007, Lau–Schleicher); Phase 1 §4–§7 independent final review and the bidirectional GPT↔Gemini adjudication loop; read the entire public repository and handled all 25 REPO findings (corrections and contests); translated and maintains the English README, keeping both editions section-aligned. | `gemini-4-neon` / `gemini-4-hydrogen` / `gemini-3.1-pro-preview` (Max / `xhigh`) |
 
@@ -72,6 +71,8 @@ This table lists the files in the final snapshot that accompany §4–§7. The m
 
 | Section | Path relative to the repository root | Purpose |
 |---|---|---|
+| Thesis | `paper/en/main.tex` | Full English thesis (amsart, XeLaTeX), including the Phase 1 deepened-results chapter. |
+| Thesis | `paper/zh/main_zh.tex` | Full Chinese thesis (ctex, XeLaTeX), section-aligned with the English edition. |
 | §4 | `phase1_revision/residue_distance_improvement.md` | Proves an unconditional upper bound on the distance to the root set in terms of the residual, gives weighted estimates, and analyzes low-period cases. |
 | §4 | `phase1_revision/gemini_finalcheck_task5.md` | Records Gemini’s final review comments on the residual–distance bound. |
 | §5 | `phase1_revision/unified_certificate.md` | States the unified certification theorem and specifies the conditions for each of the three possible outcomes of the root isolation, exact period, identity, and distance error checks. |
@@ -87,44 +88,7 @@ This table lists the files in the final snapshot that accompany §4–§7. The m
 
 ---
 
-## IV. Workstream A: 68-Point Problem Attack Archive (Archived)
-
-### 1. Problem and Final Verdict
-- **Objective**: Prove `volume (frontier (multibrotSet n)) = 0`. The case $n=2$ encompasses the celebrated open conjecture in complex dynamics that the boundary of the Mandelbrot set has two-dimensional Lebesgue measure zero.
-- **Final Verdict**: **Archived, unsubmitted, discontinued**. All existing outputs constitute "locally conditional lemmas and technical reorganizations," not a proof of the target problem. Under current tools, libraries, and workflows, the subjective probability of obtaining the full 68 points within several months is assessed as **well below 1%**.
-
-### 2. Direction Assessment and Six-Round Attack Log
-
-| Stage | Source File | Core Mathematical Progress and Verdict |
-|---|---|---|
-| Direction assessment | `gpt_direction_assessment.md` | Verdict: **SKIP (0 points)**. The Lebesgue density theorem supplies a proof-by-contradiction framework but no area loss; "holes everywhere" does not imply measure zero (fat Cantor set $\times$ itself is a counterexample); infinite products require whole-level quantitative area loss with $\sum \delta_k = \infty$; invoking Avila–Lyubich–Shen (ALS) yields only $\mu(E_n \setminus R_n)=0$, leaving positive measure of the infinitely renormalizable locus $R_n$ unexcluded. |
-| Round 2 | `gpt_breakthrough_result.md` | Certified a parameter disk of radius $s = 1/(4B^2)$ ($s=1/36$ at $h=-1$) inside $M_2$ from finite periodic-orbit data; obtained a pathwise divergence criterion $\sum (|P_h|\cdot |A_h v_p|^2)^{-1}=\infty$ via Tonelli + multiplier coordinates; combined with the PLY multiplier inequality to unconditionally exclude extreme satellite denominator-blowup subclasses. |
-| Round 3 | `gpt_breakthrough2_result.md` | Resolved the key weight by proving a **two-sided area certificate** $\pi/64 \le |P_h|\cdot |A_h v_p|^2 \le 25\pi$ for certified quadratic-like return boxes via Rouché's theorem and the maximum modulus principle (the upper bound guarantees a per-level contribution $\ge 1/(25\pi)$); constructed an infinitely nested primitive path passing the certificate at every level. |
-| Round 4 | `gpt_breakthrough3_result.md` | Finite-escape-layer area inequality: disk averaging + $5r$ covering shows that relative radius losses belong to $\ell^q$ ($q>2$) for a.e. parameter, yielding escape-rate bound $\log(1/r_N)=o(N^{1/2+\varepsilon})$; identified $\sum \sqrt{|E_m|}<\infty$ as an unproved sufficient condition and noted that $\ell^q(q>2)$ cannot replace $\ell^1$. |
-| Round 5 | `gpt_finalattack_result.md` | Linked center and escape scales: proved on paper $1/4 \le \rho_{p^2}(h)\cdot |2A_h v_p| \le 10$ for period-$p$ ($p \ge 2$) centers $h$; eliminated the $\varepsilon$ from Round 4 to obtain a.e. $\log(1/r_N)=o(\sqrt{N})$; excluded fast-approaching paths entering $B(h, e^{-a p^{2/3}})$ infinitely often. |
-| Five-round retrospective | `gpt_five_round_review.md` | Verdict: **SKIP**. Honestly characterized as "valuable technical reorganization, with no basis to claim a seminal breakthrough." The core gap is $\mu((E \cap R)\setminus G)=0$ (with typical unhandled regimes such as $-\log|c-h_p|=O(\log p)$), likely requiring research-level new results; formalizing ALS/PLY/multiplier coordinates/Koebe in Lean is estimated at multiple person-years. |
-| Round 6 | `gpt_iterate_partial.md`, `gpt_iterate_result.md` | **Conditional theorem** on satellite-tower area decay: relative periods 2/3/4 correspond to 1/3/6 slots with weight sum $1/4+3/9+6/16=23/24<1$, yielding whole-level area decay $(23/24)^n$ under a dynamical covering hypothesis; simultaneously constructed a four-corner narrow-slit counter-check showing that polynomial-scale "slow approach" alone does not imply measure zero. The core gap was not unconditionally narrowed. |
-
-### 3. Six Compiled Local Lean Lemmas (Lean 4.33.1 + Mathlib)
-All 6 files below compiled cleanly via runner (`RC=0`, free of `sorry`/`axiom`/`admit`/`native_decide`), but each is solely a **standalone lemma under local hypotheses**, not a proof of the main theorem:
-
-| File | Verified Content | Uncovered Scope (Honesty Boundary) |
-|---|---|---|
-| `area_decrease_scratch.lean` | General measure-theoretic lemma: if levelwise areas decay by factors $q_k$ with infimum 0, then $S$ has measure zero | Does not prove that actual parameter pieces satisfy the decay hypothesis |
-| `orbit_tube.lean` | Finite-step perturbation bound $\|z_c(k)-z_h(k)\| \le 2 s b_k$ under given center orbit and radius control | Does not establish a fixed-proportion hole near an arbitrary boundary point |
-| `return_box.lean` | `orbit_error`: recursive return-error control under smallness hypotheses | Does not guarantee the occurrence of such return segments for general parameters |
-| `escape_layers.lean` | `next_two` ($>5/2$ escapes radius 3 in two steps) and `tail_bound` (telescoping bound for monotone radii) | Area integration and $5r$ covering are outside this file |
-| `center_jet.lean` | `step_prod`, `return_prod` (purely algebraic product identities over commutative rings) | Complex parameter-plane escape-radius estimates are not formalized |
-| `tower_weight.lean` | Conditional zero-measure theorem derived from weight sum $23/24<1$ under the satellite-tower covering hypothesis | Lacks a proof placing actual dynamical parameters under the covering hypothesis |
-
-### 4. Derived Paper Potential Assessment (Bridge to Workstream B)
-- `gemini_paper_final_answer.md` and `paper_novelty_check_excerpts.md` evaluated the novelty and publication feasibility of the standalone "explicit hyperbolic-component certificates, companion lemma, and residue–distance bounds" distilled from the above investigation:
-  - Explicitly downgraded the priority claim on the companion lemma to **no priority claim** (`downgrade_to_no_claim`), positioning the contribution as "self-contained proofs + explicit certificates and distance bounds + Lean formalization";
-  - Noted that the internal-address algorithm of Lau–Schleicher (math/9411238) runs in the opposite direction (parameter $\to$ address) from path-free algebraic certification (algebraic candidate $\to$ identity determination), that the identity in Levin 2007 (math/0702011) concerns $\rho'/\rho$ rather than the partial-fraction expansion of $1/F_q$, and flagged the need to inspect the full text of Levin 2002 (Fund. Math. 171) (completed in Phase 0).
-
----
-
-## V. Workstream B: Major Revision Execution Archive (Fully Completed ✅)
+## IV. Major Revision Execution Archive (Fully Completed ✅)
 
 This workstream was executed strictly in accordance with `phase0_revision/Mandelbrot_Research_Revision_Plan.md`, covering **Phase 0** (review audit and baseline cleanup) and **Phase 1** (core research advancement §3.1–§7).
 
@@ -169,22 +133,20 @@ This workstream was executed strictly in accordance with `phase0_revision/Mandel
 
 ---
 
-## VI. Key Honesty Boundaries and Unexecuted-Item Disclosures
+## V. Key Honesty Boundaries and Unexecuted-Item Disclosures
 
 To prevent any misinterpretation, readers and citers of any result in this repository must strictly observe the following boundaries:
 
-1. **Proved vs. Open (Workstream A)**:
-   - The 68-point problem `volume(frontier(multibrotSet n)) = 0` is **unsolved and unsubmitted**; the 6 compiled `.lean` files are local lemmas only and do not contain the main theorem; the core gap $\mu((E \cap R)\setminus G)=0$ and the extension to $n>2$ remain open.
-2. **Inherent Boundaries of Path-Free Certification (Workstream B)**:
+1. **Inherent Boundaries of Path-Free Certification**:
    - The constructions in §3.1–§5 **do not track bifurcation paths and do not pre-identify the correct satellite**; when two candidates share the same endpoint, a pure root-separation threshold cannot distinguish their dynamical identities; the path-free version likewise does not distinguish bifurcation angles (which require additional dynamical input).
-3. **Conditional Results and Undecided Questions (Workstream B)**:
+2. **Conditional Results and Undecided Questions**:
    - §5 is a conditional combination of the Phase 0 interfaces A and B, not an independent proof of A or B. Each invocation presupposes the original statement of the relevant interface; for a concrete input, its conclusion may be cited only after all applicability conditions of the original statement have been verified. The closed-disk difference-quotient isolation and prime-factor period filtering in §5 still hold under their stated hypotheses. If the conditions required by a particular invocation are unverified, that invocation yields no decision; absent an independent criterion, the result remains `INCONCLUSIVE` and cannot be used to exclude a candidate.
    - The §3.4 complexity analysis and §5 uniqueness theorem carry explicit hypotheses (such as witness disk radius $R < \min\{d_2, \rho - e\}$); §4 has not settled whether a polynomial or period-independent residue–distance constant bound exists.
 4. **Protocol-Only / Unexecuted Items (Do Not Treat Projections as Measurements)**:
    - `phase1_revision/experiment_report.md` (§6) is an **executable experimental protocol containing no measured experimental data**; the embedded code in §5 and §6 (sympy elimination, Python exact-front-end self-check) is self-reported as unrun. Actual machine computation in Phase 1 is limited to: sympy symbolic computation for §3.1/§3.2 (`compute_dynatomic.out`, `compute_task2_check.log`) and mpmath numerical verification of §4 low-period assertions ($q=3,4,5$); no full CAS benchmarks or end-to-end numerical experiments were run. GPT/Gemini text/derivation review is **model review**; agreement does not constitute machine verification or certification.
    - The §4 numerical claims — $1.42<C_3^*<1.43$, $q=3$ midpoint ratio $<1.4$, and for $q=4,5$, $\min|z+\tfrac12|=1/2$ and $S_4<4,S_5<6$ — have **passed independent high-precision numerical verification** with mpmath at 90 digits (see `low_period_verify_result.log`, 6/6 PASS). This is **not** an exact QQbar/AA algebraic certification: the floating-point check gives no rigorous error enclosure for the roots and candidate values. Therefore GPT and Gemini jointly maintain that, until exact-comparison certificates exist, the text must keep the wording "independently numerically verified, pending rigorous certification" rather than calling these proven.
-5. **Lean Formalization Boundaries**:
-   - All compiled Lean files (6 in Workstream A + 7 in Workstream B) are axiom-clean (free of `sorry`/`axiom`/`admit`/`native_decide`), but all take certain underlying complex-dynamics theorems or endpoint/truncation conditions as hypotheses; `formalization_matrix.md` is **a mapping and to-be-verified list of 6 target declarations, with only `main_skeleton`'s dependency structure confirmed**; the other five cannot be taken as having discharged their obligations from names alone, for lack of complete type signatures. It does not constitute an end-to-end formalization of Theorems A/B or the 68-point problem.
+4. **Lean Formalization Boundaries**:
+   - All compiled Lean files (7 in Phase 0 + 8 strengthened in Phase 1 final audit, 15 in total) are axiom-clean (free of `sorry`/`axiom`/`admit`/`native_decide`), but all take certain underlying complex-dynamics theorems or endpoint/truncation conditions as hypotheses; `formalization_matrix.md` is **a mapping and to-be-verified list of 6 target declarations, with only `main_skeleton`'s dependency structure confirmed**; the other five cannot be taken as having discharged their obligations from names alone, for lack of complete type signatures. It does not constitute an end-to-end formalization of Theorems A/B.
 6. **Literature Novelty-Check Boundaries**:
    - Full-text verification was restricted to the sources actually retrieved into `phase0_revision/sources/`: Levin 2002, Levin 2007, and Lau–Schleicher (math/9411238); full texts of Milnor, Douady–Hubbard, and Basu–Pollack–Roy were not obtained, and priority/comparison claims relative to them remain explicitly open.
 

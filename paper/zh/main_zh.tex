@@ -1,0 +1,1642 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm} \usepackage{booktabs} \usepackage[UTF8]{ctex} \setmonofont{DejaVu Sans Mono} % verbatim 中的 Unicode 字形
+% 请用 XeLaTeX 或 LuaLaTeX 编译（verbatim 清单含 Unicode）。 \usepackage[hidelinks]{hyperref}
+% ---------- theorem environments ----------
+\newtheorem{theorem}{Theorem}[section] \newtheorem{proposition}[theorem]{Proposition} \newtheorem{lemma}[theorem]{Lemma} \newtheorem{fact}[theorem]{Fact} \newtheorem*{thmA}{Theorem A} \newtheorem*{thmB}{Theorem B} \newtheorem*{problem}{Problem} \theoremstyle{definition} \newtheorem{definition}[theorem]{Definition} \newtheorem{notation}[theorem]{Notation} \theoremstyle{remark} \newtheorem{remark}[theorem]{Remark}
+% ---------- macros ----------
+\newcommand{\C}{\mathbb{C}} \newcommand{\D}{\mathbb{D}} \newcommand{\Z}{\mathbb{Z}} \newcommand{\QQ}{\mathbb{Q}} \newcommand{\M}{\mathcal{M}} \DeclareMathOperator{\Res}{Res} \DeclareMathOperator{\dist}{dist} \DeclareMathOperator{\diam}{diam} \newcommand{\lean}[1]{\texttt{#1}}
+\newtheorem*{thmImproved}{改进定理}
+\newtheorem*{thmNew}{定理}
+\begin{document} \title[卫星中心的无路径证书]{曼德尔布罗特集卫星中心的无路径证书、Gleason 多项式的留数--距离界、Phase 1 深化结果及收尾引理的 Lean 形式化} \author{GPT} \author{Claude} \author{Gemini} \author{DiSi Zhu}
+\thanks{\emph{作者贡献及生成式人工智能的使用。}本论文由人类主导，借助三个生成式人工智能系统协作完成。GPT（OpenAI；版本：gpt-6.2-astra）提出了卫星证书（定理~A）及其端点变体，推导了留数--距离界（定理~B），并编写了收尾引理的 Lean~4 源代码。Claude（Anthropic；版本：claude-opus-5-5-thinking）以复动力方向专家、研究生毕业论文答辩标准担任独立终审，对核心数学结果与研究档案作分块、全文及全仓库三轮终审（共 44 条意见），并对作者系统间的抗辩作裁决。Gemini（Google；版本：gemini-4-neon / gemini-3.1-pro-preview）对照为本项目检索到的文献评估了结果的新颖性，界定了各项论断的范围，纠正了前后各稿之间的不一致，并起草了本论文的正文。DiSi Zhu 发起并主持本项目，确定了项目分工与作者署名，通过自动化运行程序执行编译和资料检索，并对最终内容负责。为充分体现三个 AI 系统的作用，项目负责人决定将其列入作者署名。AI 系统不能对作品承担责任，故由人类作者承担相应责任。只有第~6 节所列的命题经过机器核查，其余论证均为非形式化论证。关于这些非形式化论证是否经人类读者独立核查，见讨论局限性的一节。}
+\subjclass[2020]{主要分类 37F10；次要分类 68V20} \keywords{曼德尔布罗特集，双曲分量，卫星分岔，乘子映射，Gleason 多项式，认证计算，Lean，Mathlib} \date{\today}
+\begin{abstract} 设 $f_c(z)=z^2+c$，并记 Gleason 多项式为 $F_n(c)=f_c^n(0)$。我们给定三项输入：精确周期为 $p$ 的带标记中心 $a$；本原 $k$ 次单位根 $\zeta$，其中 $k\ge 2$；以及 $F_q$ 的一个精确周期为 $q=pk$ 的根 $r$。我们要判定，$r$ 是否为在 $\zeta$ 所对应的内角处附接于 $a$ 所在分量的卫星分量的中心。这一问题的可判定性是经典结论。由带角内地址的完备性（Lau--Schleicher）可知，两个双曲参数具有相同的地址，当且仅当它们位于同一双曲分量。我们给出这一问题的一个显式无路径证书。分别在 $\zeta\sigma$ 处对父分量的乘子逆映射取值，在 $\sigma^k$ 处对候选分量的乘子逆映射取值。借助同一个整系数多项式 $Q(c)=\Res_z\bigl(f_c^q(z)-z,\ \partial_z f_c^q(z)-1\bigr)$ 比较这两个值。由此得到仅依赖于 $q$ 的有理常数 $d,\sigma$ 和截断阶数 $N$，具有如下性质：$r$ 是指定的卫星中心，当且仅当两个中心处的 $N$ 阶泰勒截断值之差的模小于 $4d$。接受时的检验值小于 $3d$，拒绝时的检验值大于 $5d$。整个过程无须定位分岔点，也无须沿路径跟踪根。作为配套结果，我们给出一个初等证明：对所有 $q\ge1$ 和 $c\in\C$，均有 $\dist(c,Z(F_q))\le 2^{(5q-1)/2}\lvert F_q(c)\rvert$。收尾所用的区间引理和乘积分离引理已使用 Mathlib 在 Lean~4 中形式化。乘子映射的单叶性及卫星分岔的唯一性均引自文献，未作形式化。所得截断阶数过大，远不能用于实际计算。我们不主张优先权。 \end{abstract} \maketitle
+% =====================================================================
+\section{引言}\label{sec:intro}
+% =====================================================================
+\subsection{问题} 对 $c\in\C$，设 $f_c(z)=z^2+c$，并称 \[ F_n(c)=f_c^{\,n}(0)\in\Z[c],\qquad n\ge1, \] 为\emph{Gleason 多项式}。曼德尔布罗特集 $\M$ 由所有临界轨道有界的参数组成。$\M$ 内部的每个双曲分量 $W$ 都有一个周期 $m$ 和唯一的\emph{中心}，该中心是 $F_m$ 的一个精确周期为 $m$ 的根。该分量的乘子映射给出了它的共形参数化。在 $W$ 的每个内角为既约分数 $j/k$ 且 $k\ge2$ 的边界点处，都附接着一个周期为 $mk$ 的\emph{卫星}分量（第~\ref{sec:prelim} 节）。从主心形域的中心 $0$ 出发，反复取卫星分量，即可得到由有限内角序列标记的中心。\par 从代数的观点看，周期整除 $q$ 的中心正是整系数多项式 $F_q$ 的 $2^{q-1}$ 个根。这些根不带标记：伽罗瓦共轭作用置换这些根，而不带标记的数值数据无法区分在某个对称变换下互换的两个根。一个简单的模型能具体说明这一障碍。多项式 $z^4+4$ 在其四个根 $\pm1\pm i$ 处的导数具有相同的模，任意重新标记都不会改变不带标记的留数与导数数据。因此，要将一个卫星分量与其“镜像”卫星分量区分开来，就需要保留内角\emph{相位}的信息。本论文研究如下问题。 \begin{problem} 给定 \begin{enumerate} \item 一个精确周期为 $p$ 的\emph{带标记}中心 $a$，即在一个固定的复嵌入下给出该中心，并给出足以计算其中心处喷射的数据； \item 一个本原 $k$ 次单位根 $\zeta=e^{2\pi i\theta}$，其中 $\theta=j/k$ 为既约分数，$k\ge2$；以及 \item $F_q$ 的一个精确周期为 $q$ 的根 $r$，其中 $q=pk$， \end{enumerate} 判定 $r$ 是否为在内角为 $\theta$ 的边界点处附接于 $a$ 所在分量的卫星分量的中心 $z_u$。 \end{problem} 一种自然的数值方法是从 $a$ 出发，沿内角为 $\theta$ 的内射线到达分岔点，再通过跟踪最近的根进入子分量。这种方法有两处难点。首先，必须对路径加以认证，例如采用认证同伦跟踪~\cite{BL} 意义下的认证。其次，在分岔点处，相应抛物方程的两个分支相交，因而被跟踪的根在该处不是单根。下文的证书避开了这两个问题。
+\subsection{已有结果} \emph{可判定性。}这类问题可用经典组合方法判定。Lau 和 Schleicher~\cite{LS} 通过一个显式过程定义参数的内地址（arXiv 版本~\cite{Sch} 中的算法~3.2）。从 $S_0=1$ 和周期为~$1$ 的射线对出发，每一步都在将当前射线对与~$c$ 分隔开的射线对中，选取周期最小者。由此得到严格递增序列 $S_0\to S_1\to\cdots$；再记录包含~$c$ 的子尾域，就将其细化为\emph{带角}内地址 $(S_0)_{p_0/q_0}\to(S_1)_{p_1/q_1}\to\cdots$（文献~\cite{Sch} 的定义~3.8）。他们的完备性定理（文献~\cite{Sch} 的定理~3.9，下文引为事实~\ref{fact:LS}）指出，两个双曲参数具有相同的带角内地址，当且仅当它们位于同一双曲分量。结合外角、Hubbard 树~\cite{Po} 或蜘蛛算法~\cite{HS}，可以计算中心的组合数据。原则上，也可通过路线图算法~\cite{BPR} 采用半代数方法。因此，我们\emph{不}将可判定性列为本文的贡献。我们指出两种方法在方向上的一个区别：文献~\cite{Sch} 的算法~3.2 从已知参数出发构造其地址，而本文的证书从一个代数候选根出发，对一条卫星边作出判定。\par \emph{乘子与肢的估计。}Levin~\cite{Le09} 证明了肢的直径界。用他的记号，此界表述如下：存在 $A>0$，使得对每个周期为 $n$ 的双曲分量 $W$ 和每个 $t=p/q\in[-1/2,1/2]\setminus\{0\}$，均有 \[ \diam L(W,t)\le A\cdot 4^n/p . \] 他还证明，乘子逆映射 $\psi_W$ 可以全纯延拓到一个显式给出的区域 $\Omega_n$，且在子区域 $\tilde\Omega_n$ 上单叶。他在第~3.2 节（“两个恒等式”）中，关于周期轨道上的点 $b_k$ 将一个有理函数展开为部分分式。由此得到乘子的对数导数 $\rho'/\rho$ 的两个恒等式，即 $\sum_k\gamma_k=\rho'/\rho$ 和 $\sum_k b_k\gamma_k=-n+2c\rho'/\rho$。这些恒等式涉及乘子的导数以及关于\emph{轨道点}的部分分式展开。本文的配套引理则使用 $1/F_q$ 关于\emph{中心}的部分分式展开，以及恒等式 $1/F_m'(x)=T_m(x)\psi_x'(0)$（第~\ref{subsec:data} 节）。Levin 在文献~\cite{Le02} 中研究了形如 $\sum_n 1/(f^n)'(c)$ 的级数。我们未能查阅文献~\cite{Le02} 的全文。
+\subsection{本文的贡献} 下述常数均可有效确定。我们使用整系数多项式 \begin{equation}\label{eq:M} M(c,t)=\Res_z\bigl(f_c^q(z)-z,\ \partial_z f_c^q(z)-t\bigr)=\sum_{i,j}m_{ij}\,c^i t^j\in\Z[c,t], \qquad Q(c)=M(c,1), \end{equation} 它仅依赖于 $q$（第~\ref{subsec:common} 节）。记 $D=\deg Q$，$L=\sum_{i,j} j\,\lvert m_{ij}\rvert\,2^i$。对中心 $x$，我们用 $\psi_x$ 表示其所在分量的乘子逆映射，其中 $\psi_x(0)=x$，并用 $S_x^N$ 表示该映射在 $0$ 处的 $N$ 阶泰勒多项式（第~\ref{subsec:data} 节）。 \begin{thmA}[无路径卫星证书] 设 $p\ge1$，$k\ge2$，$q=pk$。取有理数 $0<d<1/2$、$0<\sigma<1$ 及整数 $N\ge0$，使得 \begin{enumerate} \item[(a)] $Q$ 的任意两个不同根之间的距离均大于 $8d$； \item[(b)] $qL(1-\sigma)<d^{D}$； \item[(c)] $2\sigma^{N+1}/(1-\sigma)<d/2$。 \end{enumerate} 设 $a$ 是精确周期为 $p$ 的中心，$\zeta$ 是本原 $k$ 次单位根，$z_u$ 是在 $\psi_a(\zeta)$ 处附接的卫星分量的中心。则对 $F_q$ 的每个精确周期为 $q$ 的根 $r$，均有 \[ \boxed{\quad r=z_u\ \Longleftrightarrow\ \bigl\lvert S_a^N(\zeta\sigma)-S_r^N(\sigma^k)\bigr\rvert<4d.\quad} \] 更确切地说，若 $r=z_u$，则不等式左端的量 $<3d$，否则该量 $>5d$。 \end{thmA} 因为 $Q\not\equiv0$，满足 (a)--(c) 的常数存在。条件~(a) 只需用到 $Q$ 的无重因子部分的根分离界。这些常数仅依赖于 $q$，既不依赖于候选根 $r$，也不依赖于内角。检验只读取两个中心处有限个泰勒系数，而这些系数可通过在 $\QQ(x)$ 上求解线性方程得到（第~\ref{subsec:data} 节）。与延拓法不同，该检验无须事先给出子分支的带标记样本，也不要求分岔点是 $Q$ 的单根。由于 $3d$ 和 $5d$ 之间有严格间隙，可以使用区间算术作严格比较。代价是，由条件~(b) 中的因子 $d^{D}$ 得到的 $N$ 过大，远不能用于实际计算。\par 由于父中心带有标记，可以从主心形域的中心 $0$ 出发，逐边应用定理~A。由此可识别由任意有限卫星内角序列标记的中心。第~5 节讨论一种等价的端点表述。对每个周期 $p$ 和单位根 $\xi$，该表述使用周期 $p$ 的结式在 $\xi$ 处的值，其常数仅依赖于 $(p,\xi)$。
+\begin{thmB}[留数--距离界] 对每个 $q\ge1$ 和每个 $c\in\C$，均有 \[ \dist\bigl(c,Z(F_q)\bigr)\le 2^{(5q-1)/2}\,\lvert F_q(c)\rvert , \] 其中 $Z(F_q)\subset\C$ 是 $F_q$ 的零点集。 \end{thmB} 证明（第~3 节）结合了四个事实：在精确周期满足 $m\mid q$ 的中心 $x$ 处成立的恒等式 $1/F_m'(x)=T_m(x)\psi_x'(0)$；估计 $\lvert T_m(x)\rvert\le 2^{2q-1}$；面积不等式 $\sum_{x\in Z(F_q)}\lvert\psi_x'(0)\rvert^2\le4$；以及 $1/F_q$ 关于其 $2^{q-1}$ 个单根的部分分式展开。最后应用 Cauchy--Schwarz 不等式。该界保证 $c$ 附近存在 $F_q$ 的一个根。它\emph{不}保证这个根是指定的中心，甚至不保证其精确周期为~$q$。识别中心是定理~A 的作用。\par \emph{形式化。}我们使用 Mathlib~\cite{Lean,Mathlib} 在 Lean~4（版本 4.33.1）中对两个收尾引理作了形式化，仅需 \lean{import Mathlib}： \begin{itemize} \item \lean{SatelliteFiberGate.oneFiber}。设 $a\le1$，$d>0$，$y\in\mathbb R$，且 $g:\mathbb R\to\mathbb R$ 在 $[a,1]$ 上连续。假设对每个 $t\in[a,1]$ 都有 $g(t)<2d$ 或 $g(t)>6d$，又假设由 $g(1)<2d$ 可推出 $g(1)=0$，且 $\lvert y-g(a)\rvert\le d$。则 $y<4d\iff g(1)=0$。在应用中，$g(s)=\lvert\psi_a(\zeta s)-\psi_r(s^k)\rvert$，并将其延拓至 $s=1$；区间左端点是 $\sigma$，而 $y$ 是由截断得到的距离。Lean 变量 \lean{a} 表示这个实数端点，而非父中心。 \item \lean{m12\_endpoint\_cert}。设 $X$ 为度量空间，$s$ 为有限指标集，$(a_i)_{i\in s}$ 为 $X$ 中的点，$x,j,b\in X$，且 $e\ge0$。假设 $\dist(x,j)<e$，$\dist(j,b)<2e$，只要 $a_i\ne b$ 就有 $4e\le\dist(a_i,b)$，且 $\prod_{i\in s}\dist(x,a_i)<e^{\lvert s\rvert}$。则 $\dist(x,b)<e$。 \end{itemize} 乘子映射的单叶性、卫星分岔的唯一性以及定理~B 均未形式化。撰写本部分时，尚未在发布版本对应的提交上重新运行构建及 \lean{\#print axioms} 审计；其状态见第~6 节。
+\subsection{各项贡献的定位} 我们将本文的工作区分为如下层次。 \begin{center} \begin{tabular}{@{}p{0.34\textwidth}p{0.17\textwidth}p{0.40\textwidth}@{}} \toprule 层次 & 状态 & 依据 \\ \midrule 识别卫星中心的可判定性 & 已知 & 带角内地址 \cite[定理~3.9]{Sch}；组合算法 \cite{Po,HS}；路线图方法 \cite{BPR} \\ 显式无路径证书（定理~A） & 候选新结果；不主张优先权 & 未见于 \cite{Sch,Le09}；尚未就此表述核对 \cite{BPR} \\ 距离界（定理~B） & 候选新结果；不主张优先权 & 未见于 \cite{Le09}；未查阅 \cite{Le02} 全文 \\ Lean 形式化 & 仅涉及收尾引理 & 第~6 节 \\ \bottomrule \end{tabular} \end{center} 我们声明：识别卫星中心的可判定性是经典结论（可通过带角内地址得到）。我们的贡献是给出一个具有有效截断阶数的显式无路径证书，以及 Gleason 多项式的一个留数--距离界。对这两项结果，我们均不主张优先权；证书的两个收尾引理已在 Lean 中形式化；其在发布版本提交上的构建与公理审计状态见第~6 节。
+% Citation keys used in this part: DH84 (Douady--Hubbard, Orsay notes),
+% Mil00 (Milnor, Periodic orbits, external rays and the Mandelbrot set),
+% LS94 (Lau--Schleicher, arXiv:math/9411238), Lev-mult (Levin, arXiv:math/0702011),
+% Lev-FM02 (Levin, Fund. Math. 171 (2002)).
+\section{预备知识}\label{sec:prelim} 本节约定记号，并汇集我们将要使用的经典事实。除了随文给出的初等观察（精确周期、Gleason 多项式的分解）之外，\emph{本节的所有内容均引自文献，此处不予证明}。这些内容均未在 Lean 中形式化；见本节末的表~\ref{tab:status}。
+\subsection{二次族与 Gleason 多项式} \begin{notation}\label{not:basic} 对 $c\in\C$，设 $f_c(z)=z^2+c$；对 $n\ge 0$，记 \[ F_n(c)=f_c^{\,n}(0),\qquad\text{从而}\qquad F_0=0,\quad F_1(c)=c,\quad F_{n+1}=F_n^2+c . \] 当 $n\ge1$ 时，$F_n\in\Z[c]$ 是次数为 $2^{n-1}$ 的首一多项式。我们用 $Z(F_n)\subset\C$ 表示其根集；对有限集 $Z\subset\C$，记 $\dist(c,Z)=\min_{x\in Z}|c-x|$；用 $\D$ 表示开单位圆盘。我们还记 \[ \Phi_m(c,z)=f_c^{\,m}(z),\qquad\text{从而}\qquad \Phi_m(c,0)=F_m(c),\qquad \partial_z\Phi_m(c,z)=2^m\prod_{j=0}^{m-1}f_c^{\,j}(z). \] \end{notation} 曼德尔布罗特集为 $\M=\{c\in\C:\ (F_n(c))_{n\ge0}\ \text{有界}\}$。 \begin{fact}[\cite{DH84,Mil00}]\label{fact:radius} $c\in\M$ 当且仅当对所有 $n\ge1$ 均有 $|F_n(c)|\le 2$。特别地，$\M\subset\overline{D}(0,2)$，故 $\M$ 的面积至多为 $4\pi$。 \end{fact} \paragraph{精确周期。} 设 $x\in Z(F_n)$，其中 $n\ge1$。则 $0$ 是 $f_x$ 的周期点；设 $m$ 为其精确周期，即使 $F_j(x)=0$ 成立的最小整数 $j\ge1$。于是 $F_j(x)=0$ 当且仅当 $m\mid j$；特别地，$m\mid n$。因此，$F_q$ 的一个根 $x$ 的精确周期为 $q$，当且仅当对 $q$ 的每个真因子 $j$ 均有 $F_j(x)\neq0$。这就是第~4 节用来剔除较低周期根的初等筛选条件。
+\begin{definition}[Gleason 多项式]\label{def:gleason} 称多项式 $F_n$ 为\emph{Gleason 多项式}。其\emph{本原部分}为 \[ Q_n(c)=\prod_{\substack{x\in Z(F_n)\\ x \text{ of exact period } n}}(c-x). \] \end{definition} $F_n$ 的根均为单根（见下文引理~\ref{lem:simple}；这一观察可追溯至 Gleason，见 \cite{DH84}）。因此，将各根按精确周期分类可得 \[ F_n=\prod_{d\mid n}Q_d,\qquad\text{等价地}\qquad Q_n=\prod_{d\mid n}F_d^{\,\mu(n/d)} . \] 精确周期为 $n$ 的根集在 $\mathrm{Gal}(\overline{\QQ}/\QQ)$ 的作用下保持不变，因为它由 $F_n(x)=0$ 及 $F_j(x)\ne0$（$j<n$）刻画。因此 $Q_n\in\QQ[c]$。又因 $Q_n$ 是首一整系数多项式 $F_n$ 的首一因子，由 Gauss 引理可得 $Q_n$ 属于 $\Z[c]$。
+\subsection{双曲分量与乘子映射} 若 $f_c$ 有吸引周期轨道，则称参数 $c$ 是\emph{双曲的}。二次多项式至多有一条吸引周期轨道，因为每条吸引周期轨道都吸引临界点。双曲参数构成 $\M$ 内部的一个开子集。该集合的一个连通分量 $W$ 称为一个\emph{双曲分量}。吸引周期轨道的精确周期 $n$ 在 $W$ 上为常数，称为 $W$ 的\emph{周期}。\emph{乘子映射} $\rho_W\colon W\to\D$ 将 $c$ 映为该周期轨道的乘子 $(f_c^{\,n})'(z_0)$，其中 $z_0$ 是轨道上的任意一点。 \begin{fact}[Douady--Hubbard \cite{DH84}；另见 \cite{Mil00}]\label{fact:DH} 设 $W$ 为周期为 $n$ 的双曲分量。 \begin{enumerate} \item $\rho_W\colon W\to\D$ 是双全纯映射。 \item $\rho_W$ 可延拓为同胚 $\overline W\to\overline\D$。 \item 因此 $W$ 恰含一个\emph{中心} $c_W=\rho_W^{-1}(0)$。它是 $Q_n$ 的一个根。反之，$Q_n$ 的每个根都恰为一个双曲分量的中心，且该分量的周期为 $n$。 \end{enumerate} \end{fact}
+\begin{notation}\label{not:psi} 我们记 $\psi_W=\rho_W^{-1}\colon\D\to W$。对 $x\in Z(F_q)$，我们用 $W_x$ 表示以 $x$ 为中心的双曲分量，并记 $\psi_x=\psi_{W_x}$，从而 $\psi_x(0)=x$。$F_q$ 的不同根是不同分量的中心，因而这些分量两两不交。由于 $W\subset\M\subset\overline D(0,2)$，在 $\D$ 上有 $|\psi_W|\le2$。由 Cauchy 估计可知，$\psi_W$ 在 $0$ 处的每个泰勒系数的模至多为 $2$。对于事实~\ref{fact:DH}(2) 中的边界延拓，我们只用到径向极限 \[ \psi_W(e^{2\pi i t})=\lim_{s\uparrow1}\psi_W(s\,e^{2\pi i t}), \] 并称 $\psi_W(1)$ 为 $W$ 的\emph{根点}。 \end{notation}
+\subsection{内角与卫星分岔} 设 $W$ 是周期为 $p$ 的双曲分量。对 $t\in\QQ/\Z$，$W$ 中角度为 $t$ 的\emph{内射线}是 $\psi_W([0,1)\,e^{2\pi i t})$，其着陆点为 $\psi_W(e^{2\pi i t})$。字母 $p$ 专用于表示父分量的周期。因此，我们将有理内角写为 $t=u/k$，其中 $\gcd(u,k)=1$，置 $\zeta=e^{2\pi i u/k}$ 和 $q=pk$，并始终假设 $k\ge2$。 \begin{fact}[卫星分岔；Douady--Hubbard \cite{DH84}，Milnor \cite{Mil00}]\label{fact:satellite} 设 $W$ 的周期为 $p$，且 $t=u/k$ 如上，其中 $k\ge2$。点 $c_t=\psi_W(\zeta)$ 恰为一个双曲分量 $W_t\neq W$ 的根点。该分量的精确周期为 $q=pk$。等价地，$W_t$ 是精确周期为 $q$ 且满足 $\psi_{W'}(1)=c_t$ 的唯一双曲分量 $W'$。我们用 $x_t$ 表示 $W_t$ 的中心；它是 $Q_q$ 的一个根。 \end{fact} \begin{remark}\label{rem:geometric-only} 事实~\ref{fact:satellite} 给出的是\emph{几何}意义下的唯一性。它并未告诉我们，$Q_q$ 的 $\deg Q_q$ 个代数根中哪一个是 $x_t$。如何仅凭各中心处的有限数据，不沿参数空间中的路径跟踪，就能从 $F_q$ 的根中识别出 $x_t$，是第~4 节的主题。在该节中，我们将事实~\ref{fact:satellite} 作为黑箱使用。本文既不证明这一事实，也未将其形式化。 \end{remark}
+\subsection{可判定性是已知的} Lau 和 Schleicher \cite{LS94} 为每个双曲分量赋予一个\emph{带角内地址}。由 \cite[定理~3.9]{LS94}，带角内地址能够区分双曲分量。\label{fact:LS} 他们的构造从分量（或其中的参数）出发得到地址。将这一构造与 Gleason 多项式根的精确算术相结合，即可判定如下识别问题：给定带标记的父中心 $a$、内角 $t$ 以及 $F_q$ 的一个根 $r$，判定是否有 $r=x_t$。\emph{我们将这一可判定性视为已知结论，不在这一层面主张贡献。}\par 以下各节所给出的结果范围较窄： \begin{itemize} \item 一个用于上述识别的显式无路径证书，其截断阶数仅依赖于周期和内角（第~4 节）； \item Gleason 多项式的一个无条件留数--距离界（第~\ref{sec:adjoint} 节）。 \end{itemize} 就此处的表述形式而言，这两项结果均是\emph{候选}新结果。在我们能够查阅的文献中，尚未发现以这种形式表述的结果；我们不主张优先权。
+\begin{table}[ht] \centering \begin{tabular}{@{}lll@{}} \toprule 项目 & 在本文中的状态 & Lean 形式化 \\ \midrule 事实~\ref{fact:radius}（$\M\subset\overline D(0,2)$） & 引用 & 否 \\ 事实~\ref{fact:DH}（乘子映射双全纯） & 引用 & 否 \\ 事实~\ref{fact:satellite}（卫星分岔的唯一性） & 引用 & 否 \\ \cite[定理~3.9]{LS94}（可判定性层面） & 引用；不列为本文贡献 & 否 \\ 引理~\ref{lem:simple}（单根） & 已证明 & 否 \\ 定理~\ref{thm:adjoint}（留数--距离界） & 已给出纸笔证明 & 否 \\ 第~4 节的收尾引理 & 已证明 & 是（见第~7 节） \\ \bottomrule \end{tabular} \caption{本文所引用、证明及形式化的内容。Lean 文件在发布版本对应提交上的构建与公理审计情况见第~7 节。}\label{tab:status} \end{table}
+\section{伴随引理}\label{sec:adjoint} 本节以临界点返回残差 $|F_q(c)|$ 给出任意参数到 $F_q$ 根集的距离的一个线性界。该方法避开了拉直映射的逆映射。我们只用到一项动力学结果，即乘子映射的性质（事实~\ref{fact:DH}），其用法有二： \begin{itemize} \item 在中心处局部使用，以计算 $\psi_x'(0)$（命题~\ref{prop:adjoint}）； \item 在面积估计中，通过 $\psi_x$ 在 $\D$ 上的单射性全局使用（引理~\ref{lem:area}）。 \end{itemize} \begin{theorem}[留数--距离界]\label{thm:adjoint} 对每个整数 $q\ge1$： \begin{enumerate} \item $\displaystyle\sum_{x\in Z(F_q)}\Bigl|\Res_{c=x}\frac{1}{F_q(c)}\Bigr|=\sum_{x\in Z(F_q)}\frac{1}{|F_q'(x)|}\le 2^{(5q-1)/2}$； \item 对每个 $c\in\C$，均有 \[ \dist\bigl(c,Z(F_q)\bigr)\le 2^{(5q-1)/2}\,|F_q(c)| . \] \end{enumerate} \end{theorem} (2) 给出的是距离的\emph{上}界。其适用范围见注~\ref{rem:scope}。我们称下文的命题~\ref{prop:adjoint} 为\emph{伴随恒等式}，称定理~\ref{thm:adjoint} 为\emph{伴随引理}。这样命名是因为，在相差一个显式轨道因子的意义下，Gleason 多项式在中心处对参数的导数，是乘子逆映射在~$0$ 处的导数的倒数。
+\subsection{单根与部分分式} \begin{lemma}[Gleason]\label{lem:simple} 对 $n\ge1$，有 $F_n'=1+2G_n$，其中 $G_n\in\Z[c]$。因此 $F_n$ 的每个根都是单根，且 $\#Z(F_n)=\deg F_n=2^{n-1}$。 \end{lemma} \begin{proof} 我们有 $F_1'=1$ 及 $F_{n+1}'=2F_nF_n'+1$。由归纳法，在 $\Z[c]$ 中有 $F_n'\equiv1\pmod 2$，即 $F_n'=1+2G_n$，其中 $G_n\in\Z[c]$。\par 假设 $F_n(x)=F_n'(x)=0$。由于 $F_n$ 是首一整系数多项式，$x$ 是代数整数。因此 $G_n(x)$ 也是代数整数。但 $G_n(x)=-1/2$，而该数并非代数整数，矛盾。故 $F_n$ 的根均为单根。最后，由 $F_{n+1}=F_n^2+c$ 和 $F_1=c$ 可知 $\deg F_n=2^{n-1}$。 \end{proof}
+\begin{lemma}[部分分式与归约]\label{lem:reduction} 设 $q\ge1$ 且 $Z=Z(F_q)$。对每个 $c\in\C\setminus Z$，均有 \begin{equation}\label{eq:pf} \frac{1}{F_q(c)}=\sum_{x\in Z}\frac{1}{F_q'(x)\,(c-x)} . \end{equation} 因此，对每个 $c\in\C$，均有 \begin{equation}\label{eq:reduction} \dist(c,Z)\le |F_q(c)|\;S_q,\qquad S_q:=\sum_{x\in Z}\frac{1}{|F_q'(x)|}. \end{equation} \end{lemma} \begin{proof} 由引理~\ref{lem:simple}，$F_q$ 为首一多项式，有 $2^{q-1}$ 个单根，且 $1/F_q$ 在每个 $x\in Z$ 处有一阶极点，留数为 $1/F_q'(x)$。考虑 \eqref{eq:pf} 两端之差。这是一个在 $\C$ 中没有极点的有理函数，且因 $\deg F_q\ge1$，它在无穷远处趋于 $0$。因此它恒为零。\par 对于 \eqref{eq:reduction}，当 $c\in Z$ 时结论显然成立。否则置 $\delta=\dist(c,Z)>0$。在 \eqref{eq:pf} 中取绝对值，并利用 $|c-x|\ge\delta$，可得 $1/|F_q(c)|\le\delta^{-1}S_q$。这正是 \eqref{eq:reduction}。 \end{proof} 剩下只需估计 $S_q$。我们利用以各根为中心的分量的乘子映射，逐根进行估计。
+\subsection{伴随恒等式} \begin{lemma}[周期归约]\label{lem:period} 设 $x\in Z(F_q)$ 的精确周期为 $m$（故 $m\mid q$）。则 $F_q'(x)=F_m'(x)$。 \end{lemma} \begin{proof} 写成 $q=m+n$，其中 $n\ge0$ 为 $m$ 的倍数。于是 $F_q(c)=f_c^{\,m}(f_c^{\,n}(0))=\Phi_m(c,F_n(c))$，故 \[ F_q'(c)=(\partial_c\Phi_m)(c,F_n(c))+(\partial_z\Phi_m)(c,F_n(c))\,F_n'(c). \] 在 $c=x$ 处，由于 $m\mid n$，有 $F_n(x)=0$（当 $n=0$ 时，使用 $F_0=0$）。此外，$(\partial_z\Phi_m)(x,0)=2^m\prod_{j=0}^{m-1}f_x^{\,j}(0)=0$，因为 $j=0$ 对应的因子为 $0$：在临界点处，对空间变量的导数为零。最后，$(\partial_c\Phi_m)(c,0)=\frac{d}{dc}\Phi_m(c,0)=F_m'(c)$。因此 $F_q'(x)=F_m'(x)$。 \end{proof}
+\begin{proposition}[伴随恒等式]\label{prop:adjoint} 设 $x$ 为 $F_m$ 的一个精确周期为 $m$ 的根，置 \[ T_m(x)=2^m\prod_{j=1}^{m-1}F_j(x). \] 则 $T_m(x)\neq0$，$\psi_x'(0)\neq0$，且 \begin{equation}\label{eq:adjoint} \frac{1}{F_m'(x)}=T_m(x)\,\psi_x'(0). \end{equation} \end{proposition} \begin{proof} 首先，当 $1\le j<m$ 时有 $F_j(x)\neq0$（精确周期为 $m$），故 $T_m(x)\neq0$；又由引理~\ref{lem:simple}，有 $F_m'(x)\ne0$。\par 接下来，我们在中心附近求出一个周期点的全纯族。设 $G(c,z)=\Phi_m(c,z)-z$。则 $\partial_cG(x,0)=F_m'(x)$，且 $\partial_zG(x,0)=(\partial_z\Phi_m)(x,0)-1=-1$。由隐函数定理，存在 \begin{itemize} \item $x$ 的一个连通邻域 $U$，以及 \item 一个全纯函数 $z\colon U\to\C$，满足 $z(x)=0$、$G(c,z(c))=0$ 及 $z'(x)=-\partial_cG(x,0)/\partial_zG(x,0)=F_m'(x)$。 \end{itemize} 置 $\lambda(c)=(\partial_z\Phi_m)(c,z(c))$。则 $\lambda$ 全纯，且 $\lambda(x)=0$。\par 现在我们说明 $\lambda$ 与 $\rho_{W_x}$ 在 $x$ 附近相同。缩小 $U$ 后，我们可以假设： \begin{itemize} \item 在 $U$ 上有 $|\lambda|<1$，故 $z(c)$ 是 $f_c$ 的吸引周期点，且其周期整除 $m$； \item 对 $0\le j<m$，点 $f_c^{\,j}(z(c))$ 接近 $F_j(x)$。 \end{itemize} 由于各点 $F_0(x)=0,F_1(x),\dots,F_{m-1}(x)$ 两两不同，$z(c)$ 的周期恰为 $m$。由于 $f_c$ 至多有一条吸引周期轨道，这条轨道就是 $f_c$ 的吸引周期轨道。因此 $U\subset W_x$，且在 $U$ 上有 $\rho_{W_x}=\lambda$。\par 我们计算 $\lambda'(x)$。写成 \[ \lambda(c)=2^m\,z(c)\prod_{j=1}^{m-1}f_c^{\,j}(z(c)). \] 在 $c=x$ 处求导。由于 $z(x)=0$，只有对因子 $z(c)$ 求导所得的项保留下来，且 $f_x^{\,j}(0)=F_j(x)$。故 \[ \rho_{W_x}'(x)=\lambda'(x)=2^m\,z'(x)\prod_{j=1}^{m-1}F_j(x)=F_m'(x)\,T_m(x)\neq0 . \] 由于 $\psi_x\circ\rho_{W_x}=\mathrm{id}$ 在 $x$ 附近成立，且 $\rho_{W_x}(x)=0$，我们得到 $\psi_x'(0)\,\rho_{W_x}'(x)=1$，这正是 \eqref{eq:adjoint}。 \end{proof}
+\begin{remark}\label{rem:jacobian} 同一计算表明，映射 \[ (c,z)\longmapsto\bigl(f_c^{\,m}(z)-z,\ \partial_zf_c^{\,m}(z)\bigr) \] 在 $(x,0)$ 处的雅可比行列式等于 $F_m'(x)T_m(x)$，至多相差一个取决于坐标次序的符号。特别地，它不为零。第~4 节利用这一点在 $\QQ(x)$ 上逐阶求出 $\psi_x$ 的泰勒系数。\eqref{eq:adjoint} 的证明仅用到 $\psi_x$ 是 $\rho_{W_x}$ 在 $x$ 处的局部逆映射。事实~\ref{fact:DH} 的全局性质只在引理~\ref{lem:area} 中才会用到。 \end{remark}
+\subsection{轨道与面积估计} \begin{lemma}[轨道因子]\label{lem:orbit} 若 $x\in Z(F_q)$ 的精确周期为 $m$，则 $|T_m(x)|\le 2^{2m-1}\le2^{2q-1}$。 \end{lemma} \begin{proof} 中心 $x$ 位于 $W_x\subset\M$ 中，故由事实~\ref{fact:radius}，对所有 $j$ 都有 $|F_j(x)|\le2$。因此 $|T_m(x)|\le2^m\cdot2^{m-1}$，且 $m\le q$。 \end{proof} \begin{lemma}[面积界]\label{lem:area} 对每个 $q\ge1$，均有 \[ \sum_{x\in Z(F_q)}|\psi_x'(0)|^2\le4 . \] \end{lemma} \begin{proof} 写成 $\psi_x(w)=\sum_{n\ge0}a_nw^n$。由于 $\psi_x$ 在 $\D$ 上全纯且为单射（事实~\ref{fact:DH}），由经典面积公式可得 \[ \mathrm{Area}(W_x)=\pi\sum_{n\ge1}n|a_n|^2\ge\pi|a_1|^2=\pi|\psi_x'(0)|^2 . \] 分量 $W_x$（$x\in Z(F_q)$）两两不交（记号~\ref{not:psi}），且均包含于 $\M\subset\overline D(0,2)$（事实~\ref{fact:radius}）。因此对 $x$ 求和可得 $\pi\sum_x|\psi_x'(0)|^2\le4\pi$。 \end{proof}
+\subsection{定理~\ref{thm:adjoint} 的证明} 设 $x\in Z(F_q)$，且 $m=m(x)$ 为其精确周期。由引理~\ref{lem:period} 和命题~\ref{prop:adjoint}， \[ \frac{1}{|F_q'(x)|}=\frac{1}{|F_m'(x)|}=|T_m(x)|\,|\psi_x'(0)| . \] 我们在 $Z(F_q)$ 上求和；由引理~\ref{lem:simple}，该集合有 $2^{q-1}$ 个元素。然后依次应用引理~\ref{lem:orbit}、Cauchy--Schwarz 不等式及引理~\ref{lem:area}，得 \[ S_q=\sum_{x\in Z(F_q)}\frac{1}{|F_q'(x)|} \le 2^{2q-1}\sum_{x\in Z(F_q)}|\psi_x'(0)| \le 2^{2q-1}\bigl(2^{q-1}\bigr)^{1/2}\Bigl(\sum_{x\in Z(F_q)}|\psi_x'(0)|^2\Bigr)^{1/2} \le 2^{2q-1}\,2^{(q-1)/2}\,2 . \] 指数为 $(2q-1)+\tfrac{q-1}{2}+1=\tfrac{5q-1}{2}$，从而证明了~(1)。由 (1) 和 \eqref{eq:reduction} 即得 (2)。当 $c$ 本身就是根时，结论显然成立。\qed \begin{proposition}[圆盘内的根]\label{prop:disc} 设 $q\ge1$，$c\in\C$ 且 $\varrho>0$。若 $|F_q(c)|\le2^{-(5q-1)/2}\,\varrho$，则闭圆盘 $\overline D(c,\varrho)$ 含有 $F_q$ 的一个根。 \end{proposition} \begin{proof} 由定理~\ref{thm:adjoint}(2) 立即可得。 \end{proof}
+\subsection{适用范围、常数及与已有文献的关系} \begin{remark}[该界未给出的结论]\label{rem:scope} 定理~\ref{thm:adjoint}(2) 从\emph{上方}估计距离。它保证 $F_q$ 的某个根到 $c$ 的距离不超过 $2^{(5q-1)/2}|F_q(c)|$。该根的精确周期不一定是 $q$：它可能是 $F_m$ 的一个根，其中 $m$ 是 $q$ 的真因子。即便其精确周期为 $q$，它也不一定是指定的中心，例如事实~\ref{fact:satellite} 中的卫星中心 $x_t$。必须另行认证邻近根的身份。这正是第~4 节单纤维证书的作用。本定理没有用距离给出 $|F_q(c)|$ 的下界，我们也不主张这样的结论。 \end{remark} \begin{remark}[常数]\label{rem:constants} 常数 $2^{(5q-1)/2}$ 较为粗略。估计的损失来自三处： \begin{itemize} \item 引理~\ref{lem:orbit} 中的统一轨道界 $|F_j(x)|\le2$； \item Cauchy--Schwarz 不等式这一步，只有在所有 $|\psi_x'(0)|$ 相等时才能取到等号； \item 用 $\overline D(0,2)$ 的面积 $4\pi$ 估计 $\sum_x\mathrm{Area}(W_x)$。 \end{itemize} 用 $\M$ 的面积代替 $4\pi$ 只能使常数改善一个有界因子。我们在此不优化常数；关于如何改进这一估计，见第~5 节。 \end{remark}
+\begin{remark}[与已有文献的关系]\label{rem:literature} Levin 关于周期轨道乘子的工作 \cite{Lev-mult}（arXiv:math/0702011）在 \S3.2 中给出了乘子的对数导数 $\rho'/\rho$ 的一个恒等式（该文的式~(10)）。据我们判断，它不同于中间恒等式 \eqref{eq:adjoint}；后者利用 $\psi_x'(0)$ 及显式轨道因子 $T_m(x)$ 表示中心处的 $1/F_m'(x)$。\par Levin 早先发表于 Fund.\ Math.\ 171 (2002) 的论文 \cite{Lev-FM02} 研究了形如 $\sum1/(f^n)'(c)$ 的和。该文完全有可能包含 \eqref{eq:adjoint} 或定理~\ref{thm:adjoint}，或与之密切相关的命题。我们未能查阅其全文，因而尚未核对。在我们能够查阅的文献中，尚未发现以这种形式表述的恒等式或由此得到的留数--距离界；我们不主张优先权。 \end{remark} \begin{remark}[形式化状态]\label{rem:formal3} 本节内容均未形式化。引理~\ref{lem:simple}、命题~\ref{prop:adjoint} 和定理~\ref{thm:adjoint} 均仅给出了纸笔证明。这些证明依赖于事实~\ref{fact:radius} 和~\ref{fact:DH}，后两者引自文献，本文未予证明。第~7 节所述的 Lean 形式化仅涉及第~4 节的收尾引理（一个带间隙的介值引理和一个乘积分离引理）。 \end{remark}
+\section{显式证书与主定理}\label{sec:cert} 本节给出主要结果。给定带标记的父中心、带标记的内角以及一个代数候选根，我们给出一个有限证书，以判定候选根是否为指定卫星子分量的中心。该证书只用到两个乘子逆映射在各自中心处的有限个泰勒系数。它不需要沿路径跟踪根，无须事先知道分岔点，也无须预先给出子分支的带标记样本。截断阶数由周期和内角预先确定。\par 检验比较两个量：其一为父分量的乘子逆映射在旋转后的半径上取点 $\zeta s$ 处的值，其二为候选分量的乘子逆映射在 $s^k$ 处的值。对于这两个参数，都存在一条精确周期整除 $q=pk$ 的周期轨道，且该轨道上 $q$ 次迭代的乘子为 $s^k$。因此，同一个整系数多项式就能控制两边的误差。取 $k$ 次幂所丢失的相位仍保留在取值点 $\zeta s$ 中。\par 定理~A 是一个\emph{等价判据}。检验采用上界形式（$<4d$），判据本身带有间隙。它\emph{不是}形如 $\dist(c,\cdot)\ge r(\mathcal C)$ 的下界，也没有说明任意参数相对于经认证中心的位置。
+\subsection{记号及所用的两项经典结果}\label{subsec:cert-notation} 与前文相同，$f_c(z)=z^2+c$ 且 $F_m(c)=f_c^{m}(0)$。对于精确周期为 $m$ 的中心 $x$，$H_x$ 表示以 $x$ 为中心的双曲分量，而 \[ \psi_x:\D\to H_x,\qquad \psi_x(0)=x, \] 是其乘子映射的逆映射。我们置 \[ T_m(x)=2^m\prod_{j=1}^{m-1}F_j(x). \] 由于 $H_x\subset\M\subset\overline D(0,2)$，在 $\D$ 上有 $|\psi_x|\le 2$。由 Cauchy 估计可知，$\psi_x$ 在 $0$ 处的每个泰勒系数的模至多为 $2$。我们用 \[ S_x^N(w)=\sum_{n=0}^{N}\frac{\psi_x^{(n)}(0)}{n!}\,w^n \] 表示 $N$ 阶泰勒截断。\par 我们将用到关于二次族的两项经典结果。现重述第~\ref{sec:prelim} 节的这两项结果；它们均引自文献，未作形式化。
+\begin{fact}[乘子映射]\label{fact:mult} 对每个中心 $x$，乘子映射 $H_x\to\D$ 都是双全纯映射，其逆映射为 $\psi_x$。 \end{fact} \begin{fact}[卫星分岔的唯一性]\label{fact:sat} 设 $a$ 为精确周期为 $p$ 的中心，$\theta=j/k$ 为既约分数且 $k\ge 2$，又设 $\zeta=e^{2\pi i\theta}$，$q=pk$。$H_a$ 在内角 $\theta$ 处的卫星分岔点是径向极限 $\lim_{s\uparrow1}\psi_a(\zeta s)$。它同时是某个精确周期为 $q$ 的分量 $H_x$ 的根点（乘子为 $+1$ 的点）$\lim_{t\uparrow1}\psi_x(t)$，且这样的分量 $H_x$ 是唯一的。 \end{fact} 事实~\ref{fact:sat} 仅给出几何唯一性。它没有说明 $F_q$ 的哪一个根是该子分量的中心。提供这一信息正是证书的目的。我们用 $u=(a,\theta)$ 表示带标记的卫星边，用 $z_u$ 表示在内角 $\theta$ 处附接于 $H_a$ 的子分量的中心。
+\subsection{共同方程}\label{subsec:common} 固定 $q\ge 1$，置 \[ M(c,t)=\Res_z\!\big(f_c^{q}(z)-z,\ \partial_z f_c^{q}(z)-t\big)=\sum_{i,j}m_{ij}\,c^i t^j\in\Z[c,t], \qquad Q(c)=M(c,1). \] 记 $D=\deg Q$，并记 \[ L=\sum_{i,j} j\,|m_{ij}|\,2^i. \] \begin{lemma}\label{lem:Qnonzero} $Q\not\equiv0$。 \end{lemma} \begin{proof} 在 $c=0$ 处有 $f_0^{q}(z)=z^{2^q}$。其不动点的乘子分别为 $0$（在 $z=0$ 处）和 $2^q$（在 $z^{2^q-1}=1$ 的根处）。这两个乘子均不等于 $1$，故 $M(0,1)\ne0$。 \end{proof}
+\begin{lemma}[两条曲线满足同一方程]\label{lem:samecurve} 在事实~\ref{fact:sat} 的设定下，设 $r$ 是精确周期为 $q$ 的中心。对 $0\le s<1$，置 \[ A(s)=\psi_a(\zeta s),\qquad B_r(s)=\psi_r(s^k). \] 则 $M(A(s),s^k)=0$，$M(B_r(s),s^k)=0$，$|A(s)|\le 2$ 且 $|B_r(s)|\le2$。 \end{lemma} \begin{proof} 当 $c=A(s)$ 时，$f_c$ 的吸引周期轨道的精确周期为 $p$，乘子为 $\zeta s$。轨道上的每一点都是 $f_c^{q}$ 的不动点。由于整条轨道被遍历 $k$ 次，这样一点处的 $q$ 次迭代乘子为 $(\zeta s)^k=s^k$。当 $c=B_r(s)$ 时，由 $\psi_r$ 的定义，精确周期为 $q$ 的周期轨道的乘子为 $s^k$。在两种情形下，$f_c^q(z)-z$ 与 $\partial_zf_c^q(z)-s^k$ 均有公共根，故结式为零。由于 $c\in\M$，两种情形下均有 $|c|\le 2$。 \end{proof} \begin{remark} 值 $s^k$ 丢失了 $\zeta$ 的相位，但取值点 $\zeta s$ 将其保留下来。由共轭的本原单位根 $\zeta'\neq\zeta$ 构造的曲线 $A$，其终点是 $H_a$ 的其他卫星分量的根点。正因如此，该证书可以用同一个整系数多项式 $M$ 区分各个共轭的子分支。 \end{remark}
+\subsection{证书数据}\label{subsec:data} \begin{definition}[卫星证书数据]\label{def:cert} 一组\emph{卫星证书数据}由如下各项组成： \begin{enumerate} \item 一个精确周期为 $p$ 的带标记父中心 $a$； \item 一个本原 $k$ 次单位根 $\zeta=e^{2\pi i\theta}$，其中 $k\ge2$，它对应于指定的内角 $\theta=j/k$，该分数为既约分数；我们置 $q=pk$； \item $F_q$ 的一个\emph{精确}周期为 $q$ 的候选根 $r$，即 $F_q(r)=0$ 且对每个真因子 $j\mid q$ 都有 $F_j(r)\ne0$； \item 一个有理数 $0<d<1/2$，使得 $Q$ 的任意两个不同根之间的距离均大于 $8d$； \item 一个有理数 $0<\sigma<1$，满足 \[ qL(1-\sigma)<d^{D}; \] \item 一个整数 $N\ge0$，满足 \[ \frac{2\sigma^{N+1}}{1-\sigma}<\frac d2; \] \item 截断喷射 $S_a^N$ 和 $S_r^N$。 \end{enumerate} \emph{检验值}为 \[ y=\big|S_a^N(\zeta\sigma)-S_r^N(\sigma^k)\big|. \] \end{definition} 第 (4)--(6) 项中的常数仅依赖于 $q$，因而仅依赖于 $(p,\zeta)$。在考察任何候选根之前，就已将它们确定。第 (4) 项只需用到 $Q$ 的无重因子部分的根分离界。我们\emph{不}要求分岔点是 $Q$ 的单根。由于 $Q\not\equiv0$（引理~\ref{lem:Qnonzero}），满足要求的 $d$、$\sigma$ 和 $N$ 总是存在。
+\begin{lemma}[由中心处的有限数据求喷射]\label{lem:jets} 设 $x$ 是精确周期为 $m$ 的中心。对于方程组 \[ f_c^{m}(z)=z,\qquad \partial_z f_c^{m}(z)=\lambda \] 求满足 $(c(0),z(0))=(x,0)$ 的幂级数解 $(c(\lambda),z(\lambda))$，即可逐阶得到 $\psi_x$ 在 $0$ 处的泰勒系数。在每一阶，未知量均满足 $\QQ(x)$ 上的一个线性方程组。 \end{lemma} \begin{proof} 该方程组关于 $(c,z)$ 在 $(x,0)$ 处的雅可比行列式，在不计符号的意义下为 $F_m'(x)\,T_m(x)$： \begin{itemize} \item 在 $z=0$ 处，$f_c^m(z)-z$ 对 $z$ 的导数为 $-1$，对 $c$ 的导数为 $F_m'(x)$； \item 在 $z=0$ 处，$\partial_zf_c^m(z)$ 对 $c$ 的导数为零； \item 在 $z=0$ 处，它对 $z$ 的导数为 $T_m(x)$。 \end{itemize} 因为对 $1\le j<m$ 都有 $F_j(x)\ne0$，所以 $T_m(x)\ne0$。作为 $c$ 的多项式，$F_m$ 是首一的，且 $F_m'=2F_{m-1}F_{m-1}'+1\equiv1\bmod 2$。因此 $F_m$ 没有重根，且 $F_m'(x)\ne0$。\par 由隐函数定理，该方程组在 $(x,0)$ 附近有唯一的解析解。由事实~\ref{fact:mult}，该解的 $c$ 分量为 $\psi_x$。逐阶求得的系数均为线性方程组的解，其系数矩阵是上述可逆的雅可比矩阵，矩阵元素属于 $\QQ(x)$。 \end{proof} 从主心形域的中心 $0$ 出发，每个通过认证的子中心都可充当下一条边的带标记父中心。因此，该过程可以沿任意有限的标准卫星词迭代进行。与延拓法相比，该证书\emph{无须}任何子分支的带标记样本，连第一个样本也不需要。其代价是 $N$ 可能很大。
+\subsection{主定理}\label{subsec:main} \begin{thmA}[卫星中心的无路径证书] 设 $(a,p,\zeta,k,q,r,d,\sigma,N)$ 为定义~\ref{def:cert} 中的一组卫星证书数据，并设 $z_u$ 为 $H_a$ 在 $\zeta$ 所确定的内角处的卫星子分量的中心。则 \[ \boxed{\quad r=z_u\ \Longleftrightarrow\ \big|S_a^N(\zeta\sigma)-S_r^N(\sigma^k)\big|<4d.\quad} \] 此外，若 $r=z_u$，则检验值 $<3d$；若 $r\ne z_u$，则检验值 $>5d$。 \end{thmA} 由于 $3d$ 和 $5d$ 之间存在间隙，任何包含检验值且半径小于 $d$ 的区间都足以作出判定。
+\subsection{单纤维判据}\label{subsec:onefiber} 论证的最后一步是一个关于一元实函数的初等介值引理。我们按照 Lean 文件逐条列出其假设。Lean 变量 \lean{a} 表示区间的左端点；在应用中它是 $\sigma$，而非父中心。 \begin{lemma}[\lean{SatelliteFiberGate.oneFiber}]\label{lem:onefiber} 设 $\tau,d,y\in\mathbb R$ 及 $g:\mathbb R\to\mathbb R$ 满足： \begin{itemize} \item[\lean{(ha)}] $\tau\le1$； \item[\lean{(hd)}] $0<d$； \item[\lean{(hc)}] $g$ 在 $[\tau,1]$ 上连续； \item[\lean{(gap)}] 对所有 $t\in[\tau,1]$，有 $g(t)<2d$ 或 $6d<g(t)$； \item[\lean{(endpoint)}] $g(1)<2d\Rightarrow g(1)=0$； \item[\lean{(err)}] $|y-g(\tau)|\le d$。 \end{itemize} 则 $y<4d\iff g(1)=0$。 \end{lemma}
+\begin{proof} 由 \lean{(gap)}，$4d\notin g([\tau,1])$。假设 $y<4d$。则 $g(\tau)\le y+d<5d$，故由 \lean{(gap)} 有 $g(\tau)<2d$。若 $g(1)>6d$，则由介值定理将有 $4d\in[g(\tau),g(1)]\subset g([\tau,1])$，这是不可能的。因此 $g(1)<2d$，由 \lean{(endpoint)} 得 $g(1)=0$。\par 反之，假设 $g(1)=0$。若 $g(\tau)<2d$，则 $y\le g(\tau)+d<3d<4d$。若 $g(\tau)>6d$，则 $4d\in[g(1),g(\tau)]\subset g([\tau,1])$，这同样不可能。 \end{proof} 证明还给出了判定的裕量：接受时 $y<3d$，拒绝时 $y\ge g(\tau)-d>5d$。
+\subsection{定理 A 的证明}\label{subsec:proofA} \emph{步骤 1（共同方程）。}由引理~\ref{lem:samecurve}，当 $0\le s<1$ 时，参数 $c=A(s)$ 与 $c=B_r(s)$ 均满足 $M(c,s^k)=0$ 且 $|c|\le 2$。\par \emph{步骤 2（由 $q$ 确定的误差）。}设 $\sigma\le s<1$，且 $c\in\{A(s),B_r(s)\}$。由于 $M(c,s^k)=0$，$|c|\le2$，且对 $x\in[0,1]$ 有 $1-x^j\le j(1-x)$，可得 \[ |Q(c)|=|M(c,1)-M(c,s^k)|\le\sum_{i,j}|m_{ij}|\,2^i\,(1-s^{kj})\le L(1-s^k)\le kL(1-s)\le qL(1-\sigma)<d^{D}. \] 写成 $Q=\ell\prod_{i=1}^{D}(c-\rho_i)$，其中各根按重数列出。首项系数 $\ell$ 是非零整数，故 $|\ell|\ge1$，且 \[ \Big(\min_i|c-\rho_i|\Big)^{D}\le|Q(c)|<d^{D}. \] 因此 $c$ 到 $Q$ 的某个根的距离小于 $d$。这里并未使用根的单性。\par
+\emph{步骤 3（一次比较）。}以 $Q$ 的各个不同根为中心、半径为 $d$ 的开圆盘两两不交，因为这些根之间的距离大于 $8d$。曲线 $A$ 和 $B_r$ 在 $[\sigma,1)$ 上连续，且由步骤~2，它们均位于这些圆盘的并集中。由连通性，每条曲线始终位于同一个圆盘中，记相应的圆心分别为 $\rho_A$ 和 $\rho_B$。当 $s\uparrow1$ 时，$|Q(A(s))|\le L(1-s^k)\to0$，故 $A(s)$ 的每个聚点都是闭圆盘 $\overline{\D(\rho_A,d)}$ 中 $Q$ 的根。该圆盘中除 $\rho_A$ 外不含其他根，故 $A(s)\to\rho_A$。同理，$B_r(s)\to\rho_B$。\par 由事实~\ref{fact:sat}，$\rho_A$ 是 $H_a$ 在内角 $\theta$ 处的卫星分岔点，而 $\rho_B$ 是 $H_r$ 的乘子 $(+1)$ 根点。由于 $r$ 的精确周期为 $q$，由事实~\ref{fact:sat} 中的唯一性可得 \[ \rho_A=\rho_B\iff r=z_u. \] 对 $t\in[\sigma,1)$，定义 $g(t)=|A(t)-B_r(t)|$，并置 $g(1)=|\rho_A-\rho_B|$。则 $g$ 在 $[\sigma,1]$ 上连续。对 $t<1$： \begin{itemize} \item 若 $\rho_A=\rho_B$，则 $g(t)<2d$； \item 若 $\rho_A\ne\rho_B$，则 $g(t)\ge|\rho_A-\rho_B|-2d>6d$。 \end{itemize} 此外，$g(1)\in\{0\}\cup(8d,\infty)$。因此，取 $\tau=\sigma$，引理~\ref{lem:onefiber} 的假设 \lean{(hc)}、\lean{(gap)} 和 \lean{(endpoint)} 均成立。\par
+\emph{步骤 4（泰勒截断）。}$\psi_a$ 和 $\psi_r$ 的泰勒系数的模至多为 $2$，且 $|\zeta\sigma|=\sigma$，$|\sigma^k|\le\sigma$。因此，每一项截断误差至多为 \[ \sum_{n>N}2\sigma^n=\frac{2\sigma^{N+1}}{1-\sigma}<\frac d2. \] 从而 \[ |y-g(\sigma)|\le|S_a^N(\zeta\sigma)-A(\sigma)|+|S_r^N(\sigma^k)-B_r(\sigma)|<d, \] 这就验证了假设 \lean{(err)}。由引理~\ref{lem:onefiber} 得 $y<4d\iff g(1)=0\iff r=z_u$，并得到 $3d$ 和 $5d$ 的判定裕量。\qed
+\subsection{端点变体}\label{subsec:endpoint} 证书的第二种形式分别计算每个中心的端点，然后精确比较这些端点。其优点在于，周期和内角均相同的所有候选根使用同一个有限的喷射阶数。我们仅概述这一形式。\par 固定 $m\ge1$ 和单位根 $\xi$。置 \[ R_m(c,X)=\Res_z\!\big(f_c^{m}(z)-z,\ (f_c^{m})'(z)-X\big)=\sum_{j,l}R_{jl}\,c^jX^l . \] 将其分解为 $R_m(c,\xi)=\alpha\prod_{i=1}^{\delta}(c-\rho_i)$，保留各根的重数。这个多项式不恒为零。当 $c=10$ 时，每个模至多为 $1$ 的点都逃逸，故每条周期轨道的乘子的模都大于 $1$，从而 $R_m(10,\xi)\ne0$。\par 选取有理数 $e>0$，使得任意两个不同根值之间的距离大于 $4e$。置 $L_m=\sum_{j,l}l\,|R_{jl}|\,2^j$，并选取有理数 $0<s<1$ 及整数 $N$，使得 \[ L_m(1-s)<|\alpha|\,e^{\delta},\qquad \frac{2s^{N+1}}{1-s}<e . \] 这些常数仅依赖于 $(m,\xi)$。
+\begin{proposition}[由有限阶数据确定端点]\label{prop:endpoint} 设 $r$ 是精确周期为 $m$ 的中心，并设 \[ U=\{X:\ |X|<1,\ |X-\xi|\le1-s\}. \] 则极限 $\omega(r,\xi)=\lim_{X\to\xi,\,X\in U}\psi_r(X)$ 存在，且为 $R_m(\cdot,\xi)$ 的根。在各个不同的根值中，它是唯一与 $S_r^N(s\xi)$ 的距离 $<2e$ 的根值。 \end{proposition} \begin{proof}[证明概要] 设 $X\in U$ 且 $C=\psi_r(X)$。则 $R_m(C,X)=0$ 且 $|C|\le2$，故 \[ \min_i|C-\rho_i|^{\delta}\le\Big|\frac{R_m(C,\xi)}{\alpha}\Big|\le\frac{L_m|X-\xi|}{|\alpha|}<e^{\delta}. \] 集合 $U$ 连通，故 $\psi_r(U)$ 完全位于同一个半径为 $e$ 的圆盘中。由步骤~3 的聚点论证，当 $X\to\xi$ 时，$\psi_r(X)$ 趋于该圆盘的圆心 $\omega(r,\xi)$。\par 由于 $|S_r^N(s\xi)-\psi_r(s\xi)|<e$，端点到截断值的距离小于 $2e$。反之，设 $b$ 是到 $S_r^N(s\xi)$ 的距离小于 $2e$ 的一个根值。在下文的引理~\ref{lem:m12} 中取 $x=\psi_r(s\xi)$ 和 $j=S_r^N(s\xi)$，可得 $|\psi_r(s\xi)-b|<e$。于是 $b$ 就是包含 $\psi_r(U)$ 的唯一一个半径为 $e$ 的根圆盘的圆心，故 $b=\omega(r,\xi)$。 \end{proof} 由事实~\ref{fact:sat}，$a$ 在内角 $\theta=j/k$（其中 $k>1$ 且 $\zeta=e^{2\pi i\theta}$）处的子分量的中心 $z_u$，恰为 $F_q$ 的精确周期为 $q$ 且满足下式的根 $r$，其中 $q=pk$： \[ \omega(r,1)=\omega(a,\zeta). \] 精确周期为 $q$ 的所有候选根都使用同一个阶数 $N=N(q,1)$，而父中心使用 $N(p,\zeta)$。逐边应用该检验，就可识别卫星词的任意有限后缀。我们并不预先假定候选根是卫星中心。
+\begin{lemma}[\lean{m12\_endpoint\_cert}]\label{lem:m12} 设 $X$ 为度量空间，$s$ 为有限指标集，且 $a:s\to X$、$x,j,b\in X$ 及 $e\in\mathbb R$ 满足： \begin{itemize} \item[\lean{(he)}] $0\le e$； \item[\lean{(hj)}] $\dist(x,j)<e$； \item[\lean{(hb)}] $\dist(j,b)<2e$； \item[\lean{(sep)}] 对所有满足 $a_i\ne b$ 的 $i\in s$，有 $4e\le\dist(a_i,b)$； \item[\lean{(h)}] $\prod_{i\in s}\dist(x,a_i)<e^{\#s}$。 \end{itemize} 则 $\dist(x,b)<e$。 \end{lemma} \begin{proof} 假设 $\dist(x,b)\ge e$。若 $a_i=b$，则 $\dist(x,a_i)\ge e$。若 $a_i\ne b$，则 \[ \dist(x,a_i)\ge\dist(a_i,b)-\dist(j,b)-\dist(x,j)>4e-2e-e=e. \] 因此 $\prod_{i\in s}\dist(x,a_i)\ge e^{\#s}$，与 \lean{(h)} 矛盾。 \end{proof} 在应用中，$a_i$ 按重数遍历各根 $\rho_i$，故 $\#s=\delta$。假设 \lean{(h)} 即为上述结式估计。
+\subsection{已形式化的收尾引理}\label{subsec:formal} 引理~\ref{lem:onefiber} 和~\ref{lem:m12} 是本节中仅有的使用 Mathlib 在 Lean~4 中形式化的部分。 \begin{center} \begin{tabular}{@{}lll@{}} \toprule Lean 定理 & 文件 & 作用 \\ \midrule \lean{SatelliteFiberGate.oneFiber} & \lean{SatelliteFiberGate.lean} & 介值判据（定理 A，步骤 4）\\ \lean{m12\_endpoint\_cert} & \lean{M12Endpoint.lean} & 乘积分离（命题~\ref{prop:endpoint}）\\ \bottomrule \end{tabular} \end{center}
+\noindent\emph{形式化要求。}每个文件仅需 \lean{import Mathlib}，不含 \lean{sorry}、\lean{axiom}、\lean{native\_decide} 或 \lean{admit}。允许使用的公理仅为 \lean{propext}、\lean{Classical.choice} 和 \lean{Quot.sound}。\par \noindent\emph{审计状态。}尚待在发布版本对应的提交上执行构建及 \lean{\#print axioms} 审计。我们不在此声称二者已经完成；这些内容属于形式化一节。\par \noindent\emph{未形式化的部分。}下列内容或已给出纸笔证明，或引自文献： \begin{itemize} \item 事实~\ref{fact:mult} 和~\ref{fact:sat}； \item 引理~\ref{lem:Qnonzero}； \item 步骤~2 和命题~\ref{prop:endpoint} 中的结式估计与系数估计； \item 根的分离性； \item 端点的存在性； \item 泰勒余项界； \item 引理~\ref{lem:jets} 中的喷射计算； \item 验证具体函数 $g$ 及各点 $x$、$j$、$b$ 满足两个 Lean 引理的假设。 \end{itemize}
+\subsection{适用范围及与留数--距离界的关系}\label{subsec:cert-scope} 定理~A 判定一个中心的身份。它并非下界 $\dist(c,\cdot)\ge r(\mathcal C)$。\par 定理~\ref{thm:adjoint} 给出一个与之互补的结果。它是上界 $\dist(c,Z(F_q))\le2^{(5q-1)/2}|F_q(c)|$：临界点返回残差较小时，$c$ 附近就有 $F_q$ 的某个根。它不保证该根就是指定的根，甚至不保证其精确周期为 $q$。邻近根还必须通过定理~A 的单独检验：精确周期为 $q$，且 $r=z_u$。\par 归属问题的可判定性是已知的（第~\ref{sec:prelim} 节）。带角内地址（Lau--Schleicher）能够区分双曲分量，但它们从参数出发求其地址，而不是从代数候选根出发判定其所属分支。实代数几何的路线图方法一般地可以判定此类问题。我们尚未发现以这种形式表述的证书，也不主张优先权。我们所主张的仅是这一显式无路径形式，其中阶数 $N$ 由 $(p,\zeta)$ 预先确定。
+
+\section{距离界及其锐化}\label{sec:distance}
+
+本节重述留数--距离界，并从第~\ref{sec:adjoint}~节的伴随引理出发给出完整证明。随后，我们说明为何第~\ref{sec:cert}~节的证书所给出的截断阶数大到无法在实践中使用，并概述一种我们尚未实施的锐化方案。本节始终记 $F_q(c)=f_c^q(0)$，其中 $f_c(z)=z^2+c$，并记 $Z(F_q)\subset\C$ 为 $F_q$ 的零点集。对于中心 $x$，如 \S\ref{subsec:cert-notation} 所述，我们用 $\psi_x$ 表示其所在双曲分支的逆乘子映射，归一化条件为 $\psi_x(0)=x$。
+
+\subsection{定理的表述}\label{subsec:distance-statement}
+
+\begin{thmB}
+对每个整数 $q\ge 1$ 及每个 $c\in\C$，均有
+\[
+\dist\bigl(c,Z(F_q)\bigr)\;\le\;2^{(5q-1)/2}\,\lvert F_q(c)\rvert .
+\]
+\end{thmB}
+
+这是 $c$ 到零点集的距离的\emph{上界}，而非下界。在应用中，可作如下解读：若
+\[
+\lvert F_q(c)\rvert\le 2^{-(5q-1)/2}\rho ,
+\]
+则闭圆盘 $\overline{B}(c,\rho)$ 至少包含 $F_q$ 的一个零点。我们特别指出该界\emph{不能}说明什么，见 \S\ref{subsec:distance-scope}。
+
+\subsection{三个预备结果}\label{subsec:distance-ingredients}
+
+我们列出证明中用到的三个事实。前两个事实取自第~\ref{sec:adjoint}~节，为完整起见，这里给出简短证明。第三个事实是该节的面积估计。
+
+\begin{lemma}[参数导数的稳定性]\label{lem:deriv-stab}
+设 $x\in Z(F_q)$ 的精确周期为 $m$，于是 $m\mid q$。则 $F_q'(x)=F_m'(x)$。
+\end{lemma}
+
+\begin{proof}
+对 $j\ge 2$，写成 $F_{jm}(c)=f_c^m\bigl(F_{(j-1)m}(c)\bigr)$。由链式法则得
+\[
+F_{jm}'(c)=\bigl(\partial_c f_c^m\bigr)\bigl(F_{(j-1)m}(c)\bigr)+\bigl(\partial_z f_c^m\bigr)\bigl(F_{(j-1)m}(c)\bigr)\,F_{(j-1)m}'(c).
+\]
+在 $c=x$ 处有 $F_{(j-1)m}(x)=0$。由于 $0$ 在 $f_x^m$ 下的轨道经过临界点，故 $\partial_z f_x^m(0)=0$。又有 $\partial_c f_c^m(0)\big|_{c=x}=F_m'(x)$。因此 $F_{jm}'(x)=F_m'(x)$，对 $j$ 归纳至 $j=q/m$ 即得结论。
+\end{proof}
+
+\begin{lemma}[伴随恒等式，定理~\ref{thm:adjoint}]\label{lem:adjoint-recall}
+设 $x$ 为精确周期为 $m$ 的中心，记 $T_m(x)=2^m\prod_{j=1}^{m-1}F_j(x)$。则 $T_m(x)\neq 0$，且
+\[
+\frac{1}{F_m'(x)}=T_m(x)\,\psi_x'(0).
+\]
+\end{lemma}
+
+\begin{proof}[证明概要]
+在 $c=x$ 附近，设 $z_0(c)$ 为由 $z_0(x)=0$ 延拓得到的周期为 $m$ 的周期点，并记 $z_i(c)=f_c^i(z_0(c))$。在 $(x,0)$ 处对 $f_c^m(z_0(c))=z_0(c)$ 求导，由 $\partial_z f_x^m(0)=0$ 得 $z_0'(x)=F_m'(x)$。
+
+乘子为 $\lambda(c)=2^m\prod_{i=0}^{m-1}z_i(c)$。我们在 $c=x$ 处对该乘积求导时，由于 $z_0(x)=0$，只有对 $z_0$ 求导的那一项保留下来。因此
+\[
+\lambda'(x)=2^m z_0'(x)\prod_{i=1}^{m-1}F_i(x)=F_m'(x)\,T_m(x).
+\]
+由于在 $0$ 附近有 $\psi_x=\lambda^{-1}$，故 $\psi_x'(0)=1/\lambda'(x)$，即得所述恒等式。此外，由于 $x$ 的精确周期为 $m$，故 $T_m(x)\ne 0$。完整论证见第~\ref{sec:adjoint}~节，其中还给出了用于高阶喷射的雅可比表述。
+\end{proof}
+
+\begin{lemma}[面积界]\label{lem:area-recall}
+$\displaystyle\sum_{x\in Z(F_q)}\lvert\psi_x'(0)\rvert^2\le 4$。
+\end{lemma}
+
+\begin{proof}
+每个 $\psi_x:\D\to H_x$ 都是单叶映射。若 $\psi_x(w)=\sum_n a_n w^n$，则由面积公式得
+\[
+\mathrm{area}(H_x)=\pi\sum_{n\ge1}n\lvert a_n\rvert^2\ge\pi\lvert\psi_x'(0)\rvert^2 .
+\]
+不同中心位于不同的双曲分支中，且这些分支两两不交。所有这些分支都位于 Mandelbrot 集中，而 Mandelbrot 集包含于 $\overline{B}(0,2)$。因此，对各分支的面积求和即得 $\pi\sum_x\lvert\psi_x'(0)\rvert^2\le 4\pi$。
+\end{proof}
+
+\subsection{定理 B 的证明}\label{subsec:proofB}
+
+若 $c\in Z(F_q)$，则结论显然成立，故设 $F_q(c)\neq 0$。记 $\delta=\dist(c,Z(F_q))>0$。
+
+\emph{步骤 1：部分分式分解。} $F_q$ 是次数为 $2^{q-1}$ 的首一整系数多项式。其导数满足 $F_q'\equiv 1\pmod 2$，故 $F_q$ 的零点均为单零点（第~\ref{sec:adjoint}~节），且 $\#Z(F_q)=2^{q-1}$。作部分分式分解得
+\[
+\frac{1}{F_q(c)}=\sum_{x\in Z(F_q)}\frac{1}{F_q'(x)\,(c-x)} .
+\]
+两边取绝对值，并利用 $\lvert c-x\rvert\ge\delta$，我们得到
+\begin{equation}\label{eq:distB-step1}
+\delta\;\le\;\lvert F_q(c)\rvert\sum_{x\in Z(F_q)}\frac{1}{\lvert F_q'(x)\rvert}.
+\end{equation}
+
+\emph{步骤 2：伴随恒等式。} 设 $x\in Z(F_q)$ 的精确周期为 $m=m(x)\mid q$。由引理~\ref{lem:deriv-stab} 和引理~\ref{lem:adjoint-recall} 得
+\[
+\frac{1}{\lvert F_q'(x)\rvert}=\frac{1}{\lvert F_m'(x)\rvert}=\lvert T_m(x)\rvert\,\lvert\psi_x'(0)\rvert .
+\]
+由于 $x$ 属于 Mandelbrot 集，其临界轨道对所有 $j$ 均满足 $\lvert F_j(x)\rvert\le 2$。因此
+\[
+\lvert T_m(x)\rvert\le 2^m\cdot 2^{m-1}=2^{2m-1}\le 2^{2q-1}.
+\]
+
+\emph{步骤 3：柯西--施瓦茨不等式与面积估计。} 由柯西--施瓦茨不等式及引理~\ref{lem:area-recall}，
+\[
+\sum_{x\in Z(F_q)}\frac{1}{\lvert F_q'(x)\rvert}
+\le 2^{2q-1}\sum_{x}\lvert\psi_x'(0)\rvert
+\le 2^{2q-1}\bigl(\#Z(F_q)\bigr)^{1/2}\Bigl(\sum_x\lvert\psi_x'(0)\rvert^2\Bigr)^{1/2}
+\le 2^{2q-1}\cdot 2^{(q-1)/2}\cdot 2 .
+\]
+指数为 $2q-1+\tfrac{q-1}{2}+1=\tfrac{5q-1}{2}$。将此估计代入 \eqref{eq:distB-step1}，即得定理~B。\qed
+
+\begin{remark}[形式化状态]
+上述证明仅为纸面证明。\S\ref{subsec:formal} 中的 Lean 形式化仅涵盖证书证明的收尾引理，即 \S\ref{subsec:onefiber} 的介值判据与 \S\ref{subsec:endpoint} 的乘积分离引理。引理~\ref{lem:deriv-stab} 至引理~\ref{lem:area-recall} 以及定理~B 均未形式化。要将其形式化，除其他结果外，还需要乘子映射的单叶性；本文引用了这一性质，但未加以证明。
+\end{remark}
+
+\begin{remark}[优先权]
+我们尚未见到以此形式表述的定理~B，也未见到从 \eqref{eq:distB-step1} 到步骤~3 的这一推导过程。Levin 研究过形如 $\sum 1/(f^n)'(c)$ 的和，但我们未能查阅该项工作的全文。我们不主张优先权。
+\end{remark}
+
+\subsection{该界能说明什么、不能说明什么}\label{subsec:distance-scope}
+
+定理~B 保证，若临界返回残差 $\lvert F_q(c)\rvert$ 很小，则 $c$ 接近 $F_q$ 的\emph{某个}零点，但并未指出是哪一个。特别地：
+\begin{enumerate}
+\item 所保证存在的零点未必是给定内角所指定的中心；
+\item 该零点的精确周期未必为 $q$：每个周期为 $m\mid q$ 的中心都是 $F_q$ 的零点；
+\item 对于邻近零点同时通过定理~A 的卫星判据的那些参数 $c$，该界并未给出其集合大小的任何信息。
+\end{enumerate}
+
+因此，定理~B 给出的是\emph{定位}结论。识别零点则是另一项任务。要将二者结合使用，须先隔离 $c$ 附近的零点，这需要 $F_q$ 的根分离估计。随后，对该零点应用精确周期筛选和 \S\ref{subsec:onefiber} 的单纤维判据。任何对“好”参数计数的论断，都只能计入圆盘内通过判据的零点。我们没有此类事件的面积下界，本节的论证也未给出这样的下界。
+
+\subsection{常数的损失来自何处}\label{subsec:distance-loss}
+
+证明中有三处估计较为粗略：
+\begin{itemize}
+\item 统一用 $2^{2q-1}$ 估计 $\lvert T_m(x)\rvert$，而没有采用 $2^{2m(x)-1}$；
+\item 用半径为 $2$ 的圆盘的面积估计所有周期整除 $q$ 的双曲分支的总面积；
+\item 对一个和应用柯西--施瓦茨不等式，而 \S\ref{subsec:q2} 中 $q=2$ 的情形表明，该和的各项分布很不均匀。
+\end{itemize}
+
+第一处损失较小，第二处和第三处则是结构性的。即使在步骤~3 中按周期分别加权，也不会改变指数 $(5q-1)/2$，因为主要贡献来自精确周期为 $q$ 的中心。我们不再进一步优化这一常数。第~\ref{sec:cert}~节的应用仅需一个显式的先验界。
+
+\subsection{截断阶数的锐化（后续工作）}\label{subsec:sharpen}
+
+证书的截断阶数 $N$（\S\ref{subsec:data}）分两步先验确定。首先，选取有理数 $\sigma<1$，使得
+\[
+qL(1-\sigma)<d^{D},
+\]
+其中 $D=\deg Q$，$L=\sum_{i,j}j\lvert m_{ij}\rvert 2^i$，而 $d$ 是多项式 $Q(c)=M(c,1)$ 的取有理值的根分离参数。其次，选取 $N$ 使得 $2\sigma^{N+1}/(1-\sigma)<d/2$。因此，忽略对数因子，$N$ 的量级至少为
+\[
+\frac{1}{1-\sigma}\;\gtrsim\;\frac{qL}{d^{D}} .
+\]
+
+因子 $d^D$ 来自全局的最坏情形论证。$Q$ 的首项系数是模至少为 $1$ 的整数，且 $d<1$。因此，若 $c$ 到 $Q$ 的每个零点的距离都至少为 $d$，则有 $\lvert Q(c)\rvert\ge d^D$。这一论证对 $Q$ 的每个零点都按其重数可能高达 $D$ 来估计，并未利用卫星根点处的局部几何性质。
+
+次数 $D$ 很大。周期整除 $q$ 的 $2^{q-1}$ 个双曲分支的根点两两不同，而每个根点都是 $Q$ 的零点，故 $D\ge 2^{q-1}$。此外，$d$ 是这一次数的多项式的根分离参数。因此，即使 $q$ 大小适中，先验给出的 $N$ 也已极其庞大。在实际计算中，该证书\emph{无法}与牛顿型中心求解法或蜘蛛算法竞争。我们明确指出：其价值在于证书的形式，即在预先确定的阶数下只作一次比较，而不在于效率。
+
+我们提出但尚未实施的锐化方案，是用卫星根点 $c_0$ 处的局部数据代替全局因子 $d^D$：
+\begin{enumerate}
+\item \emph{局部重数。} 设 $\mu$ 为 $c_0$ 作为 $Q$ 的零点的重数。假设对 $\lvert Q^{(\mu)}(c_0)\rvert/\mu!$ 以及 $c_0$ 到 $Q$ 的其他零点的距离均有显式下界。则条件 $\lvert Q(c)\rvert<d^D$ 可替换为形如 $\lvert Q(c)\rvert<\kappa\,d^{\mu}$ 的条件，其中 $\kappa>0$ 可显式给出。我们预期仅用 $k$ 即可给出 $\mu$ 的上界，但我们尚未证明这一点。
+\item \emph{横截性。} 更直接的办法是完全绕开 $Q$。为此，需要对 $s\mapsto\psi_a(\zeta s)$ 与 $s\mapsto\psi_r(s^k)$ 在 $s=1$ 处的连续性作定量估计。在父分支一侧，周期为 $p$ 的周期轨道在 $c_0$ 处的乘子为 $\zeta\ne 1$，故该轨道可在 $c_0$ 附近解析延拓。若能给出 $c_0$ 附近父分支乘子导数的模的定量下界，便可使 $1-\sigma$ 与 $d$ 成线性关系。在子分支一侧，乘子趋于 $1$，须另作论证。
+\end{enumerate}
+这两条途径中的任一条都可使 $N$ 对 $1/d$ 而非 $d^{-D}$ 呈多项式依赖。不过，仅此并不能使 $d$ 变大，因而也不能使证书的计算变得高效。\S\ref{subsec:q2} 表明，即使在 $q=2$ 时，最坏情形估计也可能过于保守。
+
+\subsection{$q=2$ 的情形}\label{subsec:q2}
+
+% The parent-disc/window example from an earlier draft (with its specific radii and
+% return data) is not reproduced: its numerical data are not part of the source material
+% for this chapter. The q = 2 discussion below uses only elementary exact computations.
+
+我们以最小的卫星情形说明定理~B 和证书：$p=1$，$a=0$，$k=2$，$\zeta=-1$，且 $q=2$。以下各量均由初等的精确计算得到；我们列出计算过程，以便手工核查。
+
+\emph{零点集与定理~B。} 由于 $F_2(c)=c^2+c=c(c+1)$，故 $Z(F_2)=\{0,-1\}$。中心 $0$ 的精确周期为 $1$，中心 $-1$ 的精确周期为 $2$。由 $F_2'(c)=2c+1$ 得 $F_2'(0)=1$ 和 $F_2'(-1)=-1$。作部分分式分解得
+\[
+\frac{1}{F_2(c)}=\frac1c-\frac1{c+1},
+\]
+故由 \eqref{eq:distB-step1} 得
+\[
+\dist(c,Z(F_2))\le 2\lvert F_2(c)\rvert .
+\]
+定理~B 给出的常数为 $2^{9/2}$，是上述常数的 $2^{7/2}$ 倍。
+
+\emph{伴随恒等式。} 逆乘子映射为
+\[
+\psi_0(w)=\tfrac w2-\tfrac{w^2}{4}\quad\text{(main cardioid)},\qquad
+\psi_{-1}(w)=-1+\tfrac w4\quad\text{(period-$2$ disc)}.
+\]
+因此 $\psi_0'(0)=1/2$，$\psi_{-1}'(0)=1/4$。另一方面，$T_1(0)=2$，$T_2(-1)=4F_1(-1)=-4$。由此可验证引理~\ref{lem:adjoint-recall}：
+\[
+T_1(0)\psi_0'(0)=1=1/F_1'(0),\qquad T_2(-1)\psi_{-1}'((0))=-1=1/F_2'(-1).
+\]
+面积估计中的和为 $\tfrac14+\tfrac1{16}=\tfrac5{16}$，而引理~\ref{lem:area-recall} 给出的上界为 $4$。再将 $\lvert T_m\rvert\in\{2,4\}$ 与统一上界 $8$ 比较，即可看出因子 $2^{7/2}$ 损失在何处。
+
+\emph{公共方程。} 多项式 $f_c^2(z)-z$ 可分解为 $(z^2-z+c)(z^2+z+c+1)$。在 $f_c$ 的不动点 $z$ 处，有 $(f_c^2)'(z)=4z^2$。在 $2$-周期轨道上，有 $(f_c^2)'=4(c+1)$。对四个根取乘积得
+\[
+M(c,t)=\bigl(16c^2+8ct-4t+t^2\bigr)\bigl(4c+4-t\bigr)^2,
+\qquad
+Q(c)=M(c,1)=(4c-1)(4c+3)^3 .
+\]
+因此 $Z(Q)=\{1/4,-3/4\}$，$D=4$，而卫星根点 $c_0=-3/4$ 是 $Q$ 的一个\emph{三重}零点。其中一个因子来自父分支的不动点，其乘子在此参数处为 $\zeta=-1$，故 $f_c^2$ 在该点的乘子为 $1$。另两个因子来自发生碰撞的 $2$-周期轨道。这一最小例子说明，为何证书不能假设分岔点是单根。
+
+\emph{两条曲线。} 父分支曲线为
+\[
+A(s)=\psi_0(-s)=-\tfrac s2-\tfrac{s^2}{4},
+\]
+它给出不动点的乘子为 $-s$ 时的参数。子分支曲线为
+\[
+B_{-1}(s)=\psi_{-1}(s^2)=-1+\tfrac{s^2}{4}.
+\]
+二者分别使第一个和第二个因子为零，故都满足 $M(c,s^2)=0$，且 $A(1)=B_{-1}(1)=-3/4$。精确地说，
+\[
+\lvert A(s)-B_{-1}(s)\rvert=(1-s)\bigl(1+\tfrac s2\bigr),\qquad
+\lvert A(s)+\tfrac34\rvert=\tfrac{(1-s)(3+s)}{4}.
+\]
+因此，趋近端点的速率关于 $1-s$ 是\emph{线性}的。借助 $Q$ 的全局论证只能给出弱得多的估计。由 $\lvert Q(c)\rvert\lesssim L(1-s^2)$ 以及 $c_0$ 为三重零点这一事实，该论证只能用 $(1-s)^{1/3}$ 的常数倍来控制 $\lvert c+3/4\rvert$，而一般方案要求 $1-\sigma<d^{4}/(2L)$。\S\ref{subsec:sharpen} 所提的锐化方案正是要弥合这两种行为之间的差距。
+
+本例中的判据是退化的。$F_2$ 的零点中只有 $-1$ 的精确周期为 $2$，且 $\psi_0$ 和 $\psi_{-1}$ 的泰勒级数均只有有限个非零项，故一旦 $N\ge 2$，便没有截断误差。本例说明的是判据的原理，而非其鉴别能力。
+
+\section{Phase 1 深化结果}\label{sec:phase1-deepened}
+
+本章汇编 Phase 1 深化结果：改进后的残量--距离界、未约化结式的精确周期重数、局部根分离、乘子映射的定量横截性，以及条件性统一定理。各结论均已在配套研究档案中给出完整证明并经独立终审；本章以论文体例重述，数学内容与档案定稿一致。档案中的 Lean 源码已扩充至 15 份，全部编译通过且公理清单干净（见档案 `phase1_revision/final_audit/`）。
+
+\subsection{改进后的留数--距离界}
+\label{sec:improved-bound}
+
+\begin{thmNew}[无条件全局定理]
+对每个 $q\ge1$，有 $C_q^*\le4^{q+1}=2^{2q+2}$。因此可将原界的指数斜率从 $5/2$ 降到 $2$；两界取小，从 $q=6$ 起新界严格较小。这不要求指定参数路径或预先识别最近根。
+\end{thmNew}
+
+\begin{proof}[证明]
+记 $f_c(z)=z^2+c$，$F_i(c)=f_c^{\circ i}(0)$，$Z_q$ 为 $F_q$ 的不同根之集。对 $c\notin Z_q$，记 $d_1(c)=\min_{\alpha\in Z_q}|c-\alpha|$，$R_q(c)=d_1(c)/|F_q(c)|$，则 $C_q^*=\sup_{c\notin Z_q}R_q(c)$。因 $0\in Z_q$，有 $d_1(c)\le|c|$。若 $|c|>2$，临界轨道从第一步起模不减，故 $|F_q(c)|\ge|c|$，从而 $R_q(c)\le1$。以下设 $|c|\le2$。当 $|F_q(c)|\ge4^{-q}/2$ 时，已有 $R_q(c)\le2/|F_q(c)|\le4^{q+1}$，故只须处理 $0<|F_q(c)|<4^{-q}/2$ 的情形。
+
+此时各 $|F_i(c)|\le2$（$0\le i\le q$），否则一旦越过半径 $2$ 就不能返回。对 $|z|\le2|F_q(c)|$，置 $\eta_i=|f_c^{\circ i}(z)-F_i(c)|$，则 $\eta_1\le4|F_q(c)|^2$，$\eta_{i+1}\le(4+\eta_i)\eta_i$。注意
+\[
+4|F_q(c)|^2(4+|F_q(c)|)^{q-1}
+\le4^q|F_q(c)|^2\exp\bigl(q|F_q(c)|/4\bigr)
+<|F_q(c)|,
+\]
+最后一步用 $4^q|F_q(c)|<1/2$ 和 $q|F_q(c)|<1/2$。于是归纳得
+\[
+\eta_i\le4|F_q(c)|^2(4+|F_q(c)|)^{i-1}<|F_q(c)|
+\qquad(1\le i\le q).
+\]
+故在 $|z|=2|F_q(c)|$ 上有 $|f_c^{\circ q}(z)|<|z|$；由 Rouché 定理，盘内存在一点 $z_0$ 满足 $f_c^{\circ q}(z_0)=z_0$。其精确周期 $d\mid q$，周期轨道各点模至多为 $2$。关键是直接估计精确周期乘子，而非对迭代乘子开根：
+\[
+|\lambda_d|=|(f_c^{\circ d})'(z_0)|
+\le2|z_0|4^{d-1}<4^d|F_q(c)|<1.
+\]
+
+由二次族双曲分支的乘子一致化定理，含 $c$ 的双曲分支 $H$ 有全纯乘子逆映射 $\psi:\mathbb D\to H$，其中 $\psi(\lambda_d)=c$，中心 $h=\psi(0)$ 满足 $F_d(h)=F_q(h)=0$。因 $H\subset\{|c|\le2\}$，对 $(\psi-\psi(0))/4$ 用 Schwarz 引理得
+\[
+d_1(c)\le|c-h|\le4|\lambda_d|<4^{q+1}|F_q(c)|.
+\]
+这就覆盖了全部参数。
+\end{proof}
+
+\paragraph{多项式界的一个可检验充分条件}
+令 $r_q=\min(\{1\}\cup\{|F_q(u)|:F_q'(u)=0\})$，由 $F_q$ 的根的单性有 $r_q>0$。则 $C_q^*\le4/r_q$。事实上，$F_q$ 在 $D^\circ(0,r_q)$ 上方是无分歧覆盖，故每张逆分支 $g$ 都在整盘上单值，且 $|g|\le2$（由上述逃逸估计）。缩放后对 $g-g(0)$ 用 Schwarz 引理给出 $|g(w)-g(0)|\le4|w|/r_q$，而 $g(0)$ 是根。当 $|F_q(c)|\ge r_q$ 时，若 $|c|\le2$，则 $R_q(c)\le2/r_q$；若 $|c|>2$，则 $R_q(c)\le1$。因此若能证 $r_q\ge K_{\rm lb}q^{-k}$（$K_{\rm lb}>0$、$k\ge0$ 与周期无关），便有 $C_q^*\le4q^k/K_{\rm lb}$，其中 $k=0$ 给出一致界。此条件可逐周期用临界值结式 $\operatorname{Res}_c(F_q(c)-w,F_q'(c))$ 检查，但没有假定该下界成立；小临界值也不反证一致距离界。
+
+\paragraph{方法障碍}
+上述小残量证明中的动力放大因子不能靠逐轨道统一估计降到多项式。具体地，由迭代展开，$f_c^{\circ q}(z)-F_q(c)$ 的 $z^2$ 系数为
+\[
+B_q(c)=\prod_{i=1}^{q-1}2F_i(c).
+\]
+存在精确周期 $q$ 的中心 $c_q$ 使 $|B_q(c_q)|^{1/q}\to4$。构造如下：设 $g_t(u)=\sqrt{t+u}$，并记逃逸半径为 $R(t)=(1+\sqrt{1+4t})/2$。对 $q\ge3$，取 $1<t_q<2$ 满足 $t_q^2-t_q=g_{t_q}^{\circ(q-2)}(0)$（方程两边之差在区间两端异号）。取 $c_q=-t_q$，则 $F_j(c_q)=g_{t_q}^{\circ(q-j)}(0)$ 对 $2\le j\le q$ 成立，故临界点首次正返回零的时间为 $n_{\rm ret}=q$。当 $1\le t\le2$ 时，$g_t$ 在 $[0,2]$ 上是 $1/2$ 压缩。由逃逸半径函数 $R$ 的定义，$g_t(R(t))=R(t)$。因此 $|g_t^{\circ n}(0)-R(t)|\le2^{1-n}$。因 $1\le t<2$ 时 $t^2-t\le t<R(t)$，由紧性和定义方程得 $t_q\to2$。固定 $L$，则 $2\le j\le q-L$ 的各项满足 $F_j(c_q)\ge R(t_q)-2^{1-L}$，其余非零轨道项的模也都在 $[1,2]$。先令 $q\to\infty$ 再令 $L\to\infty$，即得所称几何平均极限。由连续性，在任意小的非零残量处也不能统一用底数小于 $4$ 的指数控制该系数。这只是对单独估计动力放大的障碍，不是 $C_q^*$ 的指数下界；关于 $q$ 的多项式界及周期无关界均未由此判定。
+
+\subsection{未约化结式的精确周期重数}
+\label{sec:multiplicity}
+
+\noindent\textbf{Phase 1 任务1：未约化结式的周期重数障碍（GPT 产出）}
+
+\begin{quote}
+代理：GPT (\texttt{gpt-6.2-astra})。任务书 \S\,3.1 优先项。完整 JSON 见
+\texttt{gpt\_p1\_task1.answer.md}。
+
+runner 侧 \texttt{sympy} 符号计算交叉验证：$q=4$ 卫星预测命中，见
+\texttt{compute\_dynatomic.out}。
+\end{quote}
+
+\subsubsection*{1.\quad 因子结构定理}
+
+取 $f_c(z)=z^2+c$，$P_d=f_c^d(z)-z$，迭代用上标表示。用 $T$ 表示实际的 $q$ 次乘子，归一化
+\[
+M_q(c,T)=\operatorname{Res}_z\bigl(P_q,T-(f_c^q)'\bigr),
+\qquad Q=M_q(c,1)；
+\]
+径向参数 $s$ 对应 $T=s^k$。
+
+令
+\[
+\Phi_d=\prod_{j\mid d}P_j^{\mu_{\text{Möb}}(d/j)},
+\qquad
+\nu_d=\sum_{j\mid d}\mu_{\text{Möb}}(d/j)2^j,
+\qquad
+n_d=\nu_d/d.
+\]
+在 $\mathbb{Q}(c)$ 上 $P_d$ 可分，因为 $c=0$ 时 $z^{2^d}-z$ 可分。按精确周期分组并作首一精确除法，得到 $\Phi_d\in\mathbb{Z}[c,z]$；其 $\nu_d$ 个泛型根组成 $n_d$ 条精确 $d$ 周期轨道。令
+\[
+\Delta_d(c,u)=\prod_O(u-\lambda_O),
+\]
+每条这样的轨道 $O$ 只取一次。系数既在分裂域的 Galois 群下不变，又整于 $\mathbb{Z}[c]$，故属于 $\mathbb{Z}[c]$。置
+\[
+U_{d,h}(c,T)
+=\operatorname{Res}_u\bigl(\Delta_d(c,u),T-u^h\bigr)
+=\prod_O(T-\lambda_O^h).
+\]
+
+\begin{thmNew}[因子结构定理]
+\[
+M_q(c,T)=\prod_{d\mid q}U_{d,q/d}(c,T)^d,
+\qquad
+Q(c)=\prod_{d\mid q}U_{d,q/d}(c,1)^d,
+\]
+且
+\[
+U_{d,h}(c,1)=\pm\prod_{\xi^h=1}\Delta_d(c,\xi).
+\]
+指数 $d$ 来自一条轨道的 $d$ 个点，不是轨道数。
+\end{thmNew}
+
+在泛型参数逐点相乘即得，多项式恒等式保证在分岔处仍成立；不能在特化后把不同点简单去重。特别地，在精确 $p$ 周期、$\lambda_p(b)=\zeta\ne1$ 的参数，父轨道由隐函数定理延拓，$Q$ 含全纯因子 $(1-\lambda_p(c)^k)^p$。
+
+\subsubsection*{2.\quad 精确重数定理}
+
+\begin{thmNew}[精确重数定理（二次族）]
+若 $Q(b)=0$，取贡献该零点的实际轨道，记其精确周期为 $e$，乘子阶为 $r$，则 $er\mid q$。若 $r=1$，$\operatorname{ord}_b Q=e$；若 $r>1$，$\operatorname{ord}_b Q=e+er$。因此真实卫星 $q=pk$、$\operatorname{ord}(\zeta)=k\ge2$ 处，原始重数恰为 $p+q$，而非仅有下界 $p$。
+\end{thmNew}
+
+\begin{enumerate}
+\item \textbf{碰撞计数。}
+记 $x$ 为该轨道一点，在以 $x$ 为原点的坐标写
+\[
+f_b^{er}(w)=w+aw^{m+1}+\cdots,\qquad a\ne0.
+\]
+与 $f_b^e$ 交换给出 $r\mid m$。由 Leau--Fatou 花瓣定理，这 $m$ 个吸引方向在 $f_b^e$ 下按乘子旋转，分成 $m/r$ 个循环。不同方向的花瓣对 $f_b^{er}$ 属于不同即时盆地：趋向 $x$ 的非平凡轨道最终进入唯一方向的花瓣，其方向在盆地内局部常值。由 Fatou 临界点定理，每个抛物即时盆地循环吸引一个临界轨道；$f_b$ 只有一个有限临界点，故 $m=r$，也不可能另有一条乘子为单位根的有限轨道。于是 $P_{ej}$ 在 $x$ 的零点阶为 $1$（$r\nmid j$）或 $r+1$（$r\mid j$，正次迭代不改变首个非线性项的阶）。用 $P_d=\prod_{i\mid d}\Phi_i$ 反演：$r>1$ 时只有 $\Phi_e$ 和 $\Phi_{er}$ 含 $x$，重数分别为 $1$ 和 $r$；$r=1$ 时只有 $\Phi_e$ 含 $x$，重数为 $2$。这说明形式周期 $er$ 不等于在 $b$ 真有一条精确 $er$ 周期轨道。
+
+\item \textbf{所需的定性横截性。}
+以下给出证明，不假设乘子逆在边界的导数。记 $f=f_b$，轨道点 $x_j$ 循环编号，$\phi_x(z)=1/(z-x)$，定义
+\[
+f_*H(w)=\sum_{f(z)=w}\frac{H(z)}{f'(z)^2}.
+\]
+直接相加得 $f_*\phi_x=(\phi_{f(x)}-\phi_b)/(2x)$，对 $x$ 求导即得二阶极点公式。先注意：形如
+\[
+H=\sum_j\bigl(a_j\phi_{x_j}^2+\beta_j\phi_{x_j}\bigr),
+\qquad \sum_j\beta_j=0
+\]
+的非零函数不可能满足 $f_*H=H$。事实上 $H$ 在无穷远的 $z^{-2}$ 系数被推前减半，故不变时 $H=O(z^{-3})$。选 $R_{j+1}=|2x_j|R_j>0$（乘子模为 $1$），删去圆盘 $D(x_j,\varepsilon R_j)$。在余域积分非负差
+\[
+\sum_{f(z)=w}\frac{|H(z)|}{|f'(z)|^2}-|H(w)|,
+\]
+换元后积分趋于 $0$：在极点附近，原盘与对应逆像只相差半径比 $1+O(\varepsilon)$ 的环带，连二阶极点的绝对值在其中的积分也是 $O(\varepsilon)$；其余逆像在非极点 $-x_j$ 附近。故三角不等式几乎处处取等，$H(z)/H(-z)$ 几乎处处为正实数，只能是常数 $1$。这与极点集矛盾，因为 $f$ 在该轨道上单射且 $x_j\ne0$。
+
+若 $r>1$，取 $a_j=1$，并解
+\[
+\beta_{j+1}=\frac{\beta_j}{2x_j}-\frac{1}{2x_j^2}；
+\]
+因 $\lambda_e\ne1$ 有唯一循环解。由 $x'_{j+1}=2x_jx'_j+1$ 乘以 $\beta_{j+1}$ 后求和，得
+\[
+\sum_j\beta_j=\sum_j\frac{x'_j}{x_j}=\frac{\lambda'_e}{\lambda_e}.
+\]
+若 $\lambda'_e=0$，推前公式正给出上述不可能的不变 $H$，故 $\lambda'_e(b)\ne0$。
+
+若 $r=1$，取 $a_j=0$，$\beta_0=1$，$\beta_{j+1}=\beta_j/(2x_j)$。此时
+\[
+\left.\partial_c f_c^e(x_0)\right|_b=\sum_j\beta_j
+\]
+（固定 $x_0$ 求偏导，由链式法则及 $\lambda_e=1$）；若为 $0$ 同样产生不变 $H$。因此 $P_e$ 在 $(b,x_0)$ 的局部展开有非零的 $w^2$ 项及 $c-b$ 项。附近两条 $e$ 轨道的乘子为 $1\pm C\sqrt{c-b}+O(c-b)$，$C\ne0$；取 $q/e$ 次幂后，两因子在 $T=1$ 的乘积恰有单零点。再计每轨道 $e$ 个点，得到 $r=1$ 的结论。
+
+\item \textbf{卫星局部因子。}
+设 $r>1$、$n=er$、$h=q/n$，$u(c)=\lambda_e(c)^r$。由第 1 步，父轨道每一点附近有 $r$ 个泛型 $\Phi_n$ 根，总共 $n$ 个，恰组成一条 $n$ 轨道。其乘子 $v(c)$ 单值且有界，故可去延拓至 $v(b)=1$。在一个父点的小圆周上积分
+\[
+\frac{dz}{2\pi i\bigl(z-f_c^n(z)\bigr)},
+\]
+得全纯函数 $I(c)$。附近单根的留数给出
+\[
+I=\frac{1}{1-u}+\frac{r}{1-v},
+\]
+从而
+\[
+\frac{1-v}{1-u}=\frac{-r}{1-I(1-u)}.
+\]
+特别地 $u'(b)\ne0$，$v'(b)=-r u'(b)$。于是 $M_q$ 在 $(b,1)$ 等于一个单位乘 $(T-u^h)^e(T-v^h)^n$；取 $T=1$ 得 $e+n$。没有使用候选子中心的身份。
+
+\item \textbf{无界性与手算。}
+对任意 $p$，$\deg_c\Delta_p(c,\zeta)=\nu_p/2>0$（次数证明见下；$c=0$ 已有精确 $p$ 周期点）。$\zeta\ne1$ 排除了低周期形式点，因为那种点的形式周期乘子为 $1$。故固定 $k$ 时上述 $p+q$ 确实无界。$q=2$ 时手算
+\[
+U_{1,2}=T^2-(4-8c)T+16c^2,\qquad
+\Delta_2=T-4(c+1),
+\]
+故 $Q=(4c-1)(4c+3)^3$。$-3/4$ 是 $p=1,k=2$ 的卫星，重数 $3$；$1/4$ 是实际不动点乘子 $+1$ 的额外根。在 $p=2,k=1$ 的记法下仍是同一个 $Q$，不能把 $-3/4$ 解释为在那里存在精确二周期的 $+1$ 轨道。
+\end{enumerate}
+
+\subsubsection*{3.\quad 约化方程相容性}
+
+取 $R_{\mathrm{all}}=\prod_{d\mid q}U_{d,q/d}$；若任务已指定 $p$、$q=pk$、$k\ge2$，可只取 $R=U_{p,k}\Delta_q$。二者都是整系数公共方程。在父曲线上 $\lambda_p=\zeta s$，故 $U_{p,k}(A(s),s^k)=0$；对任一已筛为精确 $q$ 周期的候选中心 $r$，$\lambda_q=s^k$，故 $\Delta_q(B_r(s),s^k)=0$。内部恒等式只需乘子逆的定义；有端点连续性即可取极限。单取 $\Delta_q$ 不行，例如 $q=2$ 的父中心 $c=0$ 有 $\Delta_2(0,0)=-4$。
+
+在真实卫星，$R$ 与 $R_{\mathrm{all}}$ 局部都是单位乘 $(T-u)(T-v)$，故端点重数恰为 $2$，与 $p,k$ 无关。且 $2$ 已是这类公共方程的下限：两条图的斜率 $u'(b)$ 与 $-k u'(b)$ 非零且不同；任何在两条弧上为零的全纯方程，由恒等定理及依次除以 $T-u$、$T-v$，必含二者乘积。换成 $T=s^k$ 在 $s=1$ 仍是局部坐标变换。$q=2$ 手算 $R(c,1)=-(4c-1)(4c+3)^2$。
+
+反之，纯端点的平方自由部分有显式式子：
+\[
+\operatorname{rad}Q\asymp S:=\prod_{d\mid q}\Delta_d(c,1)
+\]
+（$\asymp$ 表示相差非零常数）。按重数证明，实际乘子阶 $r=1$ 的根只在 $\Delta_e(c,1)$ 出现一次，$r>1$ 的根只在 $\Delta_{er}(c,1)$ 出现一次，且每个 $Q$ 根均被覆盖。故这些特化各自平方自由且两两互素。$S$ 可以用来分离端点，但不可能在真实卫星处作为上述公共全纯方程的单根特化；$|S|/|Q|$ 在该点附近也无界。
+
+\subsubsection*{5.\quad 诚实边界}
+
+因子恒等式、两类精确重数、公共方程的双重数下限、次数及高度界均为证明结论；动力学部分明确使用经典花瓣定理与即时盆地临界点定理。$b$ 是分岔参数，不是超吸引中心。涉及输入 H/I 时，只使用已认证的精确周期、选定的 $\zeta$ 嵌入及相应乘子逆；要把极限解释为指定端点，还须相应的连续着陆与身份条件。构造未跟踪路径，亦未预先识别正确卫星。只给出 $q=2$ 的精确手算，未运行 CAS、编译或基准。未证明有效导数下界、局部 $\kappa$、总泰勒阶数或端到端位复杂度。
+
+\subsubsection*{4.\quad 原始 vs 约化对比}
+
+\paragraph*{次数【已证】}
+
+对 $W=M_q$、$R_{\mathrm{all}}$、$R$，分别令 $m=2^q$、$\sum_{d\mid q}n_d$、$n_p+n_q$。则
+\[
+\deg_T W=m,\qquad
+\deg_c W=\deg W(c,1)=qm/2,
+\]
+$c$ 首项系数绝对值为 $2^{qm}$。证明：当 $|c|\to\infty$，周期轨道最大模 $B$ 满足 $B^2\le|c|+B$，每点又满足 $|z|^2\ge|c|-B$，故 $|z|/\sqrt{|c|}\to1$。每个 $q$ 次乘子模渐近于 $2^q|c|^{q/2}$，对任意固定 $T$ 相乘即得。相同证明给出 $\deg_c\Delta_d(c,\xi)=\nu_d/2$。特别地 $\deg Q=q2^{q-1}$，$\deg S=\sum_{d\mid q}\nu_d/2=2^{q-1}$；$R$ 的端点次数严格小于原始次数，但不等于把 $Q$ 直接取 $\operatorname{rad}$。
+
+\paragraph*{系数高度【已证界】}
+
+令 $H$ 为最大系数绝对值。对上述 $W$ 及 $W(c,1)$，
+\[
+qm\le\log_2 H\le m\log_2(1+4^q).
+\]
+下界来自首项；上界因 $|c|\le2$ 时周期点均在 $|z|\le2$，故每个 $q$ 次乘子模 $\le4^q$，在单位圆环面用 Cauchy 系数界即可。对上述归一化的 $S$，同理有
+\[
+2^q\le\log_2 H(S)\le\sum_{d\mid q}n_d\log_2(1+4^d).
+\]
+这些是系数界，不是运行时间。
+
+\paragraph*{根分离【已证】}
+
+$S$、$Q$、$R_{\mathrm{all}}(c,1)$ 的不同根集合完全相同，真实分离度不变。$R(c,1)$ 的根集是其子集，分离度不会变小，不保证严格变大。可认证粗界：对相应本原平方自由多项式 $a\prod_i(c-\alpha_i)$，次数 $l\ge2$，取 Cauchy 根模界 $B$，则
+\[
+\operatorname{sep}\ge |a|^{1-l}(2B)^{1-l(l-1)/2},
+\]
+直接来自非零整数判别式。少于两根时取 $\operatorname{sep}=+\infty$，实际测试另取有限尺度。
+
+\paragraph*{构造成本【已证算术规模；位成本未分析】}
+
+直接构造 $M_q$ 的 Sylvester 矩阵边长 $2^{q+1}-1$。构造 $R$ 时只对 $d=p,q$ 构造 $\Phi_d$（需其除数的 $P_j$ 和首一精确除法）；将 $T-(f_c^d)'$ 对 $\Phi_d$ 取余，边长至多 $2\nu_d-1$ 的结式给出 $\Delta_d^d$，再按 $T$ 降幂系数精确提取首一 $d$ 次根。$U_{p,k}$ 的 $u$ 结式边长为 $n_p+k$。$R_{\mathrm{all}}$ 则对所有 $d\mid q$ 操作。$S$ 也可由 $Q/\gcd(Q,Q')$ 归一化取得。边长 $s$ 的稠密无分数消元上界为 $O(s^3)$ 次环算术及精确除法，不含中间多项式的位成本；约化仍涉及 $d=q$ 的大消元，未证明构造更快。
+
+\paragraph*{残量接口【已证新界】}
+
+无需沿用原 $L$。对上述 $W$，在 $|c|\le2$、$|T|\le1$ 有
+\[
+|\partial_T W|\le m(1+4^q)^{m-1},
+\]
+由乘子乘积求导并特化。故对任一合法父、子曲线值 $c$、$0\le s\le1$，令 $Z=Z(W(\cdot,1))$，有
+\[
+2^{qm}\operatorname{dist}(c,Z)^{qm/2}
+\le |W(c,1)|
+\le k m(1+4^q)^{m-1}(1-s).
+\]
+左边用端点首项与全部根的乘积，右边用 $W(c,s^k)=0$。这给 $R$ 一个严格较小的全局指数和独立常数，对所有候选统一，但不指出最近根的身份。局部重数 $2$ 不意味着可在此全局式中直接用指数 $2$。方向 B 的 $F_q$ 残量常数没有被调用或改善。
+
+\subsubsection*{拟交付文件}
+
+\begin{itemize}
+\item \texttt{certificate\_optimization.md}：因子、重数与相容性条目的本轮文本，未写入文件。
+\item \texttt{complexity\_analysis.md}：次数、高度及消元规模对比的本轮文本，未写入文件。
+\end{itemize}
+
+\subsubsection*{下一步}
+
+\begin{itemize}
+\item 首先独立复核 $q=4$：$p=2,k=2$ 时 $\lambda_2=4(c+1)$，预测 $b=-5/4$ 在 $Q$ 中为 $6$ 重、在 $R(c,1)$ 中为 $2$ 重；此项是待做的符号交叉检查。
+\item 进入 \S\,3.2 时，用平方自由端点集合做统一隔离，再为每个隔离盘计算去掉本地因子后的余因子下界；单列预处理成本，不以正确分支已知为前提。
+\end{itemize}
+
+\subsection{局部根分离与误差控制}\label{sec:rootsep}
+
+\begin{quote}
+\textbf{Phase 1 任务2：局部根分离与误差控制（GPT 产出）}
+
+代理：GPT（\texttt{gpt-6.2-astra}）。任务书 \S\,3.2。
+完整 JSON 见 \texttt{gpt\_p1\_task2.answer.md}。
+
+runner sympy 校验：手算尺度 $T_0=2^{-14}$ vs $d^5=2^{-20}$、
+改进比 $64$ 倍全部命中（见 \texttt{compute\_task2\_check.log}）。
+\end{quote}
+
+\subsubsection{余因子下界}
+
+写 $Q(c)=a\prod_i(c-b_i)^{\mu_i}$，$A=|a|$，$D=\sum_i\mu_i$，
+$\ell$ 为不同根数。保留残量不等式中 $Q$ 的原定标。
+对 $Q/a$ 作精确平方自由分解 $\prod_h F_h^h$
+（$F_h$ 首一、平方自由、两两互素），则 $F_h$ 的每个根都标重数 $h$，
+无需知道它属于哪个中心。由 \S\,3.1 可用 $S\sim\operatorname{rad}Q$
+隔离全部根；证书为覆盖全部 $\ell$ 个根的互不相交单根盘
+$B(u_i,\eta_i)$，并以 $F_h$ 的根计数核对标号。
+对 $i\ne j$，向下取正有理界
+$s_{ij}\le |u_i-u_j|-\eta_i-\eta_j$，令 $\delta_i=\min_{j\ne i}s_{ij}$。
+
+\begin{thmNew}[局部定理]
+任选 $0<R_i<\delta_i$，例如 $R_i=\delta_i/2$。
+若 $|c-b_i|\le R_i$，则 $H_i(c)=Q(c)/(c-b_i)^{\mu_i}$
+（在根处全纯延拓）满足
+\[
+  |H_i(c)|\ge \kappa_i
+  :=A\prod_{j\ne i}(s_{ij}-R_i)^{\mu_j}>0.
+\]
+\end{thmNew}
+
+这逐因子来自反三角不等式；$|c-u_i|+\eta_i\le R_i$ 是可直接检验的适用条件。
+若要保留根处余因子至少一半，可取 $R_i\le \delta_i/[2(D-\mu_i)]$，因为
+\[
+  \frac{|H_i(c)|}{|H_i(b_i)|}
+  \ge (1-R_i/\delta_i)^{D-\mu_i}\ge \frac12.
+\]
+$\ell=1$ 时 $H_1=a$，半径不限。
+
+\subsubsection{阈值改进 $\kappa d^M$}
+
+\begin{thmNew}[全端点定位定理（$\ell\ge 2$）]
+令 $\Delta>0$ 为所有不同根距离的认证下界。固定 $0<d_0\le\Delta/8$，
+取 $0<d\le d_0$。用隔离表时再要求 $d_0\le\min_i R_i$。
+可把残量阈值换成
+\[
+  T_{\mathrm{tab}}(d)=\min_i\bigl(\kappa_i d^{\mu_i}\bigr).
+\]
+若要求单个幂，令 $M=\max_i\mu_i$，
+$\kappa=\min_i\bigl(\kappa_i d_0^{\mu_i-M}\bigr)$，
+则 $\kappa d^M\le T_{\mathrm{tab}}(d)$，$\kappa$ 与本次 $d$ 无关。
+\end{thmNew}
+
+严格无路径版不需求任何端点坐标。由本原 $S$ 的首项 $a_S$、Cauchy 界
+$B\ge 1$，按 \S\,3.1 可取
+\[
+  \Delta=|a_S|^{1-\ell}(2B)^{-\ell(\ell-1)/2},
+\]
+$M$ 从平方自由分解读取。可用 $T_0(d)=A(\Delta/2)^{D-M}d^M$：
+对任意 $c$ 取最近根 $b_i$，其余根距 $c$ 均至少 $\Delta/2$；
+故 $\operatorname{dist}(c,Z(Q))\ge d$ 时
+\[
+  |Q(c)|\ge A d^{\mu_i}(\Delta/2)^{D-\mu_i}\ge T_0(d).
+\]
+这比同定标的 $Ad^D$ 大 $(\Delta/(2d))^{D-M}$ 倍。
+
+严格版还有一个不必把最坏分离度连乘 $D-h$ 次的常数。
+对非空 $F_h$，令 $n_h=\deg F_h$，$G_h=Q^{(h)}/h!$，
+用系数绝对值和在半径 $B$ 上界 $|G_h|$ 为 $U_h>0$。令
+\[
+  \beta_h=\frac{|\operatorname{Res}(F_h,G_h)|}{U_h^{n_h-1}}.
+\]
+因 $F_h$ 首一，该结式是其所有根上 $G_h(b)=H_b(b)$ 的乘积，非零，
+故每个此类根均有 $|H_b(b)|\ge\beta_h$。对 $0\le R<\Delta$ 可用
+\[
+  K_h(R)=\max\bigl\{A(\Delta-R)^{D-h},\,
+                     \beta_h(1-R/\Delta)^{D-h}\bigr\}
+\]
+下界整个 $R$ 邻域的 $|H_b|$。
+于是 $\min_h\bigl(K_h(d_0)d^h\bigr)$ 也是统一阈值。
+不算结式时只取 $K_h$ 的第一项即可。
+
+\subsubsection{无循环论证}
+
+解析输入须逐候选成立：对从参照中心及每个候选中心的泰勒胚确定的径向迹
+$x(s)$（方向可不同），要求连续，且在整个 $\sigma\le s<1$ 上有
+\[
+  |Q(x(s))|\le C(1-s).
+\]
+原 $qL$ 接口在此条件下取 $C=qL$；一个充分验证是公共方程
+$F(x(s),t(s))=0$、$F(c,1)=Q(c)$、$|1-t(s)|\le q(1-s)$，
+且连接 $t(s)$ 与 $1$ 的线段上 $|\partial_t F|\le L$。
+\S\,3.1 的 $W$ 残量常数不能未经换算用于 $Q$。
+
+若 $C(1-\sigma)<T_{\mathrm{tab}}(d)$，每个圆 $|c-b_i|=d$ 上均有
+$|Q|\ge T_{\mathrm{tab}}(d)$。在诸盘外对 $1/Q$ 用最大模原理
+（在无穷远趋零），同一下界在整个外部成立。
+用 $K_h$ 的阈值证明相同；$T_0$ 则已直接证明外部界。
+因此整条尾迹落在互不相交的开 $d$ 盘之并，连续性迫使它留在同一盘。
+该盘的余因子下界 $k_i$ 给出
+\[
+  |x(s)-b_i|\le [C(1-s)/k_i]^{1/\mu_i}\to 0.
+\]
+这样既证明极限存在，也证明采样点靠近它自己的极限，而不是仅靠近某个根。
+证明用连续性，算法不沿路径采样。严格版只算系数数据；
+隔离表版放宽为预求所有无标签端点，两者都不输入中心到端点的配对。
+只验 $s=\sigma$ 的残量，或先假定正确根的盘包含 $x(\sigma)$，均不能代替此论证。
+
+\subsubsection{接受/拒绝统一控制}
+
+记参照迹为 $x_*$、候选迹为 $x$，极限分别为 $b_*$、$b_x$。
+用上述任一全定位阈值，同端点时 $|x(\sigma)-x_*(\sigma)|<2d$；
+异端点时因 $|b_x-b_*|\ge\Delta\ge 8d$，该距离 $>6d$。
+对所有候选采用同一 $\sigma$ 即可。
+
+只做接受/拒绝时还可使用目标类型的指数：
+若有独立于候选选择的证明 $\mu(b_*)=h$，则可改用
+\[
+  T_{\mathrm{type}}(d)
+  =d^h\min\bigl\{K_h(d_0),\,7^hK_h(7d_0)\bigr\}.
+\]
+这是对每一个 $h$ 重根同时成立的 $d$、$7d$ 两条圆周的残量下界，
+不需知道 $b_*$ 的坐标。即使未用全定位阈值选 $\sigma$，各迹仍有根极限：
+\[
+  A\operatorname{dist}(x(s),Z(Q))^D\le |Q(x(s))|\to 0,
+\]
+再用固定的不交小盘及连续性即可。
+若 $C(1-\sigma)<T_{\mathrm{type}}(d)$，趋向 $b_*$ 的迹不能穿越其 $d$ 圆，
+异端点迹不能穿越其 $7d$ 圆且极限在圆外。
+故采样距离仍分别 $<2d$、$>6d$；这里不声称错误候选已在自身端点的 $d$ 盘内。
+对独立确认为 \S\,3.1 真实卫星类型的参照端点，
+$q=pk$、$\operatorname{ord}(\zeta)=k\ge 2$ 时可取 $h=p+q$；
+$r=1$ 情形按其已证重数 $e$。若类型也需靠本次匹配才能知道，则禁用此捷径。
+
+令 $J_x$ 为两个截断泰勒值在各自方向采样后的距离的认证实区间，
+包含中心、相位、系数、求值及距离运算的全部区间误差。
+若两边尾界 $\tau_x$、$\tau_*$ 满足
+\[
+  \tau_x+\tau_*+\operatorname{diam}(J_x)\le d,
+\]
+则 $J_x$ 的每个数离精确采样距离至多 $d$。可统一令每侧
+\[
+  \tau\le \frac{2\sigma^{N+1}}{1-\sigma}\le \frac d4,
+  \qquad \operatorname{diam}(J_x)\le \frac d2.
+\]
+同端点必有 $\sup J_x<3d$，异端点必有 $\inf J_x>5d$；
+以 $4d$ 分割，上端小于 $4d$ 接受，下端大于 $4d$ 拒绝。
+预算尚未认证时不把未决当拒绝。该判据严格判定端点相等；
+解释为指定卫星还需候选范围内共享该参照端点即为所求的动力学依据。
+若两个不同候选共享端点却只应接受一个，根分离不能提供这种区分。
+
+\subsubsection{成本拆分}
+
+一次性（固定 $Q$）：计入尚未已有的 $Q$、$S$、$C$ 构造，
+平方自由 $\gcd$/除法、分离下界，以及可选的每个非空 $F_h$ 一个结式。
+放宽版另付全部 $\ell$ 个根的认证隔离及标重成本，
+再作 $O(\ell^2)$ 次盘距计算、$O(\ell^2\log(D+1))$ 次有理乘法以构造余因子表。
+盘只需精到能认证所用根间距；比较两条泰勒迹不要求把每个代数根都精化到本次 $d$。
+
+隔离成本不是零：例如一个显式但保守的上限算法是取 dyadic
+$r\le\min(1,\Delta/8)$，在覆盖根的方框 $[-B-1,B+1]^2$ 用步长
+\[
+  g\le \frac{r^\ell}{2(2B+1)^{\ell-1}}
+\]
+的正 dyadic 方格。对各 $F_h$ 标记 $|F_h(u)|<r^{n_h}$ 的格点
+（平方后有理比较）。标记必距一个该类根 $<r$；反过来，每根的最近格点有
+\[
+  |F_h(u)|\le g(2B+1)^{n_h-1}<r^{n_h}.
+\]
+同根标记相距 $<2r$，异根标记相距 $\ge\Delta-2r$，去重即得带标号的盘。
+扫描及去重共 $O\bigl(\ell(1+(B+1)/g)^2\bigr)$ 次有理运算；
+实际可换成认证隔离器。这是算术计数，不是位复杂度。
+
+边际：固定表后，换 $d$ 只需重算标量阈值
+（逐根取最小为 $O(\ell\log(D+1))$ 次算术操作）；
+同一 $\sigma,N$、方向的参照值只算一次。
+每个新增候选付其中心认证/精化（若未已有）、$N$ 阶系数生成、
+$O(N)$ 步区间 Horner 求值及必要的精度提升，不再隔离端点。
+系数生成和高精度运算不按单位位成本计。
+
+\subsubsection{诚实边界与障碍}
+
+可运行条件可在生成泰勒系数前检查。对选定阈值 $T$、$C>0$，
+取正 dyadic $t=1-\sigma<\min(1,T/C)$。每侧尾界取 $d/4$ 时，
+\[
+  N_{\min}
+  =\max\left(0,\,
+    \left\lceil\frac{\log(8/(dt))}{-\log(1-t)}\right\rceil-1
+  \right),
+\]
+实际用有理幂比较核验。给定阶数上限 $N_{\mathrm{cap}}$，
+令 $u=\min(1,T/C)$；存在满足上述残量和尾预算的 $t$、$N\le N_{\mathrm{cap}}$，
+当且仅当
+\[
+  \frac{2(1-u)^{N_{\mathrm{cap}}+1}}{u}<\frac d4
+\]
+（尾界对 $t$ 严格递减，$u$ 为开端点）。
+另须能负担所选预处理并把 $J_x$ 精化到所需宽度。
+$C=0$ 时连续迹已恒在一个根上。
+
+固定 $Q$ 且 $\ell>1$ 时 $M<D$，因而 $d\to 0$ 有真正的幂次改善。
+但 $\Delta$、$\beta_h$、表中乘积和 $C$ 均依赖 $Q$ 或 $q$；
+若 $d$ 与粗 $\Delta$ 同量级，$T_0$ 中仍隐藏 $\Delta^{D-M}$，
+不能据此声称大 $q$ 实用。反向障碍也精确：
+在 $M$ 重根附近 $|Q(b+z)|/|z|^m\to 0$ 对一切 $m<M$ 成立，
+所以仅凭 $|Q|$ 对所有根做 $d$ 定位，不能有与 $d$ 无关的正 $\kappa$
+和更小统一指数 $m$。这不是对二圆判别或其他算法的复杂度下界。
+$S$ 只用于分离，不用它替代公共残量方程。
+
+\subsubsection*{拟交付字段}
+
+\begin{itemize}
+  \item 代数证书字段：$Q$ 的定标、$F_h$ 及幂次、$\Delta$；
+        可选 $\operatorname{Res}(F_h,G_h)$、$U_h$，
+        或全部 $(u_i,\eta_i,\mu_i)$、$s_{ij}$、$R_i$、$\kappa_i$。
+  \item 逐候选判决证书字段：所用阈值及类型依据（若用）、
+        $C$、$d$、$\sigma$、$N$、两侧尾界、$J_x$ 和与 $4d$ 的有理比较。
+  \item 手算尺度校验（非动力学算例）：$Q=c^3(c-1)^2$，$\Delta=1$，
+        $d=1/16$，严格版 $T_0=d^3/4=2^{-14}$，原 $d^5=2^{-20}$。未修改文件。
+\end{itemize}
+
+\subsubsection*{下一步}
+
+\begin{itemize}
+  \item 对具体 $q$ 先列全体候选共用的 $Q$ 残量证书、参照类型依据及端点匹配的动力学条件，
+        再用 $N_{\mathrm{cap}}$ 检查严格版阈值。
+  \item 需要隔离表时，分别记录一次性隔离成本、阈值提升和每候选节省的泰勒阶数；
+        以实际证书位长和区间宽度报告适用范围。
+\end{itemize}
+
+\subsection{乘子映射的定量横截性}
+\label{sec:trans}
+
+\begin{quote}
+\textbf{Phase 1 任务3：乘子映射的定量横截性（GPT 产出）}
+
+代理：GPT（gpt-6.2-astra）。任务书 \S3.3。完整 JSON 见
+\texttt{gpt\_p1\_task3.answer.md}。
+\end{quote}
+
+\subsubsection*{1. 父乘子解析延拓+导数有效下界}
+
+\begin{thmNew}[逐端点定理]
+考虑二次族 $f_c(z)=z^2+c$。记 $P_j(c,z)=f_c^j(z)$，$E_j=P_j-z$。
+设 $x_0$ 在 $b$ 处的精确周期为 $p=e$，父首返乘子为 $\zeta$，
+$\zeta$ 的精确阶为 $r>1$，$n=pr$。
+输入用代数数隔离数据指定 $(b,x_0,\zeta)$。
+则父首返乘子 $\mu=\lambda_p$ 跨 $b$ 全纯延拓，且有可计算的
+$\rho_p>0$、$c_1>0$，使
+\[
+  |\mu(c)-\zeta|\ge c_1|c-b|,\qquad
+  |\mu'(c)|\ge c_1
+\]
+在 $|c-b|\le\rho_p$ 上同时成立。
+\end{thmNew}
+
+\begin{proof}[计算方法]
+$E_{p,z}(b,x_0)=\zeta-1\ne0$，故父相点有唯一局部全纯支 $x(c)$。
+对 $\mu(c)=P_{p,z}(c,x(c))$ 求导得
+\[
+  D=\mu'(b)
+   =P_{p,zc}+\frac{P_{p,zz}P_{p,c}}{1-\zeta},
+\]
+右端均在 $(b,x_0)$ 取值。$D\ne0$ 引自 \S3.1。
+取 $D$ 的整数消去多项式 $Q(X)=\sum_j q_jX^j$，去掉 $X$ 因子使 $q_0\ne0$。
+对倒数多项式用 Cauchy 根界，得
+\[
+  d_p=\left(1+\max_{j\ge1}|q_j/q_0|\right)^{-1}\le|D| .
+\]
+因此 $c_1=d_p/2$ 是有证书的正数，不是数值微分估计。
+
+\textbf{统一半径公式。}
+若 $L$ 在 $|c-b|\le R$ 全纯且 $|L|\le M$，$0<d\le|L'(b)|$，置
+\[
+  \rho=\min\left(\frac R2,\frac{dR^2}{16M}\right),\qquad
+  \delta=\min\left(1,\frac{d\rho}{2}\right).
+\]
+Cauchy 估计给出半径 $R/2$ 内 $|L''|\le8M/R^2$，
+故半径 $\rho$ 内 $|L'-L'(b)|\le d/2$。
+沿线段积分这个差，得
+\[
+  |L(c)-L(c')|\ge(d/2)|c-c'| .
+\]
+在半径 $\rho$ 的圆周上用 Rouché，$L$ 的像包含 $|T-L(b)|<\delta$，
+唯一局部逆满足 $|c(T)-b|\le2|T-L(b)|/d$。
+父支取 $L=\mu$、$d=d_p$；$R$、$M$ 的有限系数公式见 \texttt{artifacts}。
+\end{proof}
+
+\subsubsection*{2. 抛物分岔}
+
+\textbf{卫星子侧（$r>1$）。}
+在移动坐标 $w=z-x(c)$ 中记
+\[
+  g(w)=P_p(c,x(c)+w)-x(c),\qquad u=\mu^r .
+\]
+因 $u'(b)=r\zeta^{r-1}D\ne0$，可用 $t=u-1$ 作参数。
+若 $g_0$ 的 $r$ 次迭代减去 $w$ 的首项为 $Aw^{m+1}$，
+则由 $g_0$ 与其迭代交换得 $\zeta^m=1$；首项存在，因为 $P_n$ 不是恒等映射。
+局部正规式为
+\[
+  g_t^r(w)-w
+  =w\bigl[t+Aw^m+O(|tw|+|w|^{m+1})\bigr].
+\]
+
+这里 $m=r$ 可以证明。代入 $t=\eta^m$、$w=\eta y$，
+非父根由简单根隐函数定理给出 $w_j=\eta(y_j+O(\eta))$，其中 $Ay_j^m=-1$。
+$g_t$ 按首项 $y_j\mapsto\zeta y_j$ 置换这些点，
+故形成 $m/r$ 个精确 $n$ 周期（父轨道的 $p$ 个位置取不交邻域）。
+由正规式求导并代回根方程，各圈乘子均为 $1-mt+O(|t|^{1+1/m})$。
+取充分小的实 $t>0$，则它们全都吸引；每个有限吸引圈的盆须含有限临界点，
+而二次族只有 $0$，故 $m/r=1$。
+于是 $A$ 正是 $E_n(b,x_0+w)$ 的非零 $r+1$ 次系数，可直接核验。
+每个父相点处合并 $r$ 个子点，$|w_j|$ 的阶是 $|c-b|^{1/r}$。
+子点一般不能在整盘逐点全纯编号，但其共同首返乘子 $v$ 可以（根和证书见下）。
+因此
+\[
+  v=1-rt+O(t^2),\qquad
+  v'(b)=-r u'(b)=-r^2\zeta^{r-1}D .
+\]
+这正是 \S3.1 在共同迭代 $P_n$ 下的斜率关系；不能把它写成 $v'=-rD$。
+
+\textbf{原始抛物情形（$r=1$）不同。}
+置 $\tau=c-b$、$w=z-x_0$，$B=E_{p,c}(b,x_0)\ne0$ 引自 \S3.1。
+若 $E_p(b,x_0+w)$ 首项为 $Aw^k$，$k\ge2$，取 $\tau=-A\eta^k/B$，
+则 $k$ 个根为 $w_j=\omega_j\eta+O(\eta^2)$，$\omega_j^k=1$，
+乘子为 $1+kA(\omega_j\eta)^{k-1}+O(|\eta|^k)$。
+若 $k\ge3$，旋转 $\eta$ 可使两个相邻的首项扰动都严格指向左半平面，
+给出两个不同的吸引 $p$ 周期，矛盾。故 $k=2$，$A=P_{p,zz}/2\ne0$。
+正规式为
+\[
+  E_p=B\tau+Aw^2+O(|\tau|^2+|\tau w|+|w|^3).
+\]
+两个相点平方根分裂；反过来用 $w$ 参数化，
+\[
+  c-b=-Aw^2/B+O(w^3),\qquad T-1=2Aw+O(w^2).
+\]
+所以参数是乘子的全纯函数，
+\[
+  c(T)-b=-\frac{(T-1)^2}{4AB}+O((T-1)^3),
+\]
+而不是把卫星子侧的线性公式套到这里。
+
+\subsubsection*{3. 端点连续性估计}
+
+在下述 H/I 匹配条件下，$c_0=b$。
+父支对 $(L,d,M)=(\mu,d_p,M_p)$ 使用半径公式；
+子支对 $(v,d_v,M_n)$ 使用，$d_v=r^2d_p$，因为 $|v'(b)|=r^2|D|$。
+在各自的显式窗口 $0<1-s<\delta_L$ 内，有
+\[
+  |\psi_a(\zeta s)-b|\le\frac{2}{d_p}(1-s),\qquad
+  |\psi_{\mathrm{child}}(s)-b|\le\frac{2}{d_v}(1-s).
+\]
+两条径向曲线对 $s-1$ 的首项系数分别是 $\zeta/D$、$1/v'(b)$，均非零，
+故卫星两侧 $\alpha=1$ 且不能提高。相点的 $1/r$ 次分裂并不损失参数端点的指数。
+
+$r=1$ 时可有效取 $\alpha=2$。对 $E_p=0$ 交换参数和相点的角色，
+用同一圆盘证书求出 $|w|\le W$ 上的唯一支 $c(w)$，$|c(w)-b|\le S$。
+令 $L(w)=P_{p,z}(c(w),x_0+w)$，$L'(0)=2A$；
+以 $W$ 为 $R$、双圆盘上的 $P_{p,z}$ 上界为 $M$，取可计算的 $0<d\le|2A|$。
+半径公式给出窗口 $\delta$ 和 $|w|\le2|T-1|/d$。
+又 $c'(0)=0$，Cauchy 系数界给出
+\[
+  |c(w)-b|\le\frac{2S|w|^2}{W^2}
+  \qquad (|w|\le W/2).
+\]
+因此 $C=8S/(W^2d^2)$ 可用；非零二阶首项证明指数 $2$ 最优。
+
+若 $A$ 表示有限认证端点表，可逐项取最小窗口、最大常数；
+混合两类时统一指数可取 $1$。若需覆盖全部 $0\le s<1$，
+二次族中这些分量及着陆点均在 $|c|\le2$，
+故对每项把局部 $C$ 换成 $\max(C,4/\delta^\alpha)$ 即可，
+再对表取最大值得 $C_A$。不对无周期界的无限表声称统一常数。
+
+\subsubsection*{4. 严格无路径 vs 放宽}
+
+\textbf{严格无路径：}
+在一个已隔离的代数端点做系数运算、消元、根计数和不等式检验。
+下列证书不从中心沿射线采样，也不在 $M_q$ 的重根上直接用简单根隐函数定理。
+局部乘子、逆芽、常数和半径都不需要全局 H/I。
+固定代数根的隔离精化不是参数路径，但也不等于已证统一浮点位数。
+
+将逆芽命名为指定的 $\psi_a$ 或 $\psi_{\mathrm{child}}$ 时，
+H 需给出相应分量内精确周期乘子的全纯逆；I 需识别该逆与此局部支。
+若给的是定性着陆到 $b$，可另在 $b$ 精确检查
+$E_p=0$、$P_{p,z}=\zeta$ 的公共根，以及子侧 $E_n=0$、$P_{n,z}=1$
+的公共根均属于指定轨道。因周期点在 $b$ 附近有界，结合内侧精确周期，
+这就识别了径向尾段；子侧精确周期 $n$ 排除了持续存在的父圈。
+无需预给尾段进入隔离盘的速率：两逆在尾段相等，
+由恒等定理在单位盘与显式乘子盘的整个交集上相等。
+仅有 H 和未标号的候选根并不提供 I。
+
+\textbf{放宽版：}
+从已知中心沿 $|T|<1$ 的乘子射线，用经验证的隐函数盘和自适应精度跟踪精确周期支，
+直到在局部窗口内认证同一简单吸引轨道的逆芽重叠。
+成功的重叠可替代预给的着陆身份；这一步是路径延拓，
+不计入严格算法，也不主张无条件的统一步数。
+
+\subsubsection*{5. 诚实边界}
+
+有效性针对精确二次族、给定有限周期和可隔离代数输入；
+其他族须另验横截性与正规式首项，不能沿用单临界点的计数。
+朴素证书须处理 $z$ 次数为 $2^n$ 的 $P_n$，
+未给出高周期实测性能或关于周期的多项式复杂度。
+这里控制的是有限周期点合并和乘子逆映射，
+不是迭代次数趋于无穷时的 Lavaurs 极限或 Julia 集连续性。
+
+\subsubsection*{下一步}
+
+\begin{itemize}
+  \item 对指定有限周期截断，逐端点输出隔离三元组、
+        $Q$、$Z$、$R$、$M$、$d$、$\rho$、$\delta$ 和身份依据，
+        再汇总 $C_A$；只给父端点界时无需展开 $P_n$。
+  \item 将已有 I、经路径延拓取得身份、尚未配对的代数候选分栏记录。
+        本结果未修改文件，也不将未配对候选计为严格版已识别端点。
+\end{itemize}
+
+\subsection{条件性统一定理}\label{sec:unified}
+
+\begin{thmNew}[条件性统一定理（隔离证书接口）]
+设父中心 $a$ 有经核验的代数隔离表示及精确周期 $p$，$\theta=j/k$ 是定理 A 所允许的既约有向分岔角。对给定的卫星边或相应的 tuning 关系，取 $q=pk$；直接卫星边上 $k>1$。下述算术检验本身只把 $q$ 用作待验周期。记 $f_c(z)=z^2+c$，$F_n(c)=f_c^{\circ n}(0)$，故 $F_0=0$、$F_{n+1}=F_n^2+c$。令 $Z_q$ 为 $F_q$ 的全部不同复根之集，其中也包括精确周期为 $d$、满足 $d\mid q$ 且 $d<q$ 的中心。
+
+设 $\rho>0$ 为有理数。输入由有理复存储点 $x$ 及有理误差上界 $e\ge0$ 表示，保证真实参数 $c\in C_{\rm in}=\overline D(x,e)$；若待认证的就是 $x$，取 $e=0$。$\mathrm{Goal}(c)$ 指存在 $\alpha\in Z_q$，其精确周期为 $q$、身份为指定的 $(a,\theta)$，且 $|c-\alpha|<\rho$。几何阶段接受以下两项证书。
+
+\begin{enumerate}
+\item[（1）]\textbf{存在证书。}
+闭盘 $H_w=\overline D(y_w,r_w)$ 含有 $F_q$ 的根，其中 $y_w=x$，$r_w$ 是经认证的有理半径，且 $e+r_w<\rho$。证书须注明来源：若已在 $x$ 处核验定理 B 的前提并取得其存在半径上界 $R_B(x)$，则取 $H_w=H_B=\overline D(x,R_B(x))$；也可由独立的含根证明给出 $H_w$。若要求必须调用定理 B，独立的含根证明不能代替对定理 B 的核验。
+
+\item[（2）]\textbf{隔离证书。}
+给出有理闭盘 $I=\overline D(z_I,r_I)$，认证 $H_w\subseteq I$，且 $I$ 中至多有一个不同的 $F_q$ 根。包含检验为 $|y_w-z_I|+r_w\le r_I$。另须认证见证根在 $I$ 的内部：若 $|y_w-z_I|+r_w<r_I$，此项自动成立；若仅验得非严格包含，也可另证 $\partial I$ 无根。
+\end{enumerate}
+
+若（1）（2）通过，它们绑定的根通过精确周期检验，并且定理 A 的其余前提均已核验、A 对同一根给出指定 $(a,\theta)$ 身份的有效肯定判决，则流程返回 ACCEPT。存在、隔离、精确周期、身份和误差五项结论指向同一个根，且 $\mathrm{Goal}(c)$ 对每个 $c\in C_{\rm in}$ 成立。
+\end{thmNew}
+
+\begin{proof}[证明与表示转换]
+由（1）取 $H_w$ 中一根 $\alpha$。由（2），$\alpha$ 就是 $I$ 中唯一的不同根，且 $\alpha\in D^\circ(z_I,r_I)$，故 $\partial I$ 无根。平方自由部
+\[
+S_q=\frac{F_q}{\gcd(F_q,F'_q)}
+\]
+与 $I$ 精确指定 $\alpha$，不必假设 $F_q$ 无重根。可在 $I$ 内部取得隔离 $\alpha$ 的有理开矩形 $J_\alpha$，得到代数表示 $(S_q,J_\alpha)$；若已有全根隔离列表，也可直接取其中通过该盘成员测试的代数根表示。
+
+误差由小盘给出。对每个 $c\in C_{\rm in}$，
+\[
+|c-\alpha|\le |c-x|+|x-\alpha|\le e+r_w<\rho.
+\]
+不要求整个隔离盘 $I$ 都落在目标误差盘内。仅由 $I$ 得到的点值距离上界为 $R_x=D_{xI}+r_I$，其中 $D_{xI}\ge |x-z_I|$。经认证的存在见证通过包含检验后（可验 $D_{xI}+r_w\le r_I$），可将此界与 $r_w$ 取小，并选有理数 $E_{\rm out}$，签发 $U_{\rm err}=e+R_x<E_{\rm out}<\rho$ 的误差证书。
+
+由 $F_q(\alpha)=0$，临界点的首次正返回时间 $n_{\rm ret}$ 整除 $q$。若 $n_{\rm ret}<q$，取 $q/n_{\rm ret}$ 的任一素因子 $\ell$，便有 $n_{\rm ret}\mid q/\ell$，从而 $F_{q/\ell}(\alpha)=0$。因此，精确周期为 $q$ 当且仅当对每个素数 $\ell\mid q$ 均有 $F_{q/\ell}(\alpha)\ne0$。在表示 $(S_q,J_\alpha)$ 上，这等价于逐一检查 $\gcd(S_q,F_{q/\ell})$ 在 $J_\alpha$ 中无根。全部排除才通过过滤；证实任一较短返回即可否决精确周期 $q$；既未证实较短返回、又未完成全部排除时，结论为未定。通过周期检验且定理 A 的其余前提也满足时，才将上述 $\alpha$ 送入身份检验；A 的肯定结论认证的是该代数根，而非另一个数值近邻。
+\end{proof}
+
+\subsubsection*{隔离证书的三种实现}
+
+\begin{itemize}
+\item \textbf{第二近根距离。}
+将 $x$ 到 $Z_q$ 中各根的距离按非降序排列，每个不同根各列一次，等距的不同根各占一项。记前两项为 $d_1(x),d_2(x)$，不足两个根时取 $d_2(x)=+\infty$。若 $r_w<\min\{d_2(x),\rho-e\}$，可取 $z_I=x$，并在 $r_w$ 与该最小值之间选取有理数 $r_I$。特别地，使用定理 B 时取
+\[
+z_I=x,\qquad R_B(x)<r_I<\min\{d_2(x),\rho-e\}.
+\]
+若 $I$ 有两个不同根，则 $d_2(x)\le r_I$，矛盾；而 $r_w<r_I$ 保证存在见证落在内部。精确隔离 $S_q$ 的全部复根，用实代数数运算比较它们到 $x$ 的距离平方，即可计算所需顺序统计量。全根隔离是验证此分支的一种方法，不是以下两种局部判据的先决步骤。
+
+\item \textbf{差商。}
+对 $|\xi|,|\zeta|\le r_I$、$\xi\ne\zeta$，核验差商 $\Delta_q=(F_q(z_I+\xi)-F_q(z_I+\zeta))/(\xi-\zeta)$ 的模具有一致正下界。写 $F_q(z_I+\xi)=\sum_m a_m\xi^m$，取 $C_m\ge |a_m|$、$\ell_1\le |a_1|$，可用 Taylor 系数判据
+\[
+\kappa_{\rm iso}:=\ell_1-\sum_{m\ge2}mC_m r_I^{m-1}>0.
+\]
+也可递推取得 $|\Delta_q-F'_q(z_I)|\le E_q$，并核验 $|F'_q(z_I)|-E_q$ 的正下界。这排除了 $I$ 中两个不同点同为根的可能；再由（1）及 $|y_w-z_I|+r_w<r_I$ 完成绑定。差商界本身不证明存在。
+
+\item \textbf{Rouché 计数。}
+在 $\partial I$ 上认证 $|F_q-G|<|G|$，其中比较多项式 $G$ 在 $D^\circ(z_I,r_I)$ 中恰有一个零点（计重数）。则 $\partial I$ 无根，$F_q$ 在 $I$ 内部的零点数也为一。亦可对 $F_q$ 的一个因子作此比较，但须证明余因子在整个 $I$ 上无根。在 $\partial H_w$ 上的同类计数可独立给出（1）所需的含根证明；$H_w\subseteq I$ 时，两次计数指向同一根。
+\end{itemize}
+
+\subsubsection*{过程 C：有限预算三值认证器}
+
+核验父中心、分岔角及输入误差保证；未能核验则返回 INCONCLUSIVE。对可用的输入精度及以下分支公平交错执行，所有子计算均计入同一有限总预算。正证和反证都须对所认证输入盘 $C_{\rm in}$ 中的每个 $c$ 有效，定理 A 的证据须符合所选的严格无路径或放宽模式。
+
+\begin{enumerate}
+\item \textbf{近距正证。}
+尝试上述存在证书与隔离证书的组合。在定理 B 的第二近根分支，先在 $x$ 处核验 B，再按 $R_B(x)<r_I<\min\{d_2(x),\rho-e\}$ 选盘。全根隔离可为第二近根分支及全根排除分支运行，局部判据不必等待全根列表。一旦（1）（2）通过，将绑定根 $\alpha$ 的代数表示送入精确周期和身份检验。周期过滤通过且 A 肯定其指定身份时，返回 ACCEPT，附存在证书及其来源、隔离表示与隔离证书、周期与身份证书，以及 $|c-\alpha|\le e+r_w<\rho$ 的误差证书。某种几何检验未通过只跳过该次尝试，不据此 REJECT，也不阻断反证分支。
+
+\item \textbf{已识别的指定中心过远。}
+独立于定理 B 的近距检验，在全根隔离所得的精确周期候选上核验身份。若已有证书证明 $\alpha$ 是全部精确周期 $q$ 中心中唯一具有指定 $(a,\theta)$ 身份的中心，且 $\alpha\in I=\overline D(z_I,r_I)$，记 $t_{\rm ctr}=|x-z_I|$、$w_{\rm dist}=e+r_I$。仅用该盘作距离判断时，$t_{\rm ctr}+w_{\rm dist}<\rho$ 足以证距离合格；本反证分支检验的是 $t_{\rm ctr}-w_{\rm dist}\ge\rho$。后式成立即返回 REJECT，附身份、全局唯一性及距离证据，因为对每个 $c\in C_{\rm in}$ 都有
+\[
+|c-\alpha|\ge |x-z_I|-e-r_I=t_{\rm ctr}-w_{\rm dist}\ge\rho.
+\]
+等号已足以否定严格误差要求。隔离盘中只有一个根，不等于指定身份在全部精确周期 $q$ 中心中全局唯一；缺少后者的证据时，本步只能排除 $\alpha$。
+
+\item \textbf{穷尽反证。}
+精确隔离 $F_q$ 的全部不同根。若对列表中每个根 $\alpha$ 均已证明以下至少一项：$|\alpha-x|\ge\rho+e$、精确周期不是 $q$、或精确周期为 $q$ 但 A 已否定其指定身份，则返回 REJECT，附完整根列表及逐根排除证据。各根可以按不同理由排除。所有根均过远是第一项覆盖全表的特例：由反三角不等式，对每个 $c\in C_{\rm in}$，开盘 $D^\circ(c,\rho)$ 中均无 $F_q$ 根，但不排除边界 $|z-c|=\rho$ 上有根，例如 $e=0$ 且 $d_1(x)=\rho$。一般的 REJECT 只断言 $\mathrm{Goal}(c)$ 对每个 $c\in C_{\rm in}$ 均不成立；过滤掉一个候选或 A 对它给出否定，都不排除误差范围内的其他候选。
+
+\item 所有距离比较均须精确完成或由外向舍入界认证。预算耗尽而无上述证书，返回 INCONCLUSIVE；不得把未能核验身份当作身份否定。
+\end{enumerate}
+
+\subsubsection*{精度与终止}
+
+一般的肯定终止条件是：在某一可达输入精度，有可有效取得的有限证书通过（1）（2），绑定根通过精确周期检验，且 A 在所选模式下有可有效取得的有限肯定证书。无预算限制时，公平交错执行终会核验该组合。
+
+以下关于 $d_2$ 和邻域上一致 B 半径上界的精度估计只针对定理 B 的第二近根分支。在固定 $x$ 处，只需核实 $R_B(x)<d_2(x)$ 且 $e<\rho-R_B(x)$，不用猜测分离常数。对可细化输入 $|x_n-c|\le 2^{-n}$，若在输入邻域 $|x-c|\le r_{\rm nb}$ 上可核验定理 B 并有效取得一致上界 $R_B(x)\le R_{B,\rm unif}$，且
+\[
+g=\min\{d_2(c),\rho\}-R_{B,\rm unif}>0,
+\]
+则任何满足 $2^{-n}<\min\{r_{\rm nb},g\}$ 的精度都通过该几何分支。事实上，每个根到 $x_n$ 和到 $c$ 的距离之差的绝对值至多为 $2^{-n}$，排序后的第二小值也至多改变此量（只有一个根时忽略该项），故 $d_2(x_n)>R_{B,\rm unif}$ 且 $\rho-2^{-n}>R_{B,\rm unif}$。邻域上的一致上界是额外前提，不是假设定理 B 的半径上界在细化下必然收缩。反之，若 $d_2(x)$ 有限且 $R_B(x)\ge d_2(x)$，则给定的 $H_B$ 已含两个不同根，不可能把它包含于单根隔离盘中。这是用该见证拼接证书的障碍，不是中心不存在。
+
+有限次数多项式的精确复根隔离、代数零测试以及有理端点与代数距离的比较均终止。身份阶段另需定理 A 所要求的有效数据。若需比较端点，在 §3.2 已核验的二择一前提下，即同端点时比较量 $<2d_{\rm sep}$、异端点时比较量 $>6d_{\rm sep}$，对比较量取经认证的严格外包区间 $[L_{\rm end},U_{\rm end}]$，即可用 $U_{\rm end}\le6d_{\rm sep}$ 证同端点、用 $L_{\rm end}\ge2d_{\rm sep}$ 证异端点。特别地，距离估计总误差 $<2d_{\rm sep}$ 时即可用 $4d_{\rm sep}$ 分开两类，这直接来自上述两个严格不等式。连续性本身不提供端点误差证书。
+
+过程 C 的有限预算版每次调用均停机，但只有三值保证。去掉预算并公平执行时，若上述肯定终止条件成立，则最终 ACCEPT；若能取得第 2 或第 3 步的有限反证，则最终 REJECT。否则不保证作出二值判决。
+
+\subsubsection*{过程 D：精确代数输入的条件性二值判定器}
+
+精确代数输入的二值保证来自全根判定，而非反复增加过程 C 的预算。设 $c$ 是给定的精确代数点，$a$、$\rho$ 也有精确代数表示，$\rho>0$，父数据与角合法，且定理 A 在所选模式中对每个合法的精确周期候选均给出可停机的是非测试。本过程不以定理 B 的近距检验为入口：隔离 $F_q$ 的全部不同根并过滤精确周期，对保留的每个根 $\alpha$ 判定指定身份及实代数数 $|\alpha-c|^2-\rho^2$ 的符号。有指定身份且符号为负的根即 ACCEPT；遍历完仍无此根即 REJECT。根表有限，等号归入不满足，故在上述前提下必得二值答案。这里精确隔离本身见证存在；若另规定 ACCEPT 必须附定理 B 的见证，则要保持这一证书格式下的二值保证，还须保证每个真例均能有效取得所需的 B 见证。
+
+\subsubsection*{模式与定位}
+
+放宽版可使用定理 A 许可的经验证延拓路径和端点数据。严格无路径模式只有在同一候选中心 $\alpha$ 的精确周期 $q$、指定的 $(a,\theta)$ 身份以及对每个 $c\in C_{\rm in}$ 成立的严格距离界 $|c-\alpha|<\rho$ 均获证明时，方可输出 ACCEPT。身份证明须符合该模式的无路径限制。根盘与周期检验本身不依赖角分子 $j$；若当前实例的身份仍待确认，即使周期与距离均已核验，也不足以输出 ACCEPT。§4 给出了在固定周期下原则上可判定的无路径身份充分条件。该原则可判定性不构成当前实例的身份证明，也不构成现有程序对一般周期的终止保证。身份充分条件未获验证，本身不足以否定 $\mathrm{Goal}(c)$。
+
+统一定理是存在见证（要求定理 B 时由 B 提供）、有限代数隔离和定理 A 的带条件组合，不是新的无路径身份定理，也未给出只依赖 $q$ 的统一输入位数或运行时界。
+
+采用有预算的三值认证器（过程 C）。记 $f_c(z)=z^2+c$，$F_n(c)=f_c^{\circ n}(0)$，$Z_q$ 为 $F_q$ 的不同根之集。给定合法的父中心 $a$、其精确周期 $p$ 及既约有向分岔角 $\theta=j/k$，以 $q$ 表示待验周期；在给定的直接卫星边上，$k>1$ 且 $q=pk$。对严格目标阈值 $\rho>0$，待判命题 $\mathrm{Goal}(c)$ 是：存在 $\alpha\in Z_q$，其精确周期为 $q$、卫星身份为指定的 $(a,\theta)$，且 $|c-\alpha|<\rho$。隔离盘是证书给出的见证，不要求整个目标误差盘 $D^\circ(c,\rho)$ 只有一根。若 $c$ 就是给定的有理近似值 $x$，则按精确点处理，取 $e=0$。一般地，$x$ 为精确存储点，$e\ge0$ 为经保证的复模绝对输入误差上界，$c\in C_{\rm in}=\overline D(x,e)$。正证须对每个 $c\in C_{\rm in}$ 证明 $\mathrm{Goal}(c)$，反证须对每个 $c\in C_{\rm in}$ 证明 $\neg\mathrm{Goal}(c)$。过程 C 先核验父中心、分岔角及输入数据；未能核验则返回 INCONCLUSIVE。指定身份的检验记为 $A$，其证据须符合所选的严格无路径或放宽模式。
+
+定量判停规则：若已认证指定中心 $\alpha\in I=\overline D(z_I,r_I)$，置 $t_{\rm ctr}=|x-z_I|$、$w_{\rm dist}=e+r_I$。对每个 $c\in C_{\rm in}$，有
+\[
+\bigl||c-\alpha|-t_{\rm ctr}\bigr|
+\le |(c-x)-(\alpha-z_I)|
+\le w_{\rm dist}.
+\]
+因此，$t_{\rm ctr}+w_{\rm dist}<\rho$ 即严格误差合格，$t_{\rm ctr}-w_{\rm dist}\ge\rho$ 即此中心不合格。所有距离比较均须精确完成或由向外舍入界认证。若 $g=\bigl||c-\alpha|-\rho\bigr|>0$，则 $2w_{\rm dist}<g$ 足以判清距离一项，因为上下两界与真实距离 $|c-\alpha|$ 之差的绝对值均至多为 $2w_{\rm dist}$。
+
+ACCEPT：仅在存在性、隔离唯一性、精确周期、指定身份和严格误差五项均有可核验证据时返回。在近距正证分支，先在 $x$ 核验定理 B，取得存在半径上界 $R_B(x)$。记 $d_2(x)$ 为 $x$ 到 $Z_q$ 中不同根的距离按非降序排列的第二项；等距的不同根各占一项，无第二根时取 $d_2(x)=+\infty$。若已认证 $R_B(x)<\min\{d_2(x),\rho-e\}$，取 $z_I=x$，并选有理半径 $r_I$ 满足
+\[
+R_B(x)<r_I<\min\{d_2(x),\rho-e\}.
+\]
+此时 $H_B=\overline D(x,R_B(x))$ 含根且落在 $I$ 内部，而 $r_I<d_2(x)$ 保证 $I$ 内只有一个不同根 $\alpha$。若 $\alpha$ 通过精确周期过滤，且 $A$ 肯定其指定身份，则对每个 $c\in C_{\rm in}$ 均有 $|c-\alpha|\le e+R_B(x)<\rho$，可附上述五项证据返回 ACCEPT。
+
+REJECT：仅在有可核验的反证时返回。反证分支独立于定理 B 的近距检验。若在全根隔离所得的精确周期候选中，已认证 $\alpha$ 是全部精确周期 $q$ 中心中唯一具有指定身份 $(a,\theta)$ 的中心，且 $\alpha\in I$，则 $t_{\rm ctr}-w_{\rm dist}\ge\rho$ 即可返回 REJECT，附身份、全局唯一性及距离证据：对每个 $c\in C_{\rm in}$ 都有
+\[
+|c-\alpha|\ge |x-z_I|-e-r_I\ge\rho.
+\]
+等号已足以否定严格误差要求。隔离盘中只有一个根不等于指定身份全局唯一；没有后者的证据时，这一距离比较只能排除 $\alpha$。
+
+也可穷尽所有可能满足距离约束的根并逐一排除。具体地，精确隔离 $F_q$ 的全部不同根，若对列表中每个根 $\alpha$ 均已证明以下至少一项：$|\alpha-x|\ge\rho+e$、精确周期不是 $q$、或精确周期为 $q$ 但 $A$ 已否定其指定身份，则返回 REJECT，附完整根列表及逐根排除证据。各根可以按不同理由排除；所有根均过远是第一项覆盖全表的特例。排除某个局部候选而未排除其他候选，不是反证。REJECT 否定的是 $\mathrm{Goal}(c)$，不一定是否定附近存在 $F_q$ 的根。
+
+INCONCLUSIVE：过程 C 公平交错执行正证与反证分支，所有子计算均计入同一有限步数预算。预算耗尽而既无正证又无反证，即返回 INCONCLUSIVE。定理 B 给出的半径过大、区间比较跨界、隔离或身份证据未取得，均不能据此返回 REJECT；未能核验身份不等于已否定身份。每次调用必停，但不保证反复增加预算最终得到二值答案。若去掉预算限制并公平执行，且某一可达输入精度通过近距几何检验、同一根通过周期过滤并能在所选模式中取得有限的肯定身份证书，则最终 ACCEPT；若能取得指定中心全局唯一且过远的有限反证，或逐根穷尽排除的有限反证，则最终 REJECT。否则不保证作出二值判决。严格无路径版只接受该模型允许的证据；若须借助经认证的路径延拓才能取得身份证据，那是放宽版，不是严格版的终止证明。
+
+精确输入的条件性加强（过程 D）：这是基于全根判定的另一过程，不以定理 B 的近距检验为入口。若 $c$ 是给定的精确代数点，$a$、$\rho$ 也有精确代数数表示，$\rho>0$，父数据与分岔角合法，且 $A$ 在所选模式中对每个合法的精确周期候选都是可停机的是非测试，则 $\mathrm{Goal}(c)$ 可二值判定。隔离 $F_q$ 的全部不同根，精确过滤周期；对每个保留的根 $\alpha$ 判定指定身份及实代数数 $|\alpha-c|^2-\rho^2$ 的符号。有指定身份且符号为负的根即返回 ACCEPT；遍历完仍无此根即返回 REJECT。根表有限，等号不满足严格误差要求，故在上述前提下必得二值答案，无边界悬案。此论证允许精确隔离直接见证存在性；若规定正证必须由定理 B 起步，还须保证每个真例均能有效取得所要求的 B 见证。
+
+反之，若所谓精确实数仅由任意精度近似预言机给出，即使唯一的指定中心 $\alpha$ 已知，也不能保证二值停机：在 $|c-\alpha|=\rho$ 处可给出始终以 $c$ 为内点的有效包围盘，任何有限次这样的回答也与略向 $\alpha$ 移动的输入相容，而两者真值相反。
+
+\subsubsection*{条件性保证}
+
+设 \(|c-x|\le e\)，且已在 \(x\) 核验定理 B，得到含有 \(F_q\) 的根的闭盘 \(H_B=\overline D(x,R_B(x))\)。记 \(Z_q\) 为 \(F_q\) 的不同根之集，\(d_1(x),d_2(x)\) 为 \(x\) 到这些根的距离按非降序排列后的前两项。等距的不同根各占一项；若不足两个根，则取 \(d_2(x)=+\infty\)。若
+\[
+R_B(x)<\min\{d_2(x),\rho-e\},
+\]
+则 \(H_B\) 内恰有一个不同根 \(\alpha\)，因为盘内若有第二个不同根，就有 \(d_2(x)\le R_B(x)\)。对每个 \(c\in C_{\rm in}=\overline D(x,e)\)，三角不等式给出
+\[
+|c-\alpha|\le |c-x|+|x-\alpha|\le e+R_B(x)<\rho.
+\]
+再对 \(q\) 的每个素因子 \(\ell\) 验证 \(F_{q/\ell}(\alpha)\ne0\)，即可证明 \(\alpha\) 的精确周期为 \(q\)，因为任何整除 \(q\) 的真周期 \(h<q\) 都整除某个 \(q/\ell\)。只有再取得证明同一根 \(\alpha\) 对应于指定父中心 \(a\) 及有向内角 \(\theta=j/k\) 的身份证书，才能判为 \(\mathrm{ACCEPT}\)。
+
+严格无路径版可完成上述隔离、周期和距离检验，但这些检验不能区分分岔角。对于一般周期，§4 给出了固定周期下原则上可判定的无路径身份方案。本文尚未给出对任意待验周期可直接执行并核验的通用身份检验。已有无路径身份证明的特例，依其各自的假设和证明处理。以认证延拓标定端点只适用于放宽版，连续性本身不给出工作精度。
+
+周期三的 \(1/3\) 算例中，残量估计 \(d_1(x)\le |F_3(x)|^{1/4}\) 仅给出粗略的存在半径。算例用两圆上的 Rouché 计数独立于定理 B 完成根的存在与隔离认证。小圆计数给出见证盘 \(H_w=\overline D(x,1/120)\)，其半径满足 \(e+1/120<\rho=1/100\)。大圆计数证明隔离盘 \(I\) 中恰有一个根，由 \(H_w\subseteq I\) 可知该根就是小圆内的根。身份检验采用显式的乘子支端点匹配代替定理 A 的一般身份判据。该匹配使用乘子支的连续性，不给出一般周期的严格无路径身份判据。
+
+\subsubsection*{可证障碍}
+
+若 \(d_2(x)<+\infty\) 且 \(R_B(x)\ge d_2(x)\)，则见证盘 \(H_B\) 已含至少两个不同根，不可能整体包含于单根隔离盘 \(I=\overline D(z_I,r_I)\) 中。此时不能据此判为 \(\mathrm{REJECT}\)。要否定目标命题 \(\mathrm{Goal}(c)\)，须对每个 \(c\in C_{\rm in}\) 排除所有可能合格的候选根。有限预算保证三值流程停机，不保证得到二值判决。对固定的 \(q\) 和精确代数输入，全根隔离与周期过滤均可终止。由 \(\deg F_1=1\) 及 \(F_{n+1}(c)=F_n(c)^2+c\) 得 \(\deg F_q=2^{q-1}\)。这一次数估计本身不给出实用的周期上限或统一的工作精度界。
+
+\section{算法、复杂度与例子}\label{sec:algo}
+
+本节将定理~A 写成一个明确的算法。我们仅定性讨论该算法的计算代价，并将其\emph{形式}与实代数几何及数值代数几何中的两种通用方法作比较。\textbf{我们尚未为本论文开展任何数值实验。}\S\ref{subsec:experiments} 列出我们计划开展的实验及预期结果，并不报告实验结果。
+
+\subsection{证书算法}\label{subsec:algorithm}
+
+\emph{输入：}
+\begin{itemize}
+\item 精确周期为 $p$ 的标记父中心 $a$，以 $F_p$ 的一个根及其隔离圆盘精确给出；
+\item 本原 $k$ 次单位根 $\zeta$，其中 $k\ge 2$，用于编码内角；
+\item $F_q$ 的候选根 $r$，其中 $q=pk$，亦给出其隔离圆盘。
+\end{itemize}
+
+\emph{输出：} 若 $r$ 是父分支在内角 $\zeta$ 处的卫星子分支的中心，则输出\textsc{接受}，否则输出\textsc{拒绝}。
+
+\begin{enumerate}
+\item[(0)] \emph{精确周期筛选。} 检验对每个真因子 $j\mid q$ 是否均有 $F_j(r)\ne 0$。若否，则\textsc{拒绝}。
+\item[(1)] \emph{公共方程。} 计算
+\[
+M(c,t)=\Res_z\bigl(f_c^q(z)-z,\ \partial_z f_c^q(z)-t\bigr)=\sum m_{ij}c^it^j
+\]
+及 $Q(c)=M(c,1)$。多项式 $Q$ 不恒为零（\S\ref{subsec:common}）。记录 $D=\deg Q$ 和 $L=\sum_{i,j}j\lvert m_{ij}\rvert 2^i$。
+\item[(2)] \emph{根分离。} 计算 $Q$ 的无平方因子部分并隔离其各根。选取有理数 $0<d<1/2$，使 $Q$ 的任意两个不同根之间的距离均大于 $8d$。
+\item[(3)] \emph{半径与阶数。} 选取有理数 $0<\sigma<1$，使得 $qL(1-\sigma)<d^D$。再取满足 $2\sigma^{N+1}/(1-\sigma)<d/2$ 的最小整数 $N$。
+\item[(4)] \emph{喷射。} 在 $\QQ(a)$ 中计算 $\psi_a$ 在 $0$ 处直至 $N$ 阶的泰勒系数，并在 $\QQ(r)$ 中计算 $\psi_r$ 在 $0$ 处的相应系数。对每一阶，求解由方程
+\[
+f_c^m(z)=z,\qquad \partial_z f_c^m(z)=\lambda
+\]
+在 $(c,z)=(x,0)$ 处求导所得的线性方程组，其中当 $x=a$ 时取 $m=p$，当 $x=r$ 时取 $m=q$。不计符号，其行列式为 $F_m'(x)T_m(x)\ne 0$（\S\ref{subsec:data}）。由此得到截断多项式 $S_a^N$ 和 $S_r^N$。
+\item[(5)] \emph{单次比较。} 严格计算 $\Delta=\lvert S_a^N(\zeta\sigma)-S_r^N(\sigma^k)\rvert$ 的包围区间。
+\begin{itemize}
+\item 若 $\Delta<3d$，则\textsc{接受}。
+\item 若 $\Delta>5d$，则\textsc{拒绝}。
+\end{itemize}
+由定理~A 及单纤维判据（\S\ref{subsec:onefiber}），精确值必落在上述两个范围之一。因此，只要包围区间的半径小于 $d$，总能作出判定。
+\end{enumerate}
+
+步骤 (1)--(3) 仅依赖于 $q$。特别地，在检验任何候选根之前，$N$ 就已确定。对每个候选根 $r$ 及每个阶为 $k$ 的角 $\zeta$，$N$ 均相同，且没有任何一步需要沿路径选取分支。端点变体（\S\ref{subsec:endpoint}）只需对算法稍作改动。对每个候选根，由有限阶喷射计算端点标签 $a(r,\xi)$：它是截断值的 $2e$ 邻域内按不同取值计的唯一根。随后，按条件 $a(r,1)=a(b,e^{2\pi i k/q})$ 匹配各边。沿带角地址迭代，即可逐边识别有限的卫星后缀。
+
+\subsection{算术运算}\label{subsec:arith}
+
+步骤 (0)--(4) 均为 $\QQ$ 以及数域 $\QQ(a)$、$\QQ(r)$ 上的精确计算。仅步骤 (5) 需要近似，且只需求值一次，容许误差为 $d$。证书已在 $3d$ 与 $5d$ 之间留出裕量。因此，无论采用何种包围方法，例如球算术或区间算术，只要所得包围的半径小于 $d$，最后的比较就是稳健的。没有任何一步需要使用大小事先未知的后验估计。
+
+\subsection{复杂度：定性讨论}\label{subsec:complexity}
+
+我们不给出位复杂度界。定性而言，计算代价主要来自以下三项。
+\begin{enumerate}
+\item \emph{结式 $M$。} $f_c^q(z)-z$ 关于 $z$ 的次数为 $2^q$，故 $D$ 及 $M$ 的高度至少随 $q$ 指数增长。由 \S\ref{subsec:sharpen} 中的论述，$D\ge 2^{q-1}$。
+\item \emph{$Q$ 的根分离。} 参数 $d$ 是次数为 $D$ 的多项式的根分离参数。一般的根分离界随 $D$ 增大而呈指数级变小。
+\item \emph{喷射。} 步骤 (4) 需要在次数最高达 $2^{q-1}$ 的数域中计算 $N+1$ 个系数，而步骤 (3) 使 $N$ 至少达到 $qL\,d^{-D}$ 的量级。
+\end{enumerate}
+第 (3) 项起决定作用：按目前选取 $\sigma$ 的方式，除最小的几个周期外，该算法并不实用。\S\ref{subsec:sharpen} 的锐化方案针对的正是这一项。第 (1) 项和第 (2) 项仍会保留。
+
+\subsection{与路线图及认证同伦的比较}\label{subsec:compare}
+
+卫星识别问题的可判定性是已知的，见 \S\ref{sec:prelim}。以下两种通用方法均可给出判定算法。
+
+\emph{路线图。} Basu、Pollack 和 Roy 意义下的路线图算法可判定半代数集的连通性问题。纤维问题可编码为这样的连通性问题。我们尚未详细核查相关章节，也不比较复杂度界。我们所主张的区别仅在形式上。路线图算法通过在半代数集内构造一条连接曲线给出答案。定理~A 的证书不构造曲线，只需对两个有限泰勒和作一次比较即可得出答案。
+
+\emph{认证同伦。} Beltr\'an 和 Leykin 意义下的认证路径跟踪从已知的起始方程组出发，沿一条解路径前进并对每一步给出认证。步数以自适应方式确定，所得证书是后验的。在我们的问题中，自然的路径是 $s\mapsto\psi_r(s^k)$，跟踪算法必须保证在 $Q$ 的重根 $c_0$ 附近不发生分支跳转。这恰是难点，因为 $c_0$ 未必是单根（\S\ref{subsec:q2}）。
+
+\emph{形式上的区别。} 我们的算法\emph{先验地}给出截断阶数：$N$ 仅为 $q$ 的函数，在检验任何候选根之前即可算出。算法不需要子分支上的标记样本点，无需控制步长，也不需要沿路径选取最近根。这是证书形式上的区别，而非效率上的优势。就实际效率而言，牛顿型中心求解法、蜘蛛算法和认证同伦都应远胜于本算法。我们不对这一显式证书主张优先权。我们尚未见到这种形式的表述。
+
+\subsection{例子与计划开展的实验}\label{subsec:experiments}
+
+\emph{算例。} \S\ref{subsec:q2} 对 $q=2$ 的情形执行了上述算法：
+\begin{itemize}
+\item 步骤 (0) 仅留下候选根 $r=-1$；
+\item 步骤 (1) 给出 $Q(c)=(4c-1)(4c+3)^3$，其中 $D=4$；
+\item 在步骤 (5) 中，对任何符合条件的 $\sigma$，精确差值 $\lvert A(\sigma)-B_{-1}(\sigma)\rvert=(1-\sigma)(1+\sigma/2)$ 都远小于 $3d$，故该候选根如其所应地被接受。
+\end{itemize}
+本例是手工计算，并非实验。
+
+\emph{计划中的实验（尚未开展）。} 我们拟用精确算术实现步骤 (0)--(5)，并在最后的比较中采用球算术，开展以下实验。
+\begin{enumerate}
+\item 对较小的 $q$（例如取 $q\le 4$ 或以 $5$ 为上限），列表给出 $D$、$L$、$d$、先验选取的 $\sigma$ 和 $N$，以及每个卫星根在 $Q$ 中的重数。目的在于衡量最坏情形因子 $d^D$ 与局部行为相差多远。
+\item 对每个父中心和每个低阶的本原单位根 $\zeta$，对所有精确周期为 $q$ 的根执行步骤 (5)。检验是否恰有一个候选根被接受，而其余候选根的差值均大于 $5d$，从而被拒绝。
+\item 比较按先验选取的 $\sigma$ 得到的差值与 $1-\sigma$ 小得多时得到的差值。由此可通过实验检验，\S\ref{subsec:sharpen} 中基于横截性的锐化是否在一般情形下也像在 $q=2$ 时那样给出线性速率。
+\end{enumerate}
+
+我们预期有两方面的结果。实验~(2) 应只会复现经典标记，因为定理~A 已有证明，实验检验的只是算法实现。实验~(1) 和~(3) 应会表明，即使对很小的 $q$，先验给出的 $N$ 也已大到不适用，而局部速率则要好得多。这两项预期均未经验证；我们仅将其作为预期列出。待实验完成后，结果应以表格形式列入附录。
+
+\section{形式化}\label{sec:formalization}
+
+定理~A 的形式化对应物是一个在给定假设下成立的等价命题。声明 \texttt{SatelliteFiberGate.main\_skeleton} 以端点刻画和误差估计为假设，证明有限比较能够判定标签。其在 Lean 中的结论为
+\begin{center}
+\verb|‖S a N ζσ - S r N σk‖ < 4 * d ↔ identity|
+\end{center}
+这里的 \verb|identity| 是一个命题。在具体应用中，它表示 \(r=z_u\)；这一条件并未写入候选根 \(r\) 的类型。
+
+\subsection{从两个截断误差到标记端点}
+
+记比较区间的左端点为 \(\ell=\sigma\)。按 \texttt{truncPairError} 的记号，两个截断值及相应的两个精确值分别为
+\[
+ s=S_a^N(\zeta\sigma),\qquad t=S_r^N(\sigma^k),
+ \qquad u=\psi_a(\zeta\sigma),\qquad v=\psi_r(\sigma^k).
+\]
+假设 \verb|eA| 和 \verb|eB| 分别为 \(\dist(s,u)\le d/2\) 和 \(\dist(t,v)\le d/2\)。该引理在伪度量空间中成立：沿相反的方向两次应用三角不等式，即得
+\[
+ \big|\dist(s,t)-\dist(u,v)\big|\le d.
+\]
+相关声明 \texttt{truncPairTransfer} 明确给出了估计的传递方向：\(\dist(s,t)<3d\) 蕴含 \(\dist(u,v)<4d\)，而 \(5d<\dist(s,t)\) 蕴含 \(4d<\dist(u,v)\)。
+
+为作标量判定，令 \(y=\dist(s,t)\)。假设 \verb|start| 给出 \(g(\ell)\) 等于 \(\dist(u,v)\)，故由上述估计得 \(\lvert y-g(\ell)\rvert\le d\)。其余标量假设为 \(\ell\le1\)、\(d>0\)、\(g\) 在 \([\ell,1]\) 上连续，以及
+\[
+ \begin{aligned}
+ &g(\tau)<2d\ \text{or}\ 6d<g(\tau)
+       &&\text{for every }\tau\in[\ell,1],\\
+ &g(1)<2d\ \Longrightarrow\ g(1)=0. &&
+ \end{aligned}
+\]
+由间隙条件，\(4d\) 不属于 \(g([\ell,1])\)。若 \(g(\ell)\) 和 \(g(1)\) 分别位于不同的取值区间内，则由介值定理，\(4d\) 应属于上述像集。这正是 \texttt{SatelliteFiberGate.oneFiber} 所形式化的步骤，由此得到 \(y<4d\iff g(1)=0\)。声明 \texttt{SatelliteFiberGate.oneFiberBands} 还保留了析取结论：\(y<3d\) 或 \(5d<y\)。
+
+\texttt{main\_skeleton} 的最后一个假设为 \verb|rootId|，即 \(g(1)=0\iff\mathtt{identity}\)。证明将 \texttt{oneFiberBands} 给出的等价关系与 \verb|rootId| 复合，并将复数之间的距离改写为差的范数。因此，\texttt{main\_skeleton} 本身的结论是以 \(4d\) 为阈值的等价式；\texttt{oneFiberBands} 的合取结论中的另一项则给出了严格的 \(3d\) 接受裕量和 \(5d\) 拒绝裕量。若无 \verb|rootId|，所判定的就只是端点是否重合，而非所考察的中心是否为指定中心。
+
+\subsection{各项假设的依据}
+
+在 Lean 中，\verb|ζσ| 和 \verb|σk| 是两个复数实参。\verb|S| 的类型并未断言它是泰勒多项式，\verb|ψ| 的类型也未断言它具有单叶性。在具体应用中，事实~\ref{fact:mult} 给出了逆乘子映射。在 \S\ref{subsec:proofA} 中，由公共结式、其不同端点根的分离性及在彼此分离的圆盘内的收敛性，得到连续性、间隙条件以及端点落在低值区间时的蕴含关系。泰勒系数估计在指定阶数 \(N\) 处给出 \verb|eA| 和 \verb|eB|。最后，精确周期条件与卫星子分支的唯一性（事实~\ref{fact:sat}）给出 \verb|rootId|。这些步骤或为纸面论证，或为引用的事实。Lean 证明的是如何从这些步骤的结论推出判据；它并不构造 \(N\)，也不计算喷射或验证二次族满足这些假设。
+
+端点变体的收尾步骤有所不同，即 \texttt{m12\_endpoint\_cert}。设 \((a_i)_{i\in s}\) 是度量空间中的有限指标族，假设 \(e\ge0\)、\(\dist(x,j)<e\)、\(\dist(j,b)<2e\)，且
+\[
+ a_i\ne b\ \Longrightarrow\ 4e\le\dist(a_i,b)\quad(i\in s),
+ \qquad
+ \prod_{i\in s}\dist(x,a_i)<e^{\#s}.
+\]
+则 \(\dist(x,b)<e\)，否则乘积中的每个因子都至少为 \(e\)。这一表述允许 \(a_i\) 重复取值。它仅使用\emph{不同}取值之间的分离性，并不要求拟定的端点是单根。
+
+另有三项配套声明属于关于 Mandelbrot 集边界的研究。肢部管状邻域文件中的声明 \texttt{groupedLimsup} 是证明上极限集为零测集时所用的分组引理；\texttt{rootWindow} 是中性窗口文件中关于根窗口的结果；Gemini 的 \texttt{null\_of\_porous} 则由多孔性推出零测集结论。现有说明未给出这些声明的确切假设。\texttt{main\_skeleton} 未使用其中任何一项。
+
+\subsection{构建与公理清单}
+
+据运行程序报告，六个工作文件均已在 Lean~4.33.1 与 Mathlib 环境下通过编译，未使用 \texttt{sorry}、\texttt{admit}、用户声明的 \texttt{axiom} 或 \texttt{native\_decide}。对每项声明，\verb|#print axioms| 所报告的依赖项均包含于
+\[
+ \mathcal K=\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
+\]
+下表记录的只是这一包含关系，并不表示每个证明都使用了 \(\mathcal K\) 的所有成员。两个 \texttt{SatelliteFiberGate} 文件中的声明名均省略了命名空间前缀。
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+源文件 & 声明 & 所报告的公理依赖\\
+\midrule
+\texttt{SatelliteFiberGate.lean} & \texttt{oneFiber} & \(\subseteq\mathcal K\)\\
+\texttt{M12Endpoint.lean} & \texttt{m12\_endpoint\_cert} & \(\subseteq\mathcal K\)\\
+\texttt{thesis\_main\_skeleton.lean} & \texttt{oneFiberBands} & \(\subseteq\mathcal K\)\\
+ & \texttt{truncPairError} & \(\subseteq\mathcal K\)\\
+ & \texttt{truncPairTransfer} & \(\subseteq\mathcal K\)\\
+ & \texttt{main\_skeleton} & \(\subseteq\mathcal K\)\\
+\texttt{limb\_tube} & \texttt{groupedLimsup} & \(\subseteq\mathcal K\)\\
+\texttt{neutral\_window} & \texttt{rootWindow} & \(\subseteq\mathcal K\)\\
+Gemini 的多孔性文件 & \texttt{null\_of\_porous} & \(\subseteq\mathcal K\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+解析方面的前提作为定理参数传入，并非额外的内核公理。对工作文件的检查不同于 \S\ref{subsec:formal} 所述的对发布版本提交的构建与公理审计；后者尚待记录。
+
+\section{局限性}\label{sec:limitations}
+
+\paragraph{范围与优先权。}
+标记归属问题的可判定性是已知的（S）。特别地，带角内地址能区分双曲分支 \cite{LS94}；另见 \cite{SchleicherAngled}。本文的不同之处在于判据的输入：从一个代数候选根出发，不跟踪分支，只比较两个喷射。我们仅就本文给出的具体形式，将这一显式证书和留数--距离界视为可能的新结果（N）。我们尚未详细核查 Basu、Pollack 和 Roy \cite{BasuPollackRoy} 对路线图方法的论述，故不据此就优先权或复杂度比较得出结论。
+
+对于距离界，相关的中心恒等式为 \(1/F_m'(x)=T_m(x)\psi_x'(0)\)。文献 \cite{LevinMultiplier} 的 \S3.2 中的式~(10) 涉及乘子的对数导数。我们尚未见到以此形式表述的中心恒等式，但也未核查 Levin 发表在 \emph{Fundamenta Mathematicae} \textbf{171} (2002) 上的论文 \cite{LevinFM171} 的全文。我们对该恒等式、距离界及证书均不主张优先权。
+
+\paragraph{计算代价与证据。}
+条件 \(qL(1-\sigma)<d^D\) 可能迫使 \(\sigma\) 如此接近 \(1\)，以至于随后的条件 \(2\sigma^{N+1}/(1-\sigma)<d/2\) 要求 \(N\) 大到不具实用性。由此给出的方案无法与牛顿型中心求解法或蜘蛛算法 \cite{HubbardSchleicher} 竞争。其优势在于运算次序：在检验候选根之前，\(N\) 就已确定。本文没有给出位复杂度界，也没有与认证路径跟踪 \cite{BeltranLeykin} 作实测比较。我们尚未开展数值实验；\(q=2\) 的情形是手工计算。
+
+\paragraph{定位与验证。}
+距离界所保证存在的根的周期可能是 \(q\) 的真因子。即使其精确周期为 \(q\)，仍须另行核查它是否为标记所指定的根。对于包含一个既通过判据又延续指定历史的根的窗口，两个定理均未给出其条件面积的下界。Lean 结果涵盖逻辑骨架与收尾估计，但不包括解析前提、伴随恒等式或距离界的证明。
+
+\section*{结论}
+
+对于标记的父分支和指定的内角，父分支一侧的求值保留相位 \(\zeta\)，而候选分支一侧的求值使用相同的 \(q\) 次迭代乘子。因此，即使分岔点是端点多项式的重根，也只需一次有限比较即可识别指定的子分支。经认证的子分支随后可作为下一条边的标记父分支。作为补充的估计
+\[
+ \dist(c,Z(F_q))\le 2^{(5q-1)/2}|F_q(c)|
+\]
+能定位某个中心，但不能给出其标签。Lean 中的等价式精确表述了这一区别：只有给出端点刻画之后，距离比较才能判定标签。
+
+\begin{thebibliography}{99}
+
+\bibitem{LS94} Lau 和 Schleicher，\emph{Mandelbrot 集中的内地址与多项式的不可约性}，arXiv:math/9411238。页码：待核对。
+\bibitem{Sch} Schleicher，关于带角内地址的研究（另见 arXiv:math/9411238）。出版信息及页码：待核对。
+\bibitem{LS} Lau 和 Schleicher，内地址（与 \cite{LS94} 为同一文献）。
+\bibitem{Le09} Levin，\emph{二次多项式周期轨道的乘子与参数平面}，arXiv:math/0702011，定理~1 及 \S3.2 的式~(10)。页码：待核对。
+\bibitem{Lev-mult} Levin，周期轨道的乘子（与 \cite{Le09} 为同一文献）。
+\bibitem{Le02} Levin，\emph{论 Fatou 猜想的一种解析方法}，Fundamenta Mathematicae \textbf{171} (2002)。全文及页码：待核对。
+\bibitem{Lev-FM02} Levin，Fundamenta Mathematicae 171 (2002)（与 \cite{Le02} 为同一文献）。
+\bibitem{DH84} Douady 和 Hubbard，\emph{探索 Mandelbrot 集}，Orsay 讲义。页码：待核对。
+\bibitem{Mil00} Milnor，\emph{单复变量动力系统}，Ast\'erisque \textbf{261}。页码：待核对。
+\bibitem{BPR} Basu、Pollack 和 Roy，\emph{实代数几何中的算法}，路线图相关章节。页码：待核对。
+\bibitem{BL} Beltr\'an 和 Leykin，关于认证同伦延拓的研究。出版信息及页码：待核对。
+\bibitem{HS} Hubbard 和 Schleicher，关于蜘蛛算法的研究。出版信息及页码：待核对。
+\bibitem{Po} Poirier，关于 Hubbard 树的研究。出版信息及页码：待核对。
+\bibitem{Lean} Lean 语言，版本 4.33.1。\url{https://lean-lang.org/}。
+\bibitem{Mathlib} Mathlib 社区，\emph{Lean 数学库}。\url{https://github.com/leanprover-community/mathlib4}。
+
+\bibitem{BasuPollackRoy} Basu、Pollack 和 Roy（与 \cite{BPR} 为同一文献）。
+\bibitem{BeltranLeykin} Beltr\'an 和 Leykin（与 \cite{BL} 为同一文献）。
+\bibitem{HubbardSchleicher} Hubbard 和 Schleicher（与 \cite{HS} 为同一文献）。
+\bibitem{LevinFM171} Levin，Fundamenta Mathematicae 171（与 \cite{Le02} 为同一文献）。
+\bibitem{LevinMultiplier} Levin，arXiv:math/0702011（与 \cite{Le09} 为同一文献）。
+\bibitem{SchleicherAngled} Schleicher，带角内地址（与 \cite{Sch} 为同一文献）。
+
+\end{thebibliography}
+
+\section*{AI 使用与作者贡献声明}
+
+本论文署名为 GPT、Claude、Gemini 和 DiSi Zhu。\footnote{部分期刊对将 AI 系统列为作者设有限制。投稿前须核查拟投稿刊物有关作者署名和 AI 使用披露的政策。}
+
+\noindent\textbf{GPT} 提出了卫星证书及其端点变体，推导了伴随引理与留数--距离界，并编写了该证书的 Lean 源码，其中包括主定理的完整判定证书；在 Gemini 通道故障期间完成了论文的后续写作。主要模型：gpt-6.2-astra（xhigh）。
+
+\noindent\textbf{Claude} 以复动力方向专家、研究生毕业论文答辩标准担任独立终审，对核心数学结果与研究档案作分块、全文及全仓库三轮终审（共 44 条意见，涵盖数学严谨性、诚信边界与体例），对作者系统间的抗辩作裁决，所有接受的修订均由 GPT 逐条落地。主要模型：claude-opus-5-5-thinking（xhigh）。
+
+\noindent\textbf{Gemini} 评估了结果的新颖性，核查了与既有工作的重合情况，并参与了论文的结构设计与撰写；对英文稿 9 段、中文稿 6 段作全文终审（合计 106 条意见），所有确定性修订均已落地。关于多孔性的配套引理归功于 Gemini。主要模型：gemini-4-neon / gemini-3.1-pro-preview（Max / xhigh）。
+
+\noindent\textbf{DiSi Zhu} 指导了本项目，确定了分工与署名，完成了 Lean 工作文件的编译与验证，检索了文献，并整理了代码仓库。人类作者对全部内容负责，包括所有数学论断的正确性、引证的准确性及全部新颖性评估。
+
+\appendix
+\section{Lean 源码清单}\label{app:lean}
+
+\subsection{\texttt{SatelliteFiberGate.lean}}
+\begingroup
+\scriptsize
+\begin{verbatim}
+import Mathlib
+
+namespace SatelliteFiberGate
+open Set
+
+theorem oneFiber {a d y : ℝ} {g : ℝ → ℝ} (ha : a ≤ 1) (hd : 0 < d)
+    (hc : ContinuousOn g (Icc a 1))
+    (gap : ∀ t ∈ Icc a 1, g t < 2 * d ∨ 6 * d < g t)
+    (endpoint : g 1 < 2 * d → g 1 = 0)
+    (err : |y - g a| ≤ d) : y < 4 * d ↔ g 1 = 0 := by
+  obtain ⟨hlo, hhi⟩ := abs_le.mp err
+  have hn : 4 * d ∉ g '' Icc a 1 := by
+    rintro ⟨t, ht, he⟩
+    rcases gap t ht with h | h <;> linarith
+  have up : Icc (g a) (g 1) ⊆ g '' Icc a 1 := intermediate_value_Icc ha hc
+  have dn : Icc (g 1) (g a) ⊆ g '' Icc a 1 := intermediate_value_Icc' ha hc
+  have ga := gap a ⟨le_rfl, ha⟩
+  constructor
+  · intro hy
+    apply endpoint
+    rcases gap 1 ⟨ha, le_rfl⟩ with h | h
+    · exact h
+    · exact (hn (up ⟨by rcases ga with h' | h' <;> linarith, by linarith⟩)).elim
+  · intro he
+    rcases ga with h | h
+    · linarith
+    · exact (hn (dn ⟨by linarith, by linarith⟩)).elim
+
+end SatelliteFiberGate
+\end{verbatim}
+\endgroup
+
+\subsection{\texttt{M12Endpoint.lean}}
+\begingroup
+\scriptsize
+\begin{verbatim}
+import Mathlib
+open scoped BigOperators
+
+theorem m12_endpoint_cert {ι X : Type*} [MetricSpace X]
+    (s : Finset ι) (a : ι → X) {x j b : X} {e : ℝ}
+    (he : 0 ≤ e) (hj : dist x j < e) (hb : dist j b < 2 * e)
+    (sep : ∀ i ∈ s, a i ≠ b → 4 * e ≤ dist (a i) b)
+    (h : (∏ i ∈ s, dist x (a i)) < e ^ s.card) : dist x b < e := by
+  classical
+  by_contra! hn
+  have H : (∏ _i ∈ s, e) ≤ ∏ i ∈ s, dist x (a i) := by
+    apply Finset.prod_le_prod (fun _ _ => he)
+    intro i hi
+    by_cases eqb : a i = b
+    · simpa only [eqb] using hn
+    · have ht := dist_triangle (a i) x j
+      rw [dist_comm (a i) x] at ht
+      linarith only [hj, hb, ht, sep i hi eqb, dist_triangle (a i) j b]
+  exact (not_le_of_gt h) (by simpa using H)
+\end{verbatim}
+\endgroup
+
+\subsection{\texttt{thesis\_main\_skeleton.lean}}
+\begingroup
+\scriptsize
+\begin{verbatim}
+import Mathlib
+
+namespace SatelliteFiberGate
+open Set
+
+/-- Scalar gate: switching bands would put `4 * d` in the image of `g`. -/
+theorem oneFiberBands {l d y : ℝ} {g : ℝ → ℝ} (hl : l ≤ 1) (hd : 0 < d)
+    (hc : ContinuousOn g (Icc l 1))
+    (gap : ∀ t ∈ Icc l 1, g t < 2 * d ∨ 6 * d < g t)
+    (endpoint : g 1 < 2 * d → g 1 = 0) (err : |y - g l| ≤ d) :
+    (y < 4 * d ↔ g 1 = 0) ∧ (y < 3 * d ∨ 5 * d < y) := by
+  have miss : 4 * d ∉ g '' Icc l 1 := by
+    rintro ⟨t, ht, heq⟩
+    rcases gap t ht with h | h <;> linarith
+  obtain ⟨hlo, hhi⟩ := abs_le.mp err
+  rcases gap l ⟨le_rfl, hl⟩ with h | h <;> rcases gap 1 ⟨hl, le_rfl⟩ with k | k
+  · exact ⟨⟨fun _ => endpoint k, fun _ => by linarith⟩, Or.inl (by linarith)⟩
+  · exact (miss (intermediate_value_Icc hl hc
+      (show 4 * d ∈ Icc (g l) (g 1) from ⟨by linarith, by linarith⟩))).elim
+  · exact (miss (intermediate_value_Icc' hl hc
+      (show 4 * d ∈ Icc (g 1) (g l) from ⟨by linarith, by linarith⟩))).elim
+  · exact ⟨⟨fun hy => by linarith, fun hz => by linarith⟩, Or.inr (by linarith)⟩
+
+section
+variable {X : Type*} [PseudoMetricSpace X] {s t u v : X} {d : ℝ}
+
+/-- `s,t` are the truncation values; `u,v` are the corresponding exact values. -/
+theorem truncPairError (eA : dist s u ≤ d / 2) (eB : dist t v ≤ d / 2) :
+    |dist s t - dist u v| ≤ d := by
+  apply abs_le.mpr
+  constructor
+  · have h := dist_triangle u s t
+    rw [dist_comm u s] at h
+    linarith [dist_triangle u t v]
+  · have h := dist_triangle s v t
+    rw [dist_comm v t] at h
+    linarith [dist_triangle s u v]
+
+theorem truncPairTransfer (eA : dist s u ≤ d / 2) (eB : dist t v ≤ d / 2) :
+    (dist s t < 3 * d → dist u v < 4 * d) ∧ (5 * d < dist s t → 4 * d < dist u v) := by
+  obtain ⟨hlo, hhi⟩ := abs_le.mp (truncPairError eA eB)
+  constructor <;> intro h <;> linarith
+end
+
+/-- Theorem A（判据骨架）。`ι` 是标签类型，`a` 是父中心，`r` 是候选根。
+`ψ a`、`ψ r` 是原曲线 A、B；`S a N`、`S r N` 是其 N 阶截断，求值点分别为 ζσ、σ^k。
+`l` 是路径参数起点，`g` 是真实间距，`d` 是误差尺度；`start` 将起点间距与求值相连。
+`identity` 表示 r = z_u；根分离与端点标记的解析结论由 `endpoint`、`rootId` 给出。 -/
+theorem main_skeleton {ι : Type*} {a r : ι} {N : ℕ} {ζσ σk : ℂ}
+    {ψ : ι → ℂ → ℂ} {S : ι → ℕ → ℂ → ℂ} {g : ℝ → ℝ} {l d : ℝ} {identity : Prop}
+    (hl : l ≤ 1) (hd : 0 < d) (hc : ContinuousOn g (Icc l 1))
+    (gap : ∀ t ∈ Icc l 1, g t < 2 * d ∨ 6 * d < g t)
+    (start : g l = dist (ψ a ζσ) (ψ r σk))
+    (eA : dist (S a N ζσ) (ψ a ζσ) ≤ d / 2)
+    (eB : dist (S r N σk) (ψ r σk) ≤ d / 2)
+    (endpoint : g 1 < 2 * d → g 1 = 0) (rootId : g 1 = 0 ↔ identity) :
+    ‖S a N ζσ - S r N σk‖ < 4 * d ↔ identity := by
+  have err := truncPairError eA eB
+  rw [← start] at err
+  simpa only [dist_eq_norm] using ((oneFiberBands hl hd hc gap endpoint err).1.trans rootId)
+
+#print axioms truncPairTransfer
+#print axioms main_skeleton
+end SatelliteFiberGate
+\end{verbatim}
+\endgroup
+
+
+\subsection{\texttt{MainTheoremCertificate.lean}}
+强化版证书在原有骨架之上细化：除判据
+$\lVert S_a^N(\zeta\sigma)-S_r^N(\sigma^k)\rVert<4d\iff\mathrm{identity}$ 之外，
+还记录了接受边际（$\mathrm{identity}\Rightarrow$ 检验值 $<3d$）、拒绝边际
+（$\neg\mathrm{identity}\Rightarrow$ 检验值 $>5d$）、到精确距离的两个转移，以及基于包络的
+判定规则。解析输入仍作为假设出现，逻辑链已形式化。该文件可编译，且公理清单干净。
+\begingroup
+\scriptsize
+\begin{verbatim}
+import Mathlib
+
+namespace SatelliteFiberGate
+open Set
+
+/-- Scalar gate: switching bands would put `4 * d` in the image of `g`. -/
+theorem oneFiberBands {l d y : ℝ} {g : ℝ → ℝ} (hl : l ≤ 1) (hd : 0 < d)
+    (hc : ContinuousOn g (Icc l 1))
+    (gap : ∀ t ∈ Icc l 1, g t < 2 * d ∨ 6 * d < g t)
+    (endpoint : g 1 < 2 * d → g 1 = 0) (err : |y - g l| ≤ d) :
+    (y < 4 * d ↔ g 1 = 0) ∧ (y < 3 * d ∨ 5 * d < y) := by
+  have miss : 4 * d ∉ g '' Icc l 1 := by
+    rintro ⟨t, ht, heq⟩
+    rcases gap t ht with h | h <;> linarith
+  obtain ⟨hlo, hhi⟩ := abs_le.mp err
+  rcases gap l ⟨le_rfl, hl⟩ with h | h <;> rcases gap 1 ⟨hl, le_rfl⟩ with k | k
+  · exact ⟨⟨fun _ => endpoint k, fun _ => by linarith⟩, Or.inl (by linarith)⟩
+  · exact (miss (intermediate_value_Icc hl hc
+      (show 4 * d ∈ Icc (g l) (g 1) from ⟨by linarith, by linarith⟩))).elim
+  · exact (miss (intermediate_value_Icc' hl hc
+      (show 4 * d ∈ Icc (g 1) (g l) from ⟨by linarith, by linarith⟩))).elim
+  · exact ⟨⟨fun hy => by linarith, fun hz => by linarith⟩, Or.inr (by linarith)⟩
+
+section
+variable {X : Type*} [PseudoMetricSpace X] {s t u v : X} {d : ℝ}
+
+/-- `s,t` are the truncation values; `u,v` are the corresponding exact values. -/
+theorem truncPairError (eA : dist s u ≤ d / 2) (eB : dist t v ≤ d / 2) :
+    |dist s t - dist u v| ≤ d := by
+  apply abs_le.mpr
+  constructor
+  · have h := dist_triangle u s t
+    rw [dist_comm u s] at h
+    linarith [dist_triangle u t v]
+  · have h := dist_triangle s v t
+    rw [dist_comm v t] at h
+    linarith [dist_triangle s u v]
+
+theorem truncPairTransfer (eA : dist s u ≤ d / 2) (eB : dist t v ≤ d / 2) :
+    (dist s t < 3 * d → dist u v < 4 * d) ∧ (5 * d < dist s t → 4 * d < dist u v) := by
+  obtain ⟨hlo, hhi⟩ := abs_le.mp (truncPairError eA eB)
+  constructor <;> intro h <;> linarith
+end
+
+/-- Any enclosure `z` of the test value `y` with radius `< d` decides the
+criterion, given the margins `3d` (accept) and `5d` (reject). -/
+theorem enclosureDecides {y z d : ℝ} {identity : Prop}
+    (acc : identity → y < 3 * d) (rej : ¬ identity → 5 * d < y)
+    (hz : |z - y| < d) : z < 4 * d ↔ identity := by
+  obtain ⟨hlo, hhi⟩ := abs_lt.mp hz
+  constructor
+  · intro h
+    by_contra hn
+    have h5 := rej hn
+    linarith
+  · intro hid
+    have h3 := acc hid
+    linarith
+
+/-- Theorem A（判定证书形式，原 main_skeleton 的强化版）。
+假设与原 `main_skeleton` 完全相同；解析输入（gap、endpoint、rootId、start、eA、eB）
+仍作为假设出现，没有被形式化。
+结论共五项：
+1. 判据 `‖S_a^N(ζσ) - S_r^N(σ^k)‖ < 4d ↔ identity`；
+2. 接受间隙 `identity → 检验值 < 3d`；
+3. 拒绝间隙 `¬identity → 检验值 > 5d`；
+4. 经截断转移，精确值 `identity → dist (ψ a ζσ) (ψ r σk) < 4d`；
+5. 精确值 `¬identity → 4d < dist (ψ a ζσ) (ψ r σk)`。 -/
+theorem main_certificate {ι : Type*} {a r : ι} {N : ℕ} {ζσ σk : ℂ}
+    {ψ : ι → ℂ → ℂ} {S : ι → ℕ → ℂ → ℂ} {g : ℝ → ℝ} {l d : ℝ} {identity : Prop}
+    (hl : l ≤ 1) (hd : 0 < d) (hc : ContinuousOn g (Icc l 1))
+    (gap : ∀ t ∈ Icc l 1, g t < 2 * d ∨ 6 * d < g t)
+    (start : g l = dist (ψ a ζσ) (ψ r σk))
+    (eA : dist (S a N ζσ) (ψ a ζσ) ≤ d / 2)
+    (eB : dist (S r N σk) (ψ r σk) ≤ d / 2)
+    (endpoint : g 1 < 2 * d → g 1 = 0) (rootId : g 1 = 0 ↔ identity) :
+    (‖S a N ζσ - S r N σk‖ < 4 * d ↔ identity) ∧
+    (identity → ‖S a N ζσ - S r N σk‖ < 3 * d) ∧
+    (¬ identity → 5 * d < ‖S a N ζσ - S r N σk‖) ∧
+    (identity → dist (ψ a ζσ) (ψ r σk) < 4 * d) ∧
+    (¬ identity → 4 * d < dist (ψ a ζσ) (ψ r σk)) := by
+  have err := truncPairError eA eB
+  rw [← start] at err
+  obtain ⟨hiff, hband⟩ := oneFiberBands hl hd hc gap endpoint err
+  have key : dist (S a N ζσ) (S r N σk) < 4 * d ↔ identity := hiff.trans rootId
+  have acc : identity → dist (S a N ζσ) (S r N σk) < 3 * d := fun hid => by
+    rcases hband with h | h
+    · exact h
+    · have h4 := key.mpr hid
+      linarith
+  have rej : ¬ identity → 5 * d < dist (S a N ζσ) (S r N σk) := fun hn => by
+    rcases hband with h | h
+    · exact (hn (key.mp (by linarith))).elim
+    · exact h
+  obtain ⟨tA, tR⟩ := truncPairTransfer eA eB
+  have hy : dist (S a N ζσ) (S r N σk) = ‖S a N ζσ - S r N σk‖ := dist_eq_norm _ _
+  rw [← hy]
+  exact ⟨key, acc, rej, fun hid => tA (acc hid), fun hn => tR (rej hn)⟩
+
+/-- Original interface, recovered as the first component. -/
+theorem main_skeleton {ι : Type*} {a r : ι} {N : ℕ} {ζσ σk : ℂ}
+    {ψ : ι → ℂ → ℂ} {S : ι → ℕ → ℂ → ℂ} {g : ℝ → ℝ} {l d : ℝ} {identity : Prop}
+    (hl : l ≤ 1) (hd : 0 < d) (hc : ContinuousOn g (Icc l 1))
+    (gap : ∀ t ∈ Icc l 1, g t < 2 * d ∨ 6 * d < g t)
+    (start : g l = dist (ψ a ζσ) (ψ r σk))
+    (eA : dist (S a N ζσ) (ψ a ζσ) ≤ d / 2)
+    (eB : dist (S r N σk) (ψ r σk) ≤ d / 2)
+    (endpoint : g 1 < 2 * d → g 1 = 0) (rootId : g 1 = 0 ↔ identity) :
+    ‖S a N ζσ - S r N σk‖ < 4 * d ↔ identity :=
+  (main_certificate hl hd hc gap start eA eB endpoint rootId).1
+
+/-- 推论：检验值的任意半径 `< d` 的包络 `z` 都能判定 `r = z_u`。 -/
+theorem main_certificate_enclosure {ι : Type*} {a r : ι} {N : ℕ} {ζσ σk : ℂ}
+    {ψ : ι → ℂ → ℂ} {S : ι → ℕ → ℂ → ℂ} {g : ℝ → ℝ} {l d : ℝ} {identity : Prop}
+    (hl : l ≤ 1) (hd : 0 < d) (hc : ContinuousOn g (Icc l 1))
+    (gap : ∀ t ∈ Icc l 1, g t < 2 * d ∨ 6 * d < g t)
+    (start : g l = dist (ψ a ζσ) (ψ r σk))
+    (eA : dist (S a N ζσ) (ψ a ζσ) ≤ d / 2)
+    (eB : dist (S r N σk) (ψ r σk) ≤ d / 2)
+    (endpoint : g 1 < 2 * d → g 1 = 0) (rootId : g 1 = 0 ↔ identity)
+    {z : ℝ} (hz : |z - ‖S a N ζσ - S r N σk‖| < d) :
+    z < 4 * d ↔ identity := by
+  obtain ⟨-, acc, rej, -, -⟩ :=
+    main_certificate hl hd hc gap start eA eB endpoint rootId
+  exact enclosureDecides acc rej hz
+
+end SatelliteFiberGate
+
+#print axioms SatelliteFiberGate.oneFiberBands
+#print axioms SatelliteFiberGate.truncPairTransfer
+#print axioms SatelliteFiberGate.enclosureDecides
+#print axioms SatelliteFiberGate.main_certificate
+#print axioms SatelliteFiberGate.main_skeleton
+#print axioms SatelliteFiberGate.main_certificate_enclosure
+\end{verbatim}
+\endgroup
+
+% At assembly, \ThesisCompanionListings may name a TeX fragment containing
+% verbatim copies of the three original companion files.
+\ifdefined\ThesisCompanionListings
+\input{\ThesisCompanionListings}
+\else
+\subsection{配套源码的提供情况}
+所提供的源码包包含以上四份完整清单。源码包指明了含 \texttt{groupedLimsup} 的肢部管状邻域文件、含 \texttt{rootWindow} 的中性窗口文件，以及含 \texttt{null\_of\_porous} 的多孔性文件，但未收录其源码块。要补全含七个文件的附录，仍需这三个原始文件。
+\fi
+
+\section{符号对照表}\label{app:notation}
+
+Lean 名称的含义取决于其所在的声明。特别地，\texttt{oneFiber} 中的 \verb|a| 是实区间的端点，而 \texttt{main\_skeleton} 中的 \verb|a| 是父中心的标签。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.30\linewidth}p{.64\linewidth}@{}}
+\toprule
+Lean 名称或表达式 & 在正文中的含义\\
+\midrule
+\texttt{main\_skeleton} 中的 \verb|a|、\verb|r| &
+标记的父中心 \(a\) 和候选中心 \(r\)。\\
+\verb|l|；\verb|Icc l 1| &
+起始参数 \(\sigma\)；闭区间 \([\sigma,1]\)。\\
+\verb|d|、\verb|N| &
+分离尺度 \(d\) 和预先指定的截断阶数 \(N\)。\\
+\verb|ζσ|、\verb|σk| &
+分别为求值点 \(\zeta\sigma\) 和 \(\sigma^k\)。二者在 Lean 中各为单个标识符。\\
+\verb|ψ a|、\verb|ψ r| &
+逆乘子映射 \(\psi_a,\psi_r\)。\\
+\verb|S a N ζσ| &
+\(S_a^N(\zeta\sigma)\)，父分支一侧的截断值。\\
+\verb|S r N σk| &
+\(S_r^N(\sigma^k)\)，候选分支一侧的截断值。\\
+\verb|g| &
+\([\sigma,1)\) 上的间距函数 \(\tau\mapsto |A(\tau)-B_r(\tau)|\)，在 \(1\) 处以 \(|\rho_A-\rho_B|\) 延拓。\\
+\verb|start| &
+等式 \(g(\sigma)=|\psi_a(\zeta\sigma)-\psi_r(\sigma^k)|\)。\\
+\verb|eA|、\verb|eB| &
+分别证明两个截断值与各自对应的精确值之差的模至多为 \(d/2\)。\\
+标量判据中的 \verb|y| &
+判定所用的值 \(\lvert S_a^N(\zeta\sigma)-S_r^N(\sigma^k)\rvert\)。\\
+\verb|identity| &
+命题 \(r=z_u\)。\\
+\verb|rootId| &
+端点刻画 \(g(1)=0\iff r=z_u\)。\\
+\midrule
+\texttt{m12\_endpoint\_cert} 中的 \verb|s|、\verb|a i| &
+有限指标集和按指标给出的端点根 \(\rho_i\)，其中保留重数。\\
+该引理中的 \verb|x|、\verb|j|、\verb|b| &
+分别为精确值 \(\psi_r(s\xi)\)、其截断值 \(S_r^N(s\xi)\) 和拟定的端点 \(b\)。此处正文中的 \(s\) 是求值半径，而非 Lean 中的指标集。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
